@@ -304,6 +304,10 @@ var ASESORES = [
   {id:'ariel', nombre:'Ariel', rol:'Corredor', cargo:'Corredor responsable', wa:'5491162508286', pagina:'', json:'data/ariel.json', foto:'https://romancifre.com.ar/wp-content/uploads/2023/05/IMG-20230412-WA0101-1-e1684350544915-285x300.jpg', script:''},
   {id:'milagros', nombre:'Milagros', rol:'Asesora', cargo:'Asesora de alquileres', wa:'5491121641671', pagina:BASE+'propiedades-romancifre/milagros/', json:'milagros/propiedades.json', foto:'https://romancifre.com.ar/wp-content/uploads/2026/12/milagros-inicial.jpg', script:''}
 ];
+// Panel general de pedidos (script de Google nuevo, carpeta panel/). Cuando se completa, todos los asesores reciben los pedidos ahí;
+// Magali, que ya tiene su script, manda a los dos.
+var PANEL_URL = '';
+ASESORES.forEach(function(a){ if (PANEL_URL) { if (!a.script) a.script = PANEL_URL; else a.panel = PANEL_URL; } });
 var PRIVACIDAD = BASE + 'magali-romancifre/privacidad.html';
 var PAGINA = 24;
 var TIPOS = ['Departamento','Casa','PH','Local','Oficina','Terreno','Cochera','Depósito','Galpón','Edificio','Campo / Quinta'];
@@ -864,8 +868,9 @@ function formVisita(x){
   function registrar(d, canal){
     if (!a.script) return Promise.resolve({ok:false, sin:true});
     d.datos['Canal'] = canal;
+    if (a.panel) { try { fetch(a.panel, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, asesor:a.id})}).catch(function(){}); } catch (e) {} }
     var ctrl = ('AbortController' in window) ? new AbortController() : null, corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 9000);
-    return fetch(a.script, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, visitas:[]}), signal:ctrl ? ctrl.signal : undefined})
+    return fetch(a.script, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, visitas:[], asesor:a.id}), signal:ctrl ? ctrl.signal : undefined})
       .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok && j.ok === true}; }); })
       .catch(function(){ clearTimeout(corte); return {ok:false}; });
   }
