@@ -297,9 +297,12 @@ body.panelopen .fabmap{display:none!important}
 var BASE = 'https://romancifrepropiedades-sketch.github.io/';
 // Para sumar una asesora: agregar su ficha acá. Su lista de propiedades es el propiedades.json de su página (una sola carga).
 var ASESORES = [
-  {id:'magali', nombre:'Magali', cargo:'Asesora de alquileres', wa:'5491140827284', pagina:BASE+'magali-romancifre/', json:BASE+'magali-romancifre/propiedades.json', foto:BASE+'magali-romancifre/magali.jpg',
+  {id:'magali', nombre:'Magali', rol:'Asesora', cargo:'Asesora de alquileres', wa:'5491140827284', pagina:BASE+'magali-romancifre/', json:BASE+'magali-romancifre/propiedades.json', foto:BASE+'magali-romancifre/magali.jpg',
    script:'https://script.google.com/macros/s/AKfycbxLfkKJ1tVOezfdjboRno_xtt8rO9tlfMQmVKw565iW9Xk2_U19YX0BN6NHOKEPVASR/exec'},
-  {id:'yesica', nombre:'Yesica', cargo:'Asesora de ventas', wa:'5491121641641', pagina:BASE+'yesica-romancifre/', json:BASE+'yesica-romancifre/propiedades.json', foto:BASE+'yesica-romancifre/yesica.jpg', script:''}
+  {id:'yesica', nombre:'Yesica', rol:'Asesora', cargo:'Asesora de ventas', wa:'5491121641641', pagina:BASE+'yesica-romancifre/', json:BASE+'yesica-romancifre/propiedades.json', foto:BASE+'yesica-romancifre/yesica.jpg', script:''},
+  // Sin página propia todavía: su lista es data/<asesor>.json (solo el link del aviso de Adinco; el resto se lee del aviso).
+  {id:'ariel', nombre:'Ariel', rol:'Corredor', cargo:'Corredor responsable', wa:'5491162508286', pagina:'', json:'data/ariel.json', foto:'https://romancifre.com.ar/wp-content/uploads/2023/05/IMG-20230412-WA0101-1-e1684350544915-285x300.jpg', script:''},
+  {id:'milagros', nombre:'Milagros', rol:'Asesora', cargo:'Asesora comercial', wa:'5491121641671', pagina:'', json:'data/milagros.json', foto:'https://romancifre.com.ar/wp-content/uploads/2026/12/milagros-inicial.jpg', script:''}
 ];
 var PRIVACIDAD = BASE + 'magali-romancifre/privacidad.html';
 var PAGINA = 24;
@@ -307,7 +310,7 @@ var TIPOS = ['Departamento','Casa','PH','Local','Oficina','Terreno','Cochera','D
 var CARAC = [['credito','Apto crédito'],['profesional','Apto profesional'],['mascotas','Acepta mascotas'],['amoblado','Amoblado'],['aire','Aire acondicionado'],['calefaccion','Calefacción'],['balcon','Balcón'],['terraza','Terraza'],['patio','Patio / Jardín'],['pileta','Pileta'],['parrilla','Parrilla / Quincho'],['sum','SUM'],['gimnasio','Gimnasio'],['ascensor','Ascensor'],['seguridad','Seguridad 24 hs'],['baulera','Baulera'],['lavadero','Lavadero'],['luminoso','Luminoso'],['vista','Vista abierta'],['cochera','Cochera']];
 var ANTIG = [['estrenar','A estrenar'],['5','Hasta 5 años'],['10','Hasta 10 años'],['20','Hasta 20 años'],['50','Hasta 50 años'],['50+','Más de 50 años']];
 var PUBL = [['1','Últimas 24 hs'],['3','Últimos 3 días'],['7','Última semana'],['15','Últimos 15 días'],['30','Último mes']];
-var CENTROIDES = {'Agronomía':[-34.5937,-58.4906],'Almagro':[-34.6096,-58.4200],'Balvanera':[-34.6094,-58.4015],'Barracas':[-34.6465,-58.3731],'Belgrano':[-34.5627,-58.4577],'Boedo':[-34.6256,-58.4189],'Caballito':[-34.6186,-58.4417],'Chacarita':[-34.5883,-58.4543],'Coghlan':[-34.5602,-58.4753],'Colegiales':[-34.5750,-58.4486],'Constitución':[-34.6272,-58.3834],'Flores':[-34.6280,-58.4630],'Floresta':[-34.6293,-58.4813],'La Boca':[-34.6345,-58.3631],'La Paternal':[-34.5978,-58.4686],'Liniers':[-34.6385,-58.5200],'Mataderos':[-34.6600,-58.5033],'Microcentro':[-34.6037,-58.3790],'Monte Castro':[-34.6176,-58.5028],'Monserrat':[-34.6128,-58.3806],'Montserrat':[-34.6128,-58.3806],'Nueva Pompeya':[-34.6500,-58.4125],'Núñez':[-34.5437,-58.4630],'Palermo':[-34.5795,-58.4294],'Parque Avellaneda':[-34.6480,-58.4770],'Parque Chacabuco':[-34.6360,-58.4380],'Parque Chas':[-34.5870,-58.4800],'Parque Patricios':[-34.6370,-58.4000],'Puerto Madero':[-34.6118,-58.3624],'Recoleta':[-34.5875,-58.3974],'Retiro':[-34.5905,-58.3745],'Saavedra':[-34.5540,-58.4870],'San Cristóbal':[-34.6220,-58.4010],'San Nicolás':[-34.6040,-58.3820],'San Telmo':[-34.6215,-58.3720],'Vélez Sarsfield':[-34.6340,-58.4930],'Versalles':[-34.6290,-58.5200],'Villa Crespo':[-34.5990,-58.4375],'Villa del Parque':[-34.6050,-58.4930],'Villa Devoto':[-34.6000,-58.5120],'Villa Gral. Mitre':[-34.6150,-58.4680],'Villa Lugano':[-34.6850,-58.4700],'Villa Luro':[-34.6360,-58.5040],'Villa Ortúzar':[-34.5830,-58.4650],'Villa Pueyrredón':[-34.5780,-58.5000],'Villa Real':[-34.6260,-58.5190],'Villa Riachuelo':[-34.6930,-58.4690],'Villa Santa Rita':[-34.6120,-58.4800],'Villa Soldati':[-34.6640,-58.4400],'Villa Urquiza':[-34.5730,-58.4890]};
+var CENTROIDES = {'Agronomía':[-34.5937,-58.4906],'Almagro':[-34.6096,-58.4200],'Balvanera':[-34.6094,-58.4015],'Barracas':[-34.6465,-58.3731],'Belgrano':[-34.5627,-58.4577],'Boedo':[-34.6256,-58.4189],'Caballito':[-34.6186,-58.4417],'Chacarita':[-34.5883,-58.4543],'Coghlan':[-34.5602,-58.4753],'Colegiales':[-34.5750,-58.4486],'Constitución':[-34.6272,-58.3834],'Flores':[-34.6280,-58.4630],'Floresta':[-34.6293,-58.4813],'La Boca':[-34.6345,-58.3631],'La Paternal':[-34.5978,-58.4686],'Liniers':[-34.6385,-58.5200],'Mataderos':[-34.6600,-58.5033],'Microcentro':[-34.6037,-58.3790],'Monte Castro':[-34.6176,-58.5028],'Monserrat':[-34.6128,-58.3806],'Montserrat':[-34.6128,-58.3806],'Nueva Pompeya':[-34.6500,-58.4125],'Núñez':[-34.5437,-58.4630],'Palermo':[-34.5795,-58.4294],'Parque Avellaneda':[-34.6480,-58.4770],'Parque Chacabuco':[-34.6360,-58.4380],'Parque Chas':[-34.5870,-58.4800],'Parque Patricios':[-34.6370,-58.4000],'Puerto Madero':[-34.6118,-58.3624],'Recoleta':[-34.5875,-58.3974],'Retiro':[-34.5905,-58.3745],'Saavedra':[-34.5540,-58.4870],'San Cristóbal':[-34.6220,-58.4010],'San Nicolás':[-34.6040,-58.3820],'San Telmo':[-34.6215,-58.3720],'Vélez Sarsfield':[-34.6340,-58.4930],'Versalles':[-34.6290,-58.5200],'Villa Crespo':[-34.5990,-58.4375],'Villa del Parque':[-34.6050,-58.4930],'Villa Devoto':[-34.6000,-58.5120],'Villa Gral. Mitre':[-34.6150,-58.4680],'Villa Lugano':[-34.6850,-58.4700],'Villa Luro':[-34.6360,-58.5040],'Villa Ortúzar':[-34.5830,-58.4650],'Villa Pueyrredón':[-34.5780,-58.5000],'Villa Real':[-34.6260,-58.5190],'Villa Riachuelo':[-34.6930,-58.4690],'Villa Santa Rita':[-34.6120,-58.4800],'Villa Soldati':[-34.6640,-58.4400],'Villa Urquiza':[-34.5730,-58.4890],'La Plata':[-34.9215,-57.9545],'Escobar':[-34.3489,-58.7922],'San Martin':[-34.5750,-58.5370],'San Isidro':[-34.4710,-58.5280]};
 
 /* ================= Utilidades ================= */
 function h(tag, attrs, kids){
@@ -623,7 +626,7 @@ function tarjeta(x){
   if (x.disp) cb.appendChild(h('div', {class:'snip', text:x.disp}));
   var wa = h('a', {class:'btn btn-wa btn-s', href:waLink(x), target:'_blank', rel:'noopener', 'aria-label':'Consultar por WhatsApp a ' + x.a.nombre, text:'WhatsApp'});
   wa.addEventListener('click', function(e){ e.stopPropagation(); });
-  cb.appendChild(h('div', {class:'cf'}, [h('div', {class:'who'}, ['Asesora: ', h('b', {text:x.a.nombre})]), wa]));
+  cb.appendChild(h('div', {class:'cf'}, [h('div', {class:'who'}, [x.a.rol + ': ', h('b', {text:x.a.nombre})]), wa]));
   c.appendChild(ph); c.appendChild(cb);
   c.addEventListener('click', function(){ abrirDetalle(x); });
   c.addEventListener('keydown', function(e){ if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); abrirDetalle(x); } });
@@ -643,8 +646,8 @@ function titulo(n){
   var op = F.op === 'venta' ? 'en venta' : (F.op === 'alquiler' ? 'en alquiler' : 'en alquiler y venta');
   var t = F.tipos.length === 1 ? F.tipos[0] + 's' : 'Propiedades';
   t = t.replace('PHs', 'PH').replace('Casas', 'Casas');
-  var u = F.barrios.length === 1 ? ' en ' + F.barrios[0] : (F.barrios.length > 1 ? ' en ' + F.barrios.length + ' barrios' : ' en CABA');
-  return t + ' ' + op + (F.barrios.length ? u : ' en CABA');
+  var u = F.barrios.length === 1 ? ' en ' + F.barrios[0] : (F.barrios.length > 1 ? ' en ' + F.barrios.length + ' barrios' : '');
+  return t + ' ' + op + u;
 }
 function render(mas){
   visibles = ordenar(items.filter(function(x){ return pasa(x); }));
@@ -688,7 +691,7 @@ function geocodificar(x){
   function probar(){ return consulta(formas[i]).then(function(c){ if (c) { cache[dir] = {c:c, t:Date.now()}; guardarCache(); return c; } if (++i < formas.length) return probar(); cache[dir] = {c:null, t:Date.now()}; guardarCache(); return null; }); }
   return probar();
 }
-function enCABA(la, lo){ return la > -34.72 && la < -34.52 && lo > -58.54 && lo < -58.33; }
+function enCABA(la, lo){ return la > -35.1 && la < -34.2 && lo > -59.0 && lo < -57.8; }
 var usadas = {};
 function sepL(c, x){ var k = c[0].toFixed(5) + ',' + c[1].toFixed(5); var n = usadas[x.id] !== undefined ? usadas[x.id] : (usadas[x.id] = (usadas['#' + k] = (usadas['#' + k] || 0) + 1) - 1); return n ? [c[0] + (n % 3 - 1) * 0.00018, c[1] + (Math.floor(n / 3) + 1) * 0.00022] : c; }
 function posicion(x){

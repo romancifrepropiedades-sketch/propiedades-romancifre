@@ -42,6 +42,16 @@ def bajar(url, intentos=3):
 
 def listas(local):
     out = []
+    # Asesores sin página propia: su lista es un archivo data/<asesor>.json con solo el link del aviso de Adinco.
+    carpeta = os.path.join(AQUI, '..', 'data')
+    if os.path.isdir(carpeta):
+        for nombre in sorted(os.listdir(carpeta)):
+            if nombre.endswith('.json'):
+                try:
+                    with open(os.path.join(carpeta, nombre), encoding='utf-8') as f:
+                        out += json.load(f)
+                except Exception as e:
+                    print('No se pudo leer', nombre, e, file=sys.stderr)
     for r in REPOS:
         try:
             if local:
@@ -105,10 +115,14 @@ def extraer(html):
         'caracteristicas': sorted(car),
         'precio': p.get('price'), 'moneda': 'USD' if p.get('currencyId') == 'usd' else 'ARS',
         'dir_oculta': bool(p.get('hiddenAddress')),
+        'tipo': (p.get('type') or '').replace('Tipo Casa PH', 'PH').strip(),
+        'operacion': {'Venta': 'venta', 'Alquiler': 'alquiler'}.get(p.get('operation'), None),
+        'direccion': ' '.join(str(a[k]) for k in ('street', 'number') if (a := p.get('address') or {}).get(k)),
+        'barrio': ((p.get('zp_3') or {}).get('name') if (p.get('zp_3') or {}).get('category') == 'Barrio' else '') or (p.get('zp_2') or {}).get('name') or '',
     }
-    # Adinco a veces trae coordenadas por defecto (otra provincia): se descartan las que caen fuera de CABA.
+    # Adinco a veces trae coordenadas por defecto (otra provincia): se descartan las que caen fuera de CABA, GBA y La Plata.
     try:
-        if not (-34.72 < float(r['lat']) < -34.52 and -58.54 < float(r['lng']) < -58.33):
+        if not (-35.1 < float(r['lat']) < -34.2 and -59.0 < float(r['lng']) < -57.8):
             r['lat'] = r['lng'] = None
     except (TypeError, ValueError):
         r['lat'] = r['lng'] = None

@@ -1,8 +1,369 @@
 {
  "avisos": {
+  "369589": {
+   "activo": true,
+   "banos": 1,
+   "barrio": "La Plata",
+   "caracteristicas": [
+    "credito"
+   ],
+   "descripcion": "MONOAMBIENTES - AL FRENTE Y CONTRAFRENTE 34 M2. \nLos revestimientos en cocina son de cerámicos esmaltados. Cocina con mesadas de granito y pileta de acero inoxidable marca Johnson o similar.\nPisos de estar-comedor, baño y cocina de cerámicos cerro negro o similar.\nLas puertas interiores tipo placa, enchapadas en cedro, con marcos de chapa, cocina con muebles bajo mesada.\nSe desarrolló sobre un Lote de 8,66 mts. de frente por 60 mts. de fondo, conformado por dos bloques, contando con 20 unidades funcionales, siete cocheras descubiertas y un espacio con equipamiento para uso en común.\n\nEn planta baja se ubican los accesos y las cocheras y un espacio de uso común equipado con una plaza, la cual contará con parrilla, canteros, bicicletero, iluminación, etc, lo que resulte acorde al proyecto.\n\nBloque frente y contrafrente se desarrollan en cada uno: \nPlanta baja y dos pisos superiores, conformado por 10 unidades funcionales 2 monoambientes en planta baja y 4 monoambientes en el primer nivel y en el tercer nivel se desarrolla 4 monoambientes que cuenta cada uno con una terraza propia con parrillas en piso superior.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nROMAN CIFRE PROPIEDADES\n3221 - 0467\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades\n\nPara más información, llámanos al: 1132213223.\n\nAviso publicado por ROMAN CIFRE PROPIEDADES desde .",
+   "dir_oculta": false,
+   "direccion": "Calle 71 1400",
+   "dorm": 0,
+   "expensas": 30000,
+   "fotos": [
+    "985963_p/5eaaf84fd902f.jpg",
+    "985963_p/5eaaf8561bf0f.jpg",
+    "985963_p/5eaaf8519e545.jpg",
+    "985963_p/5eaaf85478dd1.jpg",
+    "985963_p/5eaaf8558ceab.jpg",
+    "985963_p/5eaaf85349c00.jpg",
+    "985963_p/5eaaf8551f611.jpg",
+    "985963_p/5eaaf85441750.jpg",
+    "985963_p/5eaaf84e3e992.jpg",
+    "985963_p/5eaaf851405f6.jpg",
+    "985963_p/5eaaf84eb474d.jpg",
+    "985963_p/5eaaf852aeff4.jpg",
+    "985963_p/5eaaf8526dd49.jpg",
+    "985963_p/5eaaf84e782a2.jpg",
+    "985963_p/68b9c48b74746.jpg"
+   ],
+   "lat": -34.94562531,
+   "lng": -57.94596863,
+   "m2cubiertos": 30,
+   "m2total": 30,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 39000,
+   "tipo": "Departamento",
+   "titulo": "OPORTUNIDAD a ESTRENAR"
+  },
+  "369704": {
+   "activo": true,
+   "barrio": "Escobar",
+   "descripcion": "LOTE 51 AREA 10 APTO PARA CONSTRUIR u$d 12.000 + 10 cuotas de u$d 500\n\nSan Sebastian Breve Descripcion del Emprendimiento.\nSuperficie total: 1100 ha\nBarrios: 13 (350 lotes promedio por barrio)\n65% del total para espacios comunes\nCancha de Golf de 18 hoyos\n156 ha. total de lagunas \nSuperficie promedio lote: 900 m2 \nÁreas deportivas, comerciales y educativas\nINFRAESTRUCTURA Y SERVICIO\nZona deportiva de 28 ha: cuenta con canchas de tenis, fútbol, club house y pileta.\nZona golf de 65 ha: la cancha contará con 18 hoyos, driving range, putting green y club house.\nEspacio previsto para zona outdoors (5 ha), destinada a actividades de recreación.\nEspacio previsto para zona hípica (10 ha).\nEspacio previsto para sector educativo (6 ha).\nEspacio previsto para zona comercial (6 ha), para San Sebastián y \notros barrios cercanos.\nEspacio previsto para zona pueblo (10 ha), sector gastronómico y de recreación.\n\nCMPSI 5957 - CUCICBA 5634",
+   "dir_oculta": false,
+   "direccion": "Ramal Escobar 100",
+   "fotos": [
+    "407963_p/5eaaf6d6642dd.jpg",
+    "407963_p/5eaaf6d8e7335.jpg",
+    "407963_p/5eaaf6d6badf9.jpg",
+    "407963_p/5eaaf6d78185d.jpg",
+    "407963_p/5eaaf6d804294.jpg",
+    "407963_p/5eaaf6d743468.jpg",
+    "407963_p/5eaaf6d89ffa9.jpg",
+    "407963_p/5eaaf6d61c4ff.jpg",
+    "407963_p/5eaaf6d856ffa.jpg",
+    "407963_p/68e563dfdb453.jpg"
+   ],
+   "lat": -34.34033585,
+   "lng": -58.78503036,
+   "m2total": 900,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 12000,
+   "tipo": "Terreno",
+   "titulo": "LOTE - COUNTRY SAN SEBASTIAN"
+  },
+  "401629": {
+   "activo": true,
+   "antiguedad": 14,
+   "banos": 2,
+   "barrio": "Monserrat",
+   "caracteristicas": [
+    "profesional",
+    "seguridad"
+   ],
+   "descripcion": "EXCELENTE OFICINA EN TORRE PREMIUM CON SEGURIDAD. \nUBICADA EN LA ESQUINA, AL FRENTE. TODO VIDRIADO DOBLE, LO QUE PERMITE UNA PERFECTA AISLACIÓN SONORA Y TÉRMICA. ADEMÁS HACE QUE POSEA LUMINOSIDAD TODO EL DÍA Y UNA HERMOSA VISTA ABIERTA DONDE SE PUEDE APRECIAR LA CIUDAD Y LA AV. 9 DE JULIO, ORIENTACIÓN NORTE.\n80M2 TOTALES APROXIMADOS, EXCELENTE DISTRIBUCIÓN.\nKITCHENETTE.\nBAÑO.\nESPACIO COMO DEPÓSITO.\nLA TORRE JACARANDÁ, DE 21 PISOS, TIENE UNA ANTIGÜEDAD APROXIMADA 14 AÑOS.\nAMPLIO HALL DE ENTRADA CON DECORACIÓN EN PISOS Y REVESTIMIENTOS DE PRIMERA CALIDAD.\nCUENTA CON PERSONAL DE RECEPCIÓN Y SEGURIDAD 24HS, CÁMARAS EN TODOS LOS ESPACIOS COMUNES.\nCOCHERA CUBIERTA OPCIONAL, DE FÁCIL ACCESO POR RAMPA, CON ENTRADA SOBRE LA CALLE ALSINA.\nTERRAZA CON ACCESO, DONDE SE PUEDE DISFRUTAR Y APRECIAR UNA VISTA PANORÁMICA EXCEPCIONAL DE LA CIUDAD.\n3 ASCENSORES AUTOMÁTICOS THYSSEN.\nSE ENCUENTRA UBICADA EN LA ZONA CÉNTRICA DE LA CIUDAD, EN EL BARRIO DE MONSERRAT, SOBRE LA PRINCIPAL AVENIDA 9 DE JULIO, CERCA DE EXCELENTES LUGARES TURÍSTICOS, ESPECTÁCULOS, UNIVERSIDADES UADE - UCA - ITBA .\n LA ZONA CUENTA CON INNUMERABLES MEDIOS DE TRANSPORTE FACILITANDO EL ACCESO A TODOS LOS DESTINOS.\n\nTOMAMOS PROPIEDADES EN PARTE DE PAGO.\nREALIZAMOS OPERACIONES SIMULTÁNEAS.\n\nEsta unidad cumple con la ley 5115.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nLlámenos para conocer más en detalle esta propiedad!\nTel: 3221 0467\nEmail: tasaciones@romancifre.com.ar\nROMAN CIFRE Propiedades\nwww.romancifre.com.ar\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "Bernardo De Irigoyen 200",
+   "fotos": [
+    "926104_p/5f18a76187f15.jpg",
+    "926104_p/5f18a7613dd41.jpg",
+    "926104_p/5f18a760cf5ad.jpg",
+    "926104_p/5f18a75fbcb8e.jpg",
+    "926104_p/5f18a762db6b8.jpg",
+    "926104_p/5f18a76219d8d.jpg",
+    "926104_p/5f18a7604020c.jpg",
+    "926104_p/5f18a762893e7.jpg",
+    "926104_p/5f18a761c141e.jpg",
+    "926104_p/5f18a76004751.jpg",
+    "926104_p/5f18a75f9da7b.jpg",
+    "926104_p/5f18a83bcacb2.jpg",
+    "926104_p/5f18a83bebcf6.jpg",
+    "926104_p/5f18a7864056b.jpg"
+   ],
+   "lat": -34.61072922,
+   "lng": -58.38053131,
+   "m2cubiertos": 80,
+   "m2total": 80,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 200000,
+   "tipo": "Oficina",
+   "titulo": "Oficina en Torre Premium con Seguridad."
+  },
+  "402008": {
+   "activo": true,
+   "antiguedad": 0,
+   "banos": 2,
+   "barrio": "Monserrat",
+   "caracteristicas": [
+    "profesional",
+    "seguridad"
+   ],
+   "descripcion": "EXCELENTE OFICINA EN TORRE PREMIUM CON SEGURIDAD. INTERNO\n120M TOTALES APROXIMADOS. EXCELENTE DISTRIBUCIÓN.\n2 BAÑOS.\nLA TORRE JACARANDÁ, DE 21 PISOS, TIENE UNA ANTIGÜEDAD APROXIMADA 14 AÑOS.\nAMPLIO HALL DE ENTRADA CON DECORACIÓN EN PISOS Y REVESTIMIENTOS DE PRIMERA CALIDAD.\nCUENTA CON PERSONAL DE RECEPCIÓN Y SEGURIDAD 24HS, CÁMARAS EN TODOS LOS ESPACIOS COMUNES.\nCOCHERA CUBIERTA OPCIONAL, DE FÁCIL ACCESO POR RAMPA, CON ENTRADA SOBRE LA CALLE ALSINA.\nTERRAZA CON ACCESO, DONDE SE PUEDE DISFRUTAR Y APRECIAR UNA VISTA PANORÁMICA EXCEPCIONAL DE LA CIUDAD.\n3 ASCENSORES AUTOMÁTICOS THYSSEN.\nSE ENCUENTRA UBICADA EN LA ZONA CÉNTRICA DE LA CIUDAD, EN EL BARRIO DE MONSERRAT, SOBRE LA PRINCIPAL AVENIDA 9 DE JULIO, CERCA DE EXCELENTES LUGARES TURÍSTICOS, ESPECTÁCULOS, UNIVERSIDADES UADE - UCA - ITBA .\n LA ZONA CUENTA CON INNUMERABLES MEDIOS DE TRANSPORTE FACILITANDO EL ACCESO A TODOS LOS DESTINOS.\n\nTOMAMOS PROPIEDADES EN PARTE DE PAGO.\nREALIZAMOS OPERACIONES SIMULTÁNEAS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nROMAN CIFRE PROPIEDADES\n3221 - 0467\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "Bernardo De Irigoyen 200",
+   "fotos": [
+    "800204_p/5f1b36b9c02df.jpg",
+    "800204_p/5f1b36ba110d9.jpg",
+    "800204_p/6a2c3483f2f3b.jpg",
+    "800204_p/6a2c3483b9ee6.jpg",
+    "800204_p/6a2c34846acc6.jpg",
+    "800204_p/6a2c348469a5d.jpg",
+    "800204_p/6a2c348436490.jpg",
+    "800204_p/6a2c34b90247b.jpg",
+    "800204_p/6a2c34cdd39b1.jpg"
+   ],
+   "lat": -34.61072922,
+   "lng": -58.38053131,
+   "m2cubiertos": 120,
+   "m2total": 120,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 200000,
+   "tipo": "Oficina",
+   "titulo": "Oficina en Torre Premium con Seguridad."
+  },
+  "402015": {
+   "activo": true,
+   "antiguedad": 0,
+   "banos": 2,
+   "barrio": "Monserrat",
+   "caracteristicas": [
+    "profesional",
+    "seguridad"
+   ],
+   "descripcion": "EXCELENTE OFICINA EN TORRE PREMIUM CON SEGURIDAD. \n160M2 TOTALES APROXIMADOS, EXCELENTE DISTRIBUCIÓN.\nKITCHENETTE.\n2 BAÑOS.\nESPACIO COMO DEPÓSITO.\nLA TORRE JACARANDÁ, DE 21 PISOS, TIENE UNA ANTIGÜEDAD APROXIMADA 14 AÑOS.\nAMPLIO HALL DE ENTRADA CON DECORACIÓN EN PISOS Y REVESTIMIENTOS DE PRIMERA CALIDAD.\nCUENTA CON PERSONAL DE RECEPCIÓN Y SEGURIDAD 24HS, CÁMARAS EN TODOS LOS ESPACIOS COMUNES.\nCOCHERA CUBIERTA OPCIONAL, DE FÁCIL ACCESO POR RAMPA, CON ENTRADA SOBRE LA CALLE ALSINA.\nTERRAZA CON ACCESO, DONDE SE PUEDE DISFRUTAR Y APRECIAR UNA VISTA PANORÁMICA EXCEPCIONAL DE LA CIUDAD.\n3 ASCENSORES AUTOMÁTICOS THYSSEN.\nSE ENCUENTRA UBICADA EN LA ZONA CÉNTRICA DE LA CIUDAD, EN EL BARRIO DE MONSERRAT, SOBRE LA PRINCIPAL AVENIDA 9 DE JULIO, CERCA DE EXCELENTES LUGARES TURÍSTICOS, ESPECTÁCULOS, UNIVERSIDADES UADE - UCA - ITBA .\n LA ZONA CUENTA CON INNUMERABLES MEDIOS DE TRANSPORTE FACILITANDO EL ACCESO A TODOS LOS DESTINOS.\n\nTOMAMOS PROPIEDADES EN PARTE DE PAGO.\nREALIZAMOS OPERACIONES SIMULTÁNEAS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nROMAN CIFRE PROPIEDADES\n3221 - 0467\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "Bernardo De Irigoyen 200",
+   "fotos": [
+    "510204_p/5f1b3a8ce0be3.jpg",
+    "510204_p/5f1b3a8d1ad6d.jpg",
+    "510204_p/6a2c33bee6825.jpg",
+    "510204_p/6a2c33bea3859.jpg",
+    "510204_p/6a2c33bf54dc3.jpg",
+    "510204_p/6a2c33bf14a87.jpg",
+    "510204_p/6a2c33bf12b54.jpg",
+    "510204_p/6a2c33bf7ac68.jpg",
+    "510204_p/6a2c33bee90f8.jpg",
+    "510204_p/6a2c332844843.jpg"
+   ],
+   "lat": -34.61072922,
+   "lng": -58.38053131,
+   "m2cubiertos": 160,
+   "m2total": 160,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 250000,
+   "tipo": "Oficina",
+   "titulo": "Oficina en Torre Premium con Seguridad."
+  },
+  "504590": {
+   "activo": true,
+   "barrio": "Belgrano",
+   "cocheras": 1,
+   "descripcion": "COCHERA FIJA CON GRAN MANIOBRABILIDAD EN EDIFICO DE COCHERAS.\nMUY BUENAS DIMENSIONES.\nACCESO POR RAMPA Y PORTÓN CON CONTROL REMOTO.\nUBICADA EN EL 3er. PISO.\nEXCELENTE UBICACIÓN, A 2 CUADRAS DE AV. CRAMER Y A 3 CUADRAS DE AV. CABILDO.\nCON ENCARGADO EN HORARIOS EXTENDIDOS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI",
+   "dir_oculta": false,
+   "direccion": "Moldes 2200",
+   "fotos": [
+    "095405_p/60f8775d8f4ff.jpg",
+    "095405_p/60f87768d7097.jpg",
+    "095405_p/60f87762cde04.jpg",
+    "095405_p/60f8786e556b6.jpg"
+   ],
+   "lat": -34.56291199,
+   "lng": -58.46035385,
+   "m2cubiertos": 13,
+   "m2total": 13,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 13000,
+   "tipo": "Cochera",
+   "titulo": "GRAN OPORTUNIDAD DE COCHERA FIJA"
+  },
+  "504592": {
+   "activo": true,
+   "barrio": "Belgrano",
+   "cocheras": 1,
+   "descripcion": "COCHERA FIJA CON GRAN MANIOBRABILIDAD EN EDIFICO DE COCHERAS.\nMUY BUENAS DIMENSIONES 15M2.-\nACCESO POR RAMPA Y PORTÓN CON CONTROL REMOTO.\nUBICADA EN EL 2do. PISO.\nEXCELENTE UBICACIÓN, A 2 CUADRAS DE AV. CRAMER Y A 3 CUADRAS DE AV. CABILDO.\nCON ENCARGADO EN HORARIOS EXTENDIDOS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "Moldes 2400",
+   "fotos": [
+    "295405_p/60f87aad9f47a.jpg",
+    "295405_p/60f87a8abcad4.jpg",
+    "295405_p/60f87a90453dd.jpg",
+    "295405_p/60f87a988086d.jpg",
+    "295405_p/60f879ff2ccc8.jpg"
+   ],
+   "lat": -34.56074142,
+   "lng": -58.46234894,
+   "m2cubiertos": 15,
+   "m2total": 15,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 16000,
+   "tipo": "Cochera",
+   "titulo": "GRAN OPORTUNIDAD DE COCHERA FIJA EN BELGRANO"
+  },
+  "512179": {
+   "activo": true,
+   "banos": 1,
+   "barrio": "La Plata",
+   "descripcion": "Monoambiente divisible A ESTRENAR - ENTREGA INMEDIATA \n\nMONOAMBIENTE en PB al CONTRAFRENTE 46 M2.\nLos revestimientos en cocina son de cerámicos esmaltados. Cocina con mesadas de granito y pileta de acero inoxidable marca Johnson o similar.\nPisos de estar-comedor, baño y cocina de cerámicos cerro negro o similar.\nLas puertas interiores tipo placa, enchapadas en cedro, con marcos de chapa, cocina con muebles bajo mesada.\n\nEl Proyecto se desarrolló sobre un Lote de 8,66 mts. de frente por 60 mts. de fondo, conformado por dos bloques, contando con 20 unidades funcionales, siete cocheras descubiertas y un espacio con equipamiento para uso en común.\n\nEn planta baja se ubican los accesos y las cocheras y un espacio de uso común equipado con un a plaza, la cual cuenta con parrilla, canteros, bicicletero, iluminación, etc,\n\nBloque frente y contrafrente se desarrollan en cada uno:\nPlanta baja y dos pisos superiores, conformado por 10 unidades funcionales 2 monoambientes en planta baja y 4 monoambientes en el primer nivel y en el tercer nivel se desarrolla 4 monoambientes que cuenta cada uno con una terraza propia con parrillas en piso superior.\nCOCHERAS U$D 12.000.-\n\nTOMAMOS PROPIEDADES EN PARTE DE PAGO.\nREALIZAMOS OPERACIONES SIMULTÁNEAS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nROMAN CIFRE PROPIEDADES\n3221 - 0467\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "71 1400",
+   "dorm": 1,
+   "fotos": [
+    "971215_p/611d43326f3ae.jpg",
+    "971215_p/611d433920646.jpg",
+    "971215_p/6a398e3727556.jpg",
+    "971215_p/6a398e37467a4.jpg",
+    "971215_p/6a398e36d99f7.jpg",
+    "971215_p/611d4348bfb55.jpg",
+    "971215_p/611d435155934.jpg",
+    "971215_p/6a398e37924d2.jpg",
+    "971215_p/611d4359b07c1.jpg",
+    "971215_p/6a398e374e498.jpg",
+    "971215_p/6a398e36b0d13.jpg",
+    "971215_p/6a398e64765e4.jpg"
+   ],
+   "lat": -34.94517517,
+   "lng": -57.94551849,
+   "m2cubiertos": 40,
+   "m2total": 40,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 50000,
+   "tipo": "Departamento",
+   "titulo": "OPORTUNIDAD DEPTO MONOAMBIENTE DIVISIBLE"
+  },
+  "6084699": {
+   "activo": true,
+   "barrio": "San Martin",
+   "descripcion": "Galpon con techo parabólico de 10 m de altura. Superficie 1300 m2\nOficinas en 1er y 2do piso. Áreas de trabajo amplias. Despachos y salas de reuniones. Superficie 300 m2\nEl terreno tiene doble frente con ingreso de vehiculos. \nEn la PB cuenta con un espacio para control de calidad o laboratorio.\nVestuarios y baños para dotación de 30 personas.\nPosibilidad de alquilar terreno en la parte posterior para usar de playa de maniobras con salida a 2 calles.\nMuy buena ubicacion, cerca de Av. Constituyentes.\n\nContactanos para saber más sobre esta propiedad!\nTel: 3221-0467 // WhatsApp: 11 2164-1671",
+   "dir_oculta": false,
+   "direccion": "Mendoza 2700",
+   "fotos": [
+    "9964806_c/64e647817e2f8.jpg",
+    "9964806_c/64e64781297f7.jpg",
+    "9964806_c/64e647769c7df.jpg",
+    "9964806_c/64e647762b2fa.jpg",
+    "9964806_c/64e6477e50be9.jpg",
+    "9964806_c/64e64776ef42a.jpg",
+    "9964806_c/64e6477739347.jpg",
+    "9964806_c/64e64778d8f13.jpg",
+    "9964806_c/64e647797b09b.jpg",
+    "9964806_c/64e64779f12e2.jpg",
+    "9964806_c/64e64779f232c.jpg",
+    "9964806_c/64e6477aee3e5.jpg",
+    "9964806_c/64e6477b571e0.jpg",
+    "9964806_c/64e6477b80620.jpg",
+    "9964806_c/64e6477c3c332.jpg",
+    "9964806_c/64e6477c9902b.jpg",
+    "9964806_c/64e647800f2bb.jpg",
+    "9964806_c/64e64780c96aa.jpg",
+    "9964806_c/64e6477d6717c.jpg",
+    "9964806_c/64e6477f60898.jpg",
+    "9964806_c/64e6477ff2250.jpg",
+    "9964806_c/64e6477f78a26.jpg",
+    "9964806_c/64e6477e83669.jpg",
+    "9964806_c/64e6477d883a6.jpg",
+    "9964806_c/64e64e049f79b.jpg",
+    "9964806_p/6a48010c95bdc.jpg"
+   ],
+   "lat": -34.55647278,
+   "lng": -58.52582932,
+   "m2cubiertos": 1350,
+   "m2total": 2350,
+   "moneda": "ARS",
+   "operacion": "alquiler",
+   "precio": 8000000,
+   "tipo": "Galpón",
+   "titulo": "GALPON EN ALQUILER EN SAN MARTIN"
+  },
+  "6342033": {
+   "activo": true,
+   "antiguedad": 45,
+   "banos": 1,
+   "barrio": "San Isidro",
+   "caracteristicas": [
+    "profesional"
+   ],
+   "descripcion": "OFICINA EN ALQUILER SAN ISIDRO (A METROS DE TRIBUNALES)\n\nUbicación estratégica ideal para estudios profesionales y actividades comerciales.\nLa oficina presenta orientación al contrafrente, lo que garantiza un espacio muy luminoso y de ambiente sereno.\nSe compone de dos ambientes separados por mampara de vidrio, permitiendo una excelente distribución de trabajo sin perder integración visual.\nDispone de un gran ventanal con vista completamente despejada que aporta amplitud y confort.\nCaracterísticas:\n\nBaños de uso común en el pasillo\n\nPisos alfombrados\n\nEntorno profesional a pasos de Tribunales\n\nUna oportunidad ideal para instalar su actividad en una zona consolidada y de alta demanda.",
+   "dir_oculta": false,
+   "direccion": "Ituzaingo 300",
+   "dorm": 1,
+   "expensas": 120000,
+   "fotos": [
+    "3302436_p/680bd5c88e833.jpg",
+    "3302436_p/693191a0b8537.jpg",
+    "3302436_p/680bd5c766dcc.jpg",
+    "3302436_p/680bd5c7b1849.jpg",
+    "3302436_p/693191a0e9f7f.jpg",
+    "3302436_p/680bd5c8cabaf.jpg",
+    "3302436_p/680bd5c9209a7.jpg",
+    "3302436_p/693191be5972b.jpg"
+   ],
+   "lat": -34.46950912,
+   "lng": -58.5124855,
+   "m2cubiertos": 22,
+   "m2total": 22,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 40000,
+   "tipo": "Oficina",
+   "titulo": "OFICINA EN VENTA - SAN ISIDRO- EXCELENTE OPORTUNIDAD!"
+  },
+  "6364685": {
+   "activo": true,
+   "antiguedad": 45,
+   "banos": 1,
+   "barrio": "San Isidro",
+   "caracteristicas": [
+    "profesional"
+   ],
+   "descripcion": "OFICINA EN ALQUILER SAN ISIDRO (A METROS DE TRIBUNALES)\n\nExcelente opción para uso comercial o profesional, ubicada en una zona estratégica y de gran circulación.\nLa unidad se encuentra orientada al contrafrente, lo que garantiza muy buena luz natural y un ambiente tranquilo.\nSe distribuye en 2 ambientes divididos por mampara de vidrio, brindando funcionalidad y privacidad sin perder luminosidad.\nCuenta con un gran ventanal con vista abierta, lo que aporta amplitud visual al espacio.\n\nBaños de uso común ubicados en el pasillo\n\nPisos alfombrados en buen estado\n\nUna oficina práctica, luminosa y en una ubicación inmejorable para profesionales y estudios jurídicos.",
+   "dir_oculta": false,
+   "direccion": "Ituzaingo 300",
+   "dorm": 1,
+   "expensas": 120000,
+   "fotos": [
+    "5864636_p/6864291c68011.jpg",
+    "5864636_p/6864291d1f794.jpg",
+    "5864636_p/6864291c8ed72.jpg",
+    "5864636_p/69318e686d7ce.jpg",
+    "5864636_p/69318e6895eae.jpg",
+    "5864636_p/6864291d47e8a.jpg",
+    "5864636_p/6864291d71692.jpg",
+    "5864636_p/69318e8d916ea.jpg"
+   ],
+   "lat": -34.46950912,
+   "lng": -58.5124855,
+   "m2cubiertos": 22,
+   "m2total": 22,
+   "moneda": "ARS",
+   "operacion": "alquiler",
+   "precio": 300000,
+   "tipo": "Oficina",
+   "titulo": "OFICINA EN ALQUILER - SAN ISIDRO"
+  },
   "6433896": {
    "activo": true,
    "banos": 4,
+   "barrio": "Centro / Microcentro",
    "caracteristicas": [
     "aire",
     "profesional",
@@ -10,6 +371,7 @@
    ],
    "descripcion": "Oficinas en Edificio Corporativo con Seguridad 24 Horas\n\nUbicadas en un edificio exclusivo de oficinas, estas superficies ofrecen un entorno corporativo de primer nivel, ideal para empresas que buscan espacios amplios, funcionales y adaptables, con posibilidad de anexar unidades según sus necesidades.\n\nCaracterísticas principales:\n* Seguridad 24 horas\n* Recepción profesional\n* Tres ascensores\n* Cocheras disponibles\n* Instalaciones de redes y cableado estructurado\n* Sistema de climatización por ductos\n\nLas oficinas cuentan con excelente distribución para puestos de trabajo y salas de reuniones, y conexiones eléctricas optimizadas.\n\nUbicación estratégica:\nA metros de Diagonal Norte y Plaza de Mayo, con fácil acceso a líneas de subte y múltiples medios de transporte. Un punto clave para empresas que valoran la conectividad, la comodidad y la proyección institucional.\n\nDisponibilidad:\nContamos con diferentes tipologías de oficinas. Consultá por más opciones y encontrá la que mejor se adapta a tu empresa.",
    "dir_oculta": false,
+   "direccion": "Alsina 700",
    "dorm": 5,
    "fotos": [
     "6983346_p/6a186369e2c6c.jpg",
@@ -35,15 +397,15 @@
    "m2cubiertos": 144,
    "m2total": 144,
    "moneda": "USD",
+   "operacion": "alquiler",
    "precio": 600,
+   "tipo": "Oficina",
    "titulo": "OFICINA COMERCIAL ALQUILER ZONA DISTRITO IA 144M2 UF 76"
-  },
-  "6433907": {
-   "activo": false
   },
   "6433910": {
    "activo": true,
    "banos": 4,
+   "barrio": "Monserrat",
    "caracteristicas": [
     "aire",
     "profesional",
@@ -51,6 +413,7 @@
    ],
    "descripcion": "Oficinas en Edificio Corporativo con Seguridad 24 Horas\n\nUbicadas en un edificio exclusivo de oficinas, estas superficies ofrecen un entorno corporativo de primer nivel, ideal para empresas que buscan espacios amplios, funcionales y adaptables, con posibilidad de anexar unidades según sus necesidades.\n\nCaracterísticas principales:\n* Seguridad 24 horas\n* Recepción profesional\n* Tres ascensores\n* Cocheras disponibles\n* Instalaciones de redes y cableado estructurado\n* Sistema de climatización por ductos\n\nLas oficinas cuentan con excelente distribución para puestos de trabajo y salas de reuniones, y conexiones eléctricas optimizadas.\n\nUbicación estratégica:\nA metros de Diagonal Norte y Plaza de Mayo, con fácil acceso a líneas de subte y múltiples medios de transporte. Un punto clave para empresas que valoran la conectividad, la comodidad y la proyección institucional.\n\nDisponibilidad:\nContamos con diferentes tipologías de oficinas. Consultá por más opciones y encontrá la que mejor se adapta a tu empresa.",
    "dir_oculta": false,
+   "direccion": "Alsina 700",
    "dorm": 5,
    "fotos": [
     "0193346_p/6941841f834b8.jpg",
@@ -71,12 +434,15 @@
    "m2cubiertos": 175,
    "m2total": 175,
    "moneda": "USD",
+   "operacion": "alquiler",
    "precio": 700,
+   "tipo": "Oficina",
    "titulo": "OFICINA COMERCIAL ALQUILER ZONA DISTRITO IA  175M2 UF 49"
   },
   "6433912": {
    "activo": true,
    "banos": 4,
+   "barrio": "Monserrat",
    "caracteristicas": [
     "aire",
     "profesional",
@@ -84,6 +450,7 @@
    ],
    "descripcion": "Oficinas en Edificio Corporativo con Seguridad 24 Horas\n\nUbicadas en un edificio exclusivo de oficinas, estas superficies ofrecen un entorno corporativo de primer nivel, ideal para empresas que buscan espacios amplios, funcionales y adaptables, con posibilidad de anexar unidades según sus necesidades.\n\nCaracterísticas principales:\n* Seguridad 24 horas\n* Recepción profesional\n* Tres ascensores\n* Cocheras disponibles\n* Instalaciones de redes y cableado estructurado\n* Sistema de climatización por ductos\n\nLas oficinas cuentan con excelente distribución para puestos de trabajo y salas de reuniones, y conexiones eléctricas optimizadas.\n\nUbicación estratégica:\nA metros de Diagonal Norte y Plaza de Mayo, con fácil acceso a líneas de subte y múltiples medios de transporte. Un punto clave para empresas que valoran la conectividad, la comodidad y la proyección institucional.\n\nDisponibilidad:\nContamos con diferentes tipologías de oficinas. Consultá por más opciones y encontrá la que mejor se adapta a tu empresa.",
    "dir_oculta": false,
+   "direccion": "Alsina 700",
    "fotos": [
     "2193346_p/6a185f6e0fced.jpg",
     "2193346_p/694184bfae749.jpg",
@@ -98,12 +465,15 @@
    "m2cubiertos": 111,
    "m2total": 111,
    "moneda": "USD",
+   "operacion": "alquiler",
    "precio": 500,
+   "tipo": "Oficina",
    "titulo": "OFICINA COMERCIAL ALQUILER ZONA DISTRITO IA  111M2 UF 88"
   },
   "6433918": {
    "activo": true,
    "banos": 1,
+   "barrio": "Centro / Microcentro",
    "caracteristicas": [
     "aire",
     "profesional",
@@ -111,6 +481,7 @@
    ],
    "descripcion": "Oficinas en Edificio Corporativo con Seguridad 24 Horas\n\nUbicadas en un edificio exclusivo de oficinas, estas superficies ofrecen un entorno corporativo de primer nivel, ideal para empresas que buscan espacios amplios, funcionales y adaptables, con posibilidad de anexar unidades según sus necesidades.\n\nCaracterísticas principales:\n* Seguridad 24 horas\n* Recepción profesional\n* Tres ascensores\n* Cocheras disponibles\n* Instalaciones de redes y cableado estructurado\n* Sistema de climatización por ductos, con sistema individial por oficina y por piso \n\nLas oficinas cuentan con excelente distribución para puestos de trabajo y salas de reuniones, y conexiones eléctricas optimizadas.\n\nUbicación estratégica:\nA metros de Diagonal Norte y Plaza de Mayo, con fácil acceso a líneas de subte y múltiples medios de transporte. Un punto clave para empresas que valoran la conectividad, la comodidad y la proyección institucional.\n\nDisponibilidad:\nContamos con diferentes tipologías de oficinas. Consultá por más opciones y encontrá la que mejor se adapta a tu empresa.",
    "dir_oculta": false,
+   "direccion": "Alsina 700",
    "fotos": [
     "8193346_p/694186151db32.jpg",
     "8193346_p/6941861549654.jpg",
@@ -123,12 +494,58 @@
    "m2cubiertos": 115,
    "m2total": 129,
    "moneda": "USD",
+   "operacion": "alquiler",
    "precio": 550,
+   "tipo": "Oficina",
    "titulo": "OFICINA EDIFICIO CORPORATIVO ZONA DISTRITO IA  129 M2 UF 48"
+  },
+  "6443003": {
+   "activo": true,
+   "antiguedad": 50,
+   "banos": 1,
+   "barrio": "Belgrano",
+   "caracteristicas": [
+    "ascensor",
+    "balcon",
+    "credito",
+    "terraza"
+   ],
+   "cocheras": 1,
+   "descripcion": "VENTA DEPARTAMENTO 2 AMBIENTES CON RENTA | IDEAL INVERSIÓN\n\nExcelente oportunidad para inversores: unidad con renta vigente hasta febrero 2028.\nLa propiedad se distingue por su balcón aterrazado corrido al frente, que aporta amplitud y una destacada luminosidad natural. El living-comedor es amplio y muy luminoso, con pisos de cerámicos renovados, y cuenta con un cerramiento vidriado en parte del balcón que genera un agradable efecto de tragaluz, potenciando la entrada de luz.\nLa cocina fue completamente reciclada e integrada al living mediante una moderna barra desayunadora. Se encuentra equipada con artefactos de cocina y calefón.\n\nEl baño es completo, con bañera y ventilación natural gracias a sus ventanales.\n\nEl dormitorio ofrece excelente iluminación, placard de pared a pared y baulera, con pisos de pinotea restaurados, que aportan calidez y estilo.\n\nEdificio de aproximadamente 50 años de antigüedad, en buen estado de mantenimiento, conservando detalles de época.\n\nExpensas: $210.000\n\n Renta activa hasta febrero 2028\n Muy luminoso\n Cocina reciclada\n Balcón aterrazado al frente\n\nUna inversión sólida con excelente proyección.\n\nCumple Ley 5115.\nMat. Nº 5634 CUCICBA | Mat. Nº 5957 CSI\n\nPara más información:\nTel. 3221-0467\n[tasaciones@romancifre.com.ar](mailto:tasaciones@romancifre.com.ar)\nROMAN CIFRE Propiedades\nResponsable Matriculado: Ariel Cifre CUCICBA 5634 / CSI 5957",
+   "dir_oculta": false,
+   "direccion": "Moldes 2300",
+   "dorm": 1,
+   "expensas": 210000,
+   "fotos": [
+    "3003446_p/6966829b68b3b.jpg",
+    "3003446_p/6966829b1912f.jpg",
+    "3003446_p/697a0e5974e09.jpg",
+    "3003446_p/6966829b850c1.jpg",
+    "3003446_p/6966829ba3ee2.jpg",
+    "3003446_p/6966829bba4ac.jpg",
+    "3003446_p/697a0e9e0e9b9.jpg",
+    "3003446_p/6966829c13eb8.jpg",
+    "3003446_p/6966829befba8.jpg",
+    "3003446_p/6966829bd21ff.jpg",
+    "3003446_p/6966829b544aa.jpg",
+    "3003446_p/6966829b3e483.jpg",
+    "3003446_p/697a0f112fe5a.jpg",
+    "3003446_p/6966829c30dd2.jpg"
+   ],
+   "lat": -34.56175232,
+   "lng": -58.46131897,
+   "m2cubiertos": 50,
+   "m2total": 70,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 159000,
+   "tipo": "Departamento",
+   "titulo": "DOS AMBIENTES CON BALCÓN ATERRAZADO"
   },
   "6504368": {
    "activo": true,
    "banos": 1,
+   "barrio": "Retiro",
    "caracteristicas": [
     "ascensor",
     "profesional",
@@ -136,6 +553,7 @@
    ],
    "descripcion": "MONOAMBIENTE EN PLENO CENTRO PORTEÑO IDEAL INVERSIÓN, VIVIENDA O USO PROFESIONAL\n\nExcelente monoambiente ubicado sobre Esmeralda al 600, entre Viamonte y Tucumán, en una de las zonas más estratégicas y conectadas de la Ciudad de Buenos Aires. A metros de la Av. 9 de Julio, con acceso inmediato a múltiples líneas de subte, Metrobus, universidades, teatros, centros comerciales y los principales polos turísticos y corporativos de la ciudad.\n\nLa unidad se destaca por su gran luminosidad, gracias a su amplio ventanal que permite un excelente ingreso de luz natural durante gran parte del día. Cuenta con un cómodo ambiente principal de muy buena distribución, kitchenette funcional con cerramiento de madera, equipada con mesada, alacena, bajo mesada y cocina eléctrica, además de un baño completo con ducha y espacio de guardado.\n\nEl departamento se encuentra en muy buen estado de conservación, ofreciendo una solución práctica y funcional tanto para vivienda permanente como para quienes buscan una propiedad para renta temporaria o uso profesional.\n\nEl edificio brinda excelentes servicios y comodidades que aportan seguridad y confort:\n\n Vigilancia y seguridad las 24 horas.\n Encargado con vivienda permanente.\n Sistema de cámaras de seguridad.\n Calefacción central.\n Agua caliente central.\n Personal de limpieza.\n Terraza de uso común.\n\nSu privilegiada ubicación, sumada a los servicios del edificio y al constante movimiento de la zona, convierten a esta propiedad en una excelente oportunidad para inversores, estudiantes, profesionales o quienes buscan vivir en el centro de la ciudad con todos los medios de transporte al alcance.",
    "dir_oculta": false,
+   "direccion": "Esmeralda 600",
    "dorm": 0,
    "fotos": [
     "8634056_p/6a35579cb151b.jpg",
@@ -166,15 +584,19 @@
    "m2cubiertos": 30,
    "m2total": 30,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 51000,
+   "tipo": "Departamento",
    "titulo": "DEPARTAMENTO MONOAMBIENTE EXCELENTE UBICACION"
   },
   "6504426": {
    "activo": true,
    "antiguedad": 30,
+   "barrio": "Retiro",
    "cocheras": 1,
    "descripcion": "COCHERA FIJA EN VENTA EXCELENTE UBICACIÓN EN RETIRO\n\nEsmeralda al 600 Ciudad de Buenos Aires\n\nCochera fija identificada como Unidad Funcional N.º 52, ubicada en el 2.º piso de edificio destinado a estacionamiento.\n\nLa cochera cuenta con una superficie aproximada de 5 m² y se encuentra dentro de un edificio con acceso controlado, ideal para quienes buscan seguridad y practicidad en una de las zonas con mayor demanda de estacionamiento de la ciudad.\n\nCaracterísticas destacadas:\nCochera fija (Unidad Funcional).\nUbicada en el 2.º piso.\nSuperficie aproximada: 5 m².\nAcceso cómodo y funcional.\nVigilancia permanente las 24 horas.\nSistema de cámaras de seguridad.\nEdificio exclusivo de cocheras.\nUbicación estratégica\n\nEmplazada sobre Esmeralda al 600, entre Viamonte y Tucumán, en una de las áreas más dinámicas de la Ciudad de Buenos Aires. A metros de la Av. 9 de Julio, con excelente conectividad mediante múltiples líneas de subte, Metrobus y una amplia oferta de oficinas, organismos públicos, entidades financieras, hoteles y comercios.\n\nLa constante actividad corporativa y comercial de la zona convierte a esta cochera en una excelente alternativa tanto para uso personal como para obtener una renta mediante alquiler.",
    "dir_oculta": false,
+   "direccion": "Esmeralda 600",
    "fotos": [
     "6244056_p/6a35688028766.jpg",
     "6244056_p/6a35688052c1e.jpg",
@@ -191,21 +613,53 @@
    "m2cubiertos": 5,
    "m2total": 5,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 15000,
+   "tipo": "Cochera",
    "titulo": "COCHERA CUBIERTA  UF 52 EXCELENTE UBICACION RETIRO"
   },
-  "6505799": {
-   "activo": false
+  "6506881": {
+   "activo": true,
+   "banos": 5,
+   "barrio": "San Martin",
+   "descripcion": "Galpon industrial de 1700 m2 con entrada por Bourchard y tambien por Diagonal Santa Rosalia. En ambos ingresos permite la entrada de camiones semi por altura y maniobrabilidad.\nEl galpon cuenta con techos de mas de 6 m de altura permitiendo la instalacion de racks en altura. Los pisos estan preparados para la circulacion de autoelevadores.\nCuenta con oficinas en altura para el control de los supervisores. \nSon 4 lotes unificados. el ingreso por Sta. Rosalia cuenta con areas semicubiertas para estacionamiento.\nLas oficinas se encuentran en la planta alta, con una superficie aproximada de 240 m², donde es ideal para el area administrativa completamente independiente del área operativa, y compuesto por 7 oficinas privadas, amplios espacios de trabajo, sala de reuniones, archivo y 3 baños, generando un entorno cómodo y funcional para la administración de la empresa.\n\nEl segundo lote posee aproximadamente 450 m² totalmente cubiertos, actualmente destinados a planta de producción y depósito, ofreciendo amplias superficies libres para almacenamiento, procesos industriales o logística.\n\nLos terceros y cuarto lotes, con una superficie conjunta de aproximadamente 621 m², funcionan como playa de maniobras, estacionamiento, depósito a cielo abierto y acceso para carga y descarga de insumos, optimizando la circulación de vehículos de gran porte.\n\nLa propiedad cuenta con pisos de hormigón armado de alta resistencia, techos parabólicos de excelente altura que favorecen la operatividad industrial, portones con salida a dos calles, sistema cerrado de vigilancia y todos los servicios instalados.\n\nSu diseño permite una clara separación entre las áreas productivas y administrativas, favoreciendo una operación eficiente y una excelente organización interna.\n\nCaracterísticas destacadas:\nDesarrollado sobre 4 lotes.\nSalida y acceso por dos calles.\nAmplios sectores de depósito y planta industrial.\nÁrea de laboratorios y control de calidad.\nImportante sector administrativo con 7 oficinas.\nSa",
+   "dir_oculta": false,
+   "direccion": "Bouchard 3400",
+   "fotos": [
+    "1886056_p/6a440d0949b40.jpg",
+    "1886056_p/6a440d08f035b.jpg",
+    "1886056_p/6a440d0934f22.jpg",
+    "1886056_p/6a440d0a1cefe.jpg",
+    "1886056_p/6a440d09df2db.jpg",
+    "1886056_p/6a440d0965595.jpg",
+    "1886056_p/6a440d09a3098.jpg",
+    "1886056_p/6a440d09c0524.jpg",
+    "1886056_p/6a440d09caffd.jpg",
+    "1886056_p/6a440d09e681f.jpg",
+    "1886056_p/6a440d0a09dd4.jpg",
+    "1886056_p/6a440d0a4f756.jpg"
+   ],
+   "lat": -34.54978561,
+   "lng": -58.53316498,
+   "m2cubiertos": 1470,
+   "m2total": 1670,
+   "moneda": "ARS",
+   "operacion": "alquiler",
+   "precio": 10000000,
+   "tipo": "Galpón",
+   "titulo": "GALPON INSDUSTRIAL SALIDA A 2 CALLES"
   },
   "6514357": {
    "activo": true,
    "banos": 1,
+   "barrio": "Flores",
    "caracteristicas": [
     "ascensor",
     "balcon"
    ],
    "descripcion": "EXCELENTE 3 AMBIENTES EN FLORES MUY BUEN ESTADO Y GRAN UBICACIÓN\n\nUbicado sobre la Av. Juan Bautista Alberdi, en una de las zonas más consolidadas y buscadas de Flores, este cómodo departamento de 3 ambientes se destaca por su funcional distribución, luminosidad y muy buen estado general de conservación.\n\nLa unidad se encuentra en un edificio sólido y bien mantenido, compuesto por 12 pisos y 8 departamentos por planta. La avenida en este sector presenta un importante ensanche que genera amplias veredas arboladas y espacios verdes, brindando una agradable sensación de amplitud y un entorno urbano más abierto y luminoso.\n\nEl departamento ofrece ambientes cómodos y bien proporcionados, ideales tanto para vivienda familiar como para quienes buscan una propiedad con excelente relación entre ubicación, prestaciones y calidad constructiva.\n\nCuenta con calefacción central por losa radiante, lo que garantiza una temperatura confortable y uniforme en todos los ambientes durante los meses de invierno.\n\nExcelente conectividad, con acceso a múltiples líneas de colectivos, cercanía a centros comerciales, establecimientos educativos y todos los servicios que ofrece el barrio.\n\nUna propiedad lista para habitar, en una ubicación estratégica y con el confort que brinda un edificio de sólida construcción.\n\nLAS IMÁGENES A MODO ILUSIÓN SON MERAMENTE ILUSTRATIVAS Y MUESTRAN CÓMO PODRÍA VERSE EL DEPARTAMENTO SIN EL MOBILIARIO ACTUAL.",
    "dir_oculta": false,
+   "direccion": "Av. Juan Bautista Alberdi 2200",
    "dorm": 2,
    "fotos": [
     "7534156_p/6a62540eb54cf.jpg",
@@ -233,20 +687,21 @@
    "m2cubiertos": 60,
    "m2total": 62,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 105000,
+   "tipo": "Departamento",
    "titulo": "DEPARTAMENTO 3 AMBIENTES ZONA FLORES"
-  },
-  "6514434": {
-   "activo": false
   },
   "6518437": {
    "activo": true,
+   "barrio": "Belgrano",
    "caracteristicas": [
     "ascensor"
    ],
    "cocheras": 1,
    "descripcion": "COCHERA FIJA CUBIERTA EN VENTA EXCELENTE UBICACIÓN EN BELGRANO\n\nLa Pampa 2479, Ciudad de Buenos Aires\n\nCochera fija y cubierta ubicada en edificio de la calle La Pampa, en una de las zonas más buscadas y mejor conectadas del barrio de Belgrano.\n\nUna excelente alternativa para quienes buscan comodidad, seguridad y practicidad al momento de estacionar, tanto para uso personal como para inversión y obtención de renta mediante alquiler.\n\nCaracterísticas destacadas:\n\nCochera fija.\n\nEspacio cubierto.\n\nAcceso cómodo y funcional.\n\nFácil ingreso y egreso.\n\nIdeal para uso personal o inversión.\n\nUbicación estratégica.\n\nEmplazada sobre La Pampa al 2400, entre Av. Cabildo y Ciudad de la Paz, en pleno barrio de Belgrano.\n\nLa propiedad se encuentra a metros de Av. Cabildo y del Metrobus, con cercanía a la estación Juramento de la Línea D de subte y a múltiples líneas de colectivos.\n\nEl entorno cuenta con una amplia oferta comercial, gastronómica, educativa y de servicios. La alta densidad residencial y la constante demanda de espacios para estacionamiento convierten a esta cochera en una excelente oportunidad para propietarios, residentes de la zona o inversores.\n\nResponsable Matriculado: Ariel Cifre CUCICBA 5634 / CSI 5957",
    "dir_oculta": false,
+   "direccion": "La Pampa 2400",
    "fotos": [
     "7348156_p/6a74e9084277a.jpg",
     "7348156_p/6a74e8fe76ffa.jpg",
@@ -260,12 +715,15 @@
    "m2cubiertos": 12,
    "m2total": 12,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 15000,
+   "tipo": "Cochera",
    "titulo": "COCHERA FIJA CUBIERTA EN VENTA – EXCELENTE UBICACIÓN"
   },
   "6519407": {
    "activo": true,
    "banos": 1,
+   "barrio": "Belgrano",
    "caracteristicas": [
     "ascensor",
     "balcon",
@@ -277,6 +735,7 @@
    ],
    "descripcion": "Excelente departamento de 2 ambientes, moderno, luminoso y con una distribución funcional.\n\nDepartamento en VENTA con RENTA, hasta 31/12/2027\n\nLa unidad cuenta con un cómodo living-comedor con salida al balcón, que aporta muy buena luz natural. La cocina se encuentra integrada al ambiente, equipada con muebles de guardado, cocina con horno y una práctica barra desayunadora.\n\nEl dormitorio es independiente y posee amplio placard con puertas espejadas, optimizando el espacio de guardado y la luminosidad del ambiente.\n\nDispone de baño completo con bañera.\n\nEl edificio cuenta con excelentes espacios comunes: SUM equipado y una amplia terraza de uso común con parrilla, ideal para disfrutar reuniones y encuentros al aire libre.\n\nUbicado sobre Av. Cabildo, en una zona con gran variedad de comercios, servicios y excelente conectividad mediante diferentes medios de transporte.\n\nCaracterísticas principales:\n 2 ambientes\n Living-comedor\n Balcón\n Cocina integrada con barra\n Dormitorio con placard espejado\n Baño completo con bañera\n SUM\n Terraza de uso común\n Parrilla\n Excelente luminosidad\n\nUna excelente oportunidad tanto para vivienda como para inversión.\n\nMatrícula CUCICBA N.º 5634\nMatrícula CSI N.º 5957",
    "dir_oculta": false,
+   "direccion": "Av Cabildo 2500",
    "dorm": 1,
    "expensas": 200000,
    "fotos": [
@@ -300,13 +759,16 @@
    "m2cubiertos": 49,
    "m2total": 51,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 130000,
+   "tipo": "Departamento",
    "titulo": "VENTA – DEPARTAMENTO 2 AMBIENTES SOBRE AV. CABILDO"
   },
   "6528849": {
    "activo": true,
    "antiguedad": 4,
    "banos": 1,
+   "barrio": "Palermo",
    "caracteristicas": [
     "ascensor",
     "balcon",
@@ -320,6 +782,7 @@
    "cocheras": 1,
    "descripcion": "Excelente departamento de 2 ambientes con cochera, ubicado en QUO Zapata, sobre Av. Jorge Newbery 2460.\n\nLa unidad se destaca por su diseño contemporáneo, excelente luminosidad y amplio balcón con vista al arbolado, al que se accede tanto desde el living como desde el dormitorio.\n\nSe vende totalmente amueblado, equipado, decorado e iluminado, tal como se presenta, ofreciendo una propuesta verdaderamente lista para ingresar y disfrutar desde el primer día. Cada ambiente fue cuidadosamente ambientado, con mobiliario y detalles decorativos seleccionados para acompañar la estética moderna y funcional de la propiedad.\n\nCuenta con living comedor con cocina integrada, generando un espacio moderno, cómodo y funcional. La cocina posee mobiliario de líneas actuales, muy buen espacio de guardado, mesada de excelente calidad, horno y anafe eléctricos y una práctica barra que funciona como sector de comedor y vincula ambos ambientes.\n\nEl dormitorio presenta muy buenas dimensiones, placard con puertas espejadas y salida directa al balcón.\n\nBaño completo con bañera, bidet y terminaciones modernas.\n\nSUPERFICIE\n\n35,32 m² cubiertos\n8,66 m² descubiertos\n43,97/43,98 m² totales según plano.\n\nCochera incluida en el precio.\n\nQUO ZAPATA\n\nEl complejo cuenta con una completa propuesta de amenities:\n\nPiscina cubierta.\n\nPiscina descubierta con solárium.\n\nGimnasio equipado con sector de cardio y musculación.\n\nCoworking.\n\nParrillas.\n\nEspacios de estar.\n\nPatios internos parquizados.\n\nJardín vertical.\n\nUna propiedad ideal tanto para vivienda como para inversión, que combina diseño, confort, equipamiento, espacios exteriores y amenities de primer nivel en una excelente ubicación.\n\nUna oportunidad especialmente atractiva para quien busca una propiedad totalmente equipada y lista para habitar, sin necesidad de realizar gastos adicionales en mobiliario, decoración o iluminación.\n\nPrecio de venta: USD 225.000.",
    "dir_oculta": false,
+   "direccion": "Av Jorge Newbery 2400",
    "dorm": 1,
    "fotos": [
     "9488256_p/6aa01d3ad33ef.jpg",
@@ -350,18 +813,19 @@
    "m2cubiertos": 35,
    "m2total": 44,
    "moneda": "USD",
+   "operacion": "venta",
    "precio": 225000,
+   "tipo": "Departamento",
    "titulo": "Venta 2 Ambientes Full Amenities/ con Cochera– QUO Zapata"
-  },
-  "6531904": {
-   "activo": false
   },
   "6532842": {
    "activo": true,
    "antiguedad": 0,
    "banos": 1,
+   "barrio": "Belgrano",
    "descripcion": "Excelente local comercial en planta baja, ubicado sobre Av. Olazábal al 2100, en una muy buena zona de Belgrano.\n\nCuenta con una superficie aproximada de 54,53 m² cubiertos y totales, con una planta cómoda y funcional que permite adaptarse a distintos tipos de actividades comerciales o profesionales.\n\nEl local se destaca por su amplia vidriera sobre la calle, que le brinda muy buena visibilidad, ingreso de luz natural y presencia comercial.\n\nLa planta presenta un diseño moderno, con pisos símil madera, paredes en tonos claros y columnas de hormigón visto que aportan una estética contemporánea e industrial. Cuenta además con instalaciones y conexiones preparadas para adaptar el espacio según las necesidades del futuro locatario.\n\nDispone de baño completo, ventilación natural y sector preparado con conexiones para equipamiento.\n\nCaracterísticas principales:\n\n* Local comercial a estrenar.\n* Superficie total: 54,53 m².\n* Planta baja.\n* Amplia vidriera a la calle.\n* Excelente luminosidad.\n* Planta de fácil adaptación.\n* Pisos símil madera.\n* Columnas de hormigón visto.\n* Baño.\n* Instalaciones y conexiones preparadas.\n* Edificio nuevo.\n\nUna excelente oportunidad para instalar tu negocio en un local nuevo, moderno y con muy buena exposición comercial en Belgrano.",
    "dir_oculta": false,
+   "direccion": "Olazabal 2100",
    "expensas": 100000,
    "fotos": [
     "2482356_p/6aae92d2d19ec.jpg",
@@ -381,21 +845,32 @@
    "m2cubiertos": 55,
    "m2total": 55,
    "moneda": "ARS",
+   "operacion": "alquiler",
    "precio": 2500000,
+   "tipo": "Local",
    "titulo": "LOCAL A ESTRENAR 55 m² CON GRAN VIDRIERA – BELGRANO"
   },
-  "6543443": {
-   "activo": false
-  },
-  "6545758": {
-   "activo": false
-  },
-  "6548746": {
-   "activo": false
-  },
-  "6548778": {
-   "activo": false
+  "665365": {
+   "activo": true,
+   "barrio": "Belgrano",
+   "cocheras": 1,
+   "descripcion": "COCHERA FIJA CON GRAN MANIOBRABILIDAD EN EDIFICO DE COCHERAS.\nMUY BUENAS DIMENSIONES.\nACCESO POR RAMPA Y PORTÓN CON CONTROL REMOTO.\nUBICADA EN 2do SUBSUELO.\n\nHay dos cocheras más disponibles en el mismo nivel:\n\n Cochera número 10: U$D 10.000.-\n Cochera número 11: U$D 10.000.- \n\nEXCELENTE UBICACIÓN, A 2 CUADRAS DE AV. CRAMER Y A 3 CUADRAS DE AV. CABILDO.\nCON ENCARGADO EN HORARIOS EXTENDIDOS.\n\nMatrícula Nº 5634 - CUCICBA\nMatrícula Nº 5957 - CSI\n\nSkype: romancifrepropiedades\nTwitter: @romancifre\nFacebook: Roman Cifre Propiedades\nInstagram: @romancifrepropiedades",
+   "dir_oculta": false,
+   "direccion": "Moldes 2200",
+   "fotos": [
+    "563566_c/62c83956e44ca.jpg",
+    "563566_c/62c8397d96fbf.jpg"
+   ],
+   "lat": -34.56291199,
+   "lng": -58.46035385,
+   "m2cubiertos": 11,
+   "m2total": 11,
+   "moneda": "USD",
+   "operacion": "venta",
+   "precio": 13000,
+   "tipo": "Cochera",
+   "titulo": "GRAN OPORTUNIDAD DE COCHERA FIJA EN BELGRANO"
   }
  },
- "generado": "2026-12-19T14:20:16Z"
+ "generado": "2026-12-19T14:49:52Z"
 }
