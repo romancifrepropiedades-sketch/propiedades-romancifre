@@ -52,6 +52,12 @@ def listas(local):
                         out += json.load(f)
                 except Exception as e:
                     print('No se pudo leer', nombre, e, file=sys.stderr)
+    # Milagros tiene su página dentro de este repositorio (milagros/): su lista es milagros/propiedades.json.
+    try:
+        with open(os.path.join(AQUI, '..', 'milagros', 'propiedades.json'), encoding='utf-8') as f:
+            out += json.load(f)
+    except Exception as e:
+        print('No se pudo leer la lista de milagros', e, file=sys.stderr)
     for r in REPOS:
         try:
             if local:
