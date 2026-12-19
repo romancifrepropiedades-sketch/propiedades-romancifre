@@ -708,7 +708,15 @@ function popup(x){
 }
 function iniciarMapa(){
   if (mapa || typeof L === 'undefined') return;
-  mapa = L.map('map', {scrollWheelZoom:true}).setView([-34.5800, -58.4400], 12);
+  mapa = L.map('map', {scrollWheelZoom:true, minZoom:9}).setView([-34.5800, -58.4400], 12);
+  // Si el mapa cambia de tamaño (se abre la página en un iframe, se gira el celular, se muestra la lista o el mapa), se recalcula y se vuelve a encuadrar,
+  // salvo que la persona ya haya movido o acercado el mapa a mano.
+  var movio = false;
+  mapa.on('dragstart zoomstart', function(e){ if (e.originalEvent || e.type === 'dragstart') movio = true; });
+  mapa.getContainer().addEventListener('wheel', function(){ movio = true; }, {passive:true});
+  mapa.getContainer().addEventListener('touchstart', function(){ movio = true; }, {passive:true});
+  window.rcSinMover = function(){ movio = false; }; window.rcMapa = mapa;
+  if (window.ResizeObserver) new ResizeObserver(function(){ if (!mapa) return; mapa.invalidateSize(); if (!movio) ajustarMapa(); }).observe(mapa.getContainer());
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(mapa);
 }
 var enCola = {};
@@ -725,12 +733,24 @@ function pintarMapa(){
     marcas[x.id] = {m:m, ap:p.ap, x:x};
     if (p.ap && !enCola[x.id]) { enCola[x.id] = 1; geocodificar(x).then(function(c){ delete enCola[x.id]; if (c && marcas[x.id]) { marcas[x.id].m.setLatLng(c).setIcon(icono(x, false)); marcas[x.id].ap = false; } else if (c) {} }); }
   });
+  if (window.rcSinMover) window.rcSinMover();
   ajustarMapa();
 }
 function ajustarMapa(){
   var l = Object.keys(marcas).map(function(id){ return marcas[id].m; });
   if (!mapa || !l.length) return;
-  try { mapa.fitBounds(L.featureGroup(l).getBounds().pad(0.25), {maxZoom:15}); } catch (e) {}
+  mapa.invalidateSize();
+  if (!mapa.getSize().x || !mapa.getSize().y) return;   // mapa oculto (0 × 0): se encuadra cuando se muestre
+  try {
+    if (l.length === 1) mapa.setView(l[0].getLatLng(), 15);
+    else {
+      // Se encuadra la ciudad: una propiedad lejana (La Plata, Escobar…) no aleja el mapa para todas las demás.
+      var cerca = l.filter(function(m){ var c = m.getLatLng(); return c.lat > -34.72 && c.lat < -34.52 && c.lng > -58.55 && c.lng < -58.33; });
+      var g = cerca.length ? cerca : l;
+      if (g.length === 1) mapa.setView(g[0].getLatLng(), 15);
+      else mapa.fitBounds(L.featureGroup(g).getBounds().pad(0.25), {maxZoom:15});
+    }
+  } catch (e) {}
 }
 function resaltar(x, on){ var m = marcas[x.id]; if (m) { m.m.setIcon(icono(x, m.ap, on)); m.m.setZIndexOffset(on ? 1000 : 0); } }
 function resaltarCard(x, on){ var c = document.querySelector('.card[data-id="' + x.id + '"]'); if (c) c.classList.toggle('hl', on); }
