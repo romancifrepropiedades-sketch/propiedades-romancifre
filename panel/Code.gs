@@ -17,7 +17,7 @@ var CONFIG = {
     magali:   {nombre: 'Magali',   mail: 'magali@romancifre.com.ar'},
     yesica:   {nombre: 'Yesica',   mail: 'yesica@romancifre.com.ar'},
     milagros: {nombre: 'Milagros', mail: 'milagros@romancifre.com.ar'},
-    ariel:    {nombre: 'Ariel',    mail: 'contacto@romancifre.com.ar'}
+    ariel:    {nombre: 'Ariel',    mail: 'ariel@romancifre.com.ar'}
   },
   // Usuarios que ven los pedidos de todos (además de los propios).
   admins: ['ariel'],
