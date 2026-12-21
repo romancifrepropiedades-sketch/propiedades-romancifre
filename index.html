@@ -839,6 +839,13 @@ function verEnMapa(x){
   setTimeout(function(){ mapa.invalidateSize(); mapa.setView(m.m.getLatLng(), 16); m.m.openPopup(); }, 80);
 }
 
+// Horario elegido (día + franja de 2 hs) -> evento "a confirmar" en el calendario del asesor.
+function ventanaVisita(dia, franja, lugar){
+  var m = /\((\d+) a (\d+)\)/.exec(franja || '');
+  if (!dia || !m) return [];
+  function hh(n){ return (n < 10 ? '0' : '') + n + ':00:00-03:00'; }
+  return [{inicio: dia + 'T' + hh(+m[1]), fin: dia + 'T' + hh(+m[2]), prop: lugar}];
+}
 function formVisita(x){
   var a = x.a, box = h('aside', {class:'side', 'aria-label':'Coordinar visita'});
   box.appendChild(h('div', {class:'adv'}, [
@@ -850,7 +857,7 @@ function formVisita(x){
   var min = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
   var nom = h('input', {type:'text', autocomplete:'name', required:true, id:'v-n'}), tel = h('input', {type:'tel', autocomplete:'tel', inputmode:'tel', required:true, id:'v-t', placeholder:'11 5555 5555'});
   var dia = h('input', {type:'date', min:min, id:'v-d'});
-  var fr = h('select', {id:'v-f'}, [['','Cualquier horario'],['Mañana (9 a 12)','Mañana (9 a 12)'],['Mediodía (12 a 15)','Mediodía (12 a 15)'],['Tarde (15 a 18)','Tarde (15 a 18)']].map(function(o){ return h('option', {value:o[0], text:o[1]}); }));
+  var fr = h('select', {id:'v-f'}, [['','A coordinar'],['Mañana (10 a 12)','Mañana (10 a 12)'],['Mediodía (13 a 15)','Mediodía (13 a 15)'],['Tarde (16 a 18)','Tarde (16 a 18)']].map(function(o){ return h('option', {value:o[0], text:o[1]}); }));
   var com = h('textarea', {id:'v-c', placeholder:'Opcional'});
   var ok = h('input', {type:'checkbox', id:'v-ok'});
   var msg = h('p', {class:'msg', role:'status', 'aria-live':'polite'});
@@ -868,12 +875,15 @@ function formVisita(x){
     if (tel.value.replace(/\D/g, '').length < 8) { msg.textContent = 'Escribí tu celular con código de área.'; tel.focus(); return null; }
     if (!ok.checked) { msg.textContent = 'Para enviar, aceptá el aviso de privacidad.'; ok.focus(); return null; }
     if (dia.value && ((dia.value >= '2026-12-24' && dia.value <= '2026-12-26') || (dia.value >= '2026-12-31' && dia.value <= '2027-01-02'))) { msg.textContent = 'Ese día no hay atención (24, 25 y 26 de diciembre, 31 de diciembre, 1 y 2 de enero). Elegí otro día.'; dia.focus(); return null; }
+    if (dia.value && new Date(dia.value + 'T12:00:00-03:00').getUTCDay() === 0) { msg.textContent = 'Los domingos no hay atención. Elegí otro día.'; dia.focus(); return null; }
+    if (dia.value && !fr.value) { msg.textContent = 'Elegí un horario para ese día, o dejá el día vacío y lo coordinamos.'; fr.focus(); return null; }
     msg.textContent = '';
     var cuando = (dia.value ? dia.value.split('-').reverse().join('/') : 'a coordinar') + (fr.value ? ', ' + fr.value : '');
     var prop = x.tipo + ' · ' + x.dir + (x.barrio ? ' · ' + x.barrio : '') + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + ')';
     var texto = 'Hola ' + a.nombre + ', quiero coordinar una visita.\nPropiedad: ' + prop + '\n' + (x.link ? 'Aviso: ' + x.link + '\n' : '') + 'Nombre: ' + nom.value.trim() + '\nCelular: ' + tel.value.trim() + '\nDía y horario que me sirven: ' + cuando + (com.value.trim() ? '\nComentario: ' + com.value.trim() : '') + '\nQuedo a la espera de tu confirmación. ¡Gracias!';
     return {texto:texto, url:'https://wa.me/' + a.wa + '?text=' + encodeURIComponent(texto),
       datos:{'Propiedad o local':prop, 'Link del aviso':x.link || '-', 'Nombre':nom.value.trim(), 'Celular':tel.value.trim(), 'Personas':'-', 'Días y horarios':cuando, 'Comentario':com.value.trim() || '-', 'Asesora':a.nombre, 'Origen':'Portal de propiedades', 'Aceptó el aviso de privacidad':'Sí'},
+      visitas:ventanaVisita(dia.value, fr.value, x.dir + (x.barrio ? ' · ' + x.barrio : '')),
       asunto:'Nueva solicitud de visita (portal) - ' + nom.value.trim()};
   }
   function registrar(d, canal){
@@ -881,7 +891,7 @@ function formVisita(x){
     d.datos['Canal'] = canal;
     if (a.panel) { try { fetch(a.panel, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, asesor:a.id})}).catch(function(){}); } catch (e) {} }
     var ctrl = ('AbortController' in window) ? new AbortController() : null, corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 9000);
-    return fetch(a.script, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, visitas:[], asesor:a.id}), signal:ctrl ? ctrl.signal : undefined})
+    return fetch(a.script, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:d.asunto, datos:d.datos, visitas:d.visitas || [], asesor:a.id}), signal:ctrl ? ctrl.signal : undefined})
       .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok && j.ok === true}; }); })
       .catch(function(){ clearTimeout(corte); return {ok:false}; });
   }
