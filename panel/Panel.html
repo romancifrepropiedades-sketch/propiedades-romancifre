@@ -24,7 +24,7 @@ button,select,input,textarea{font:inherit}
 .login h1{margin:0 0 4px;font-size:22px;color:var(--deep)}
 .login p{margin:0 0 18px;color:var(--muted);font-size:14px}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
-input[type=text],input[type=password],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+input[type=text],input[type=password],input[type=email],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #B98CC6;outline-offset:1px}
 .err{color:#B00020;font-size:14px;min-height:20px;margin:10px 0 0}
 .ok{color:var(--ok)}
@@ -59,6 +59,18 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
 .usr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
 .usr:last-child{border:0}
 .clave{font-family:ui-monospace,Menlo,monospace;background:var(--tint);padding:3px 8px;border-radius:8px;font-weight:700}
+.lnk{appearance:none;background:none;border:0;color:var(--violet);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;padding:0;margin-top:14px;display:inline-block}
+.panelx h3{margin:16px 0 2px;font-size:16px;color:var(--deep)}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 6px}
+.rol{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--violet)}
+.rol.adm{background:#FFF4DC;color:var(--warn)}
+.usr2{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.usr2 .l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.usr2 .l2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.usr2 input[type=email]{flex:1;min-width:210px;width:auto}
+.chip .n{opacity:.75;margin-left:5px;font-weight:700}
+.reas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+.reas select{width:auto;padding:6px 10px}
 @media(max-width:640px){.gest{grid-template-columns:1fr}.fecha{width:100%;margin:0}.bar select,.bar input{width:100%}}
 [hidden]{display:none!important}
 </style>
@@ -80,6 +92,25 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
       <p class="err" id="e-login" role="alert"></p>
       <button class="btn" type="submit" id="b-login" style="width:100%;margin-top:8px">Entrar</button>
     </form>
+    <button type="button" class="lnk" id="b-olvido">Olvidé mi clave</button>
+  </section>
+
+  <section id="v-olvido" class="login" hidden>
+    <h1>Recuperar mi clave</h1>
+    <p>Escribí tu usuario y te mandamos un código de 6 dígitos al mail que tenés registrado en el panel.</p>
+    <form id="f-olv1">
+      <label for="o-u">Usuario</label><input id="o-u" type="text" autocapitalize="none" spellcheck="false" placeholder="Ej: magali">
+      <p class="err" id="e-olv1" role="alert"></p>
+      <button class="btn" type="submit" id="b-olv1" style="width:100%;margin-top:8px">Mandar código</button>
+    </form>
+    <form id="f-olv2" hidden>
+      <label for="o-c">Código de 6 dígitos</label><input id="o-c" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <label for="o-k1">Clave nueva (mínimo 8 caracteres)</label><input id="o-k1" type="password" autocomplete="new-password">
+      <label for="o-k2">Repetí la clave nueva</label><input id="o-k2" type="password" autocomplete="new-password">
+      <p class="err" id="e-olv2" role="alert"></p>
+      <button class="btn" type="submit" id="b-olv2" style="width:100%;margin-top:8px">Guardar clave nueva</button>
+    </form>
+    <button type="button" class="lnk" id="b-olv-volver">Volver a ingresar</button>
   </section>
 
   <section id="v-panel" hidden>
@@ -95,17 +126,28 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
   </section>
 
   <section id="v-cuenta" hidden>
+    <p style="margin:0 0 12px"><button class="btn alt sm" id="b-volver">← Volver a los pedidos</button></p>
+    <div class="panelx">
+      <h2>Mi cuenta</h2>
+      <p id="c-datos" style="margin:0 0 4px;color:var(--muted);font-size:14px"></p>
+      <h3>Mi mail</h3>
+      <p class="hint">Acá te llegan los avisos de pedidos nuevos y el código si olvidás la clave.</p>
+      <label for="m-mail">Mail</label><input id="m-mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <label for="m-clave">Tu clave actual (para confirmar el cambio)</label><input id="m-clave" type="password" autocomplete="current-password">
+      <p class="err" id="e-mail" role="alert"></p>
+      <button class="btn" id="b-mail">Guardar mail</button>
+    </div>
     <div class="panelx">
       <h2>Cambiar mi clave</h2>
       <label for="k1">Clave actual</label><input id="k1" type="password" autocomplete="current-password">
       <label for="k2">Clave nueva (mínimo 8 caracteres)</label><input id="k2" type="password" autocomplete="new-password">
+      <label for="k3">Repetí la clave nueva</label><input id="k3" type="password" autocomplete="new-password">
       <p class="err" id="e-cuenta" role="alert"></p>
       <button class="btn" id="b-clave">Guardar clave</button>
-      <button class="btn alt" id="b-volver" style="margin-left:6px">Volver</button>
     </div>
     <div class="panelx" id="admin-usr" hidden>
-      <h2>Usuarios (administrador)</h2>
-      <p style="margin:0 0 8px;color:var(--muted);font-size:14px">Si alguien olvidó su clave, generá una nueva y pasásela. Se muestra una sola vez.</p>
+      <h2>Equipo y accesos <span class="rol adm" style="vertical-align:middle">solo administrador</span></h2>
+      <p class="hint" style="margin-top:0">Cambiá el mail donde cada asesor recibe sus pedidos. Si alguien olvidó su clave, generá una nueva: la ves una sola vez o se la mandás a su mail.</p>
       <div id="usr-lista"></div>
     </div>
   </section>
@@ -114,7 +156,7 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var S = {token:'', usuario:'', nombre:'', admin:false, estados:[], asesores:[], pedidos:[], estado:'Pendientes'};
+  var S = {token:'', usuario:'', nombre:'', mail:'', admin:false, estados:[], asesores:[], pedidos:[], estado:'Pendientes'};
   function run(fn){
     var args = Array.prototype.slice.call(arguments, 1);
     return new Promise(function(ok, no){
@@ -128,8 +170,8 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
     (kids || []).forEach(function(c){ if (c) n.appendChild(c); });
     return n;
   }
-  function vista(v){ ['v-login','v-panel','v-cuenta'].forEach(function(id){ $(id).hidden = id !== 'v-' + v; }); }
-  function sesionVencida(){ S.token = ''; try { sessionStorage.removeItem('rcTok'); } catch (e) {} entrar(false); $('e-login').textContent = 'La sesión venció. Volvé a ingresar.'; }
+  function vista(v){ ['v-login','v-olvido','v-panel','v-cuenta'].forEach(function(id){ $(id).hidden = id !== 'v-' + v; }); }
+  function sesionVencida(){ S.token = ''; try { sessionStorage.removeItem('rcTok'); } catch (e) {} entrar(false); $('e-login').className = 'err'; $('e-login').textContent = 'La sesión venció. Volvé a ingresar.'; }
 
   function entrar(ok){
     $('quien').hidden = !ok; $('btn-salir').hidden = !ok; $('btn-cuenta').hidden = !ok;
@@ -142,17 +184,17 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
   }
 
   $('f-login').addEventListener('submit', function(ev){
-    ev.preventDefault(); $('e-login').textContent = '';
+    ev.preventDefault(); $('e-login').className = 'err'; $('e-login').textContent = '';
     var b = $('b-login'); b.disabled = true; b.textContent = 'Entrando…';
     run('login', $('u').value, $('c').value).then(function(r){
       b.disabled = false; b.textContent = 'Entrar';
       if (!r.ok) { $('e-login').textContent = r.error || 'No se pudo ingresar.'; return; }
-      S.token = r.token; S.usuario = r.usuario; S.nombre = r.nombre; S.admin = r.admin; S.estados = r.estados; S.asesores = r.asesores;
+      S.token = r.token; S.usuario = r.usuario; S.nombre = r.nombre; S.mail = r.mail || ''; S.admin = r.admin; S.estados = r.estados; S.asesores = r.asesores;
       $('c').value = ''; entrar(true);
     }).catch(function(){ b.disabled = false; b.textContent = 'Entrar'; $('e-login').textContent = 'No se pudo conectar. Probá de nuevo.'; });
   });
   $('btn-salir').addEventListener('click', function(){ run('salir', S.token); S.token = ''; entrar(false); });
-  $('btn-cuenta').addEventListener('click', function(){ vista('cuenta'); $('e-cuenta').textContent = ''; $('admin-usr').hidden = !S.admin; if (S.admin) usuarios(); });
+  $('btn-cuenta').addEventListener('click', function(){ vista('cuenta'); ['e-cuenta','e-mail'].forEach(function(i){ $(i).textContent = ''; $(i).className = 'err'; }); ['k1','k2','k3','m-clave'].forEach(function(i){ $(i).value = ''; }); cargarCuenta(); });
   $('b-volver').addEventListener('click', function(){ vista('panel'); });
   $('b-act').addEventListener('click', cargar);
   ['f-tipo','f-asesor'].forEach(function(id){ $(id).addEventListener('change', pintar); });
@@ -168,7 +210,8 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
   function chips(){
     var c = $('chips-estado'); c.textContent = '';
     ['Pendientes', 'Todos'].concat(S.estados).forEach(function(n){
-      var b = el('button', {type:'button', class:'chip', 'aria-pressed': S.estado === n ? 'true' : 'false', text:n});
+      var cant = S.pedidos.filter(function(p){ return n === 'Todos' ? true : (n === 'Pendientes' ? p.estado !== 'Cerrado' : p.estado === n); }).length;
+      var b = el('button', {type:'button', class:'chip', 'aria-pressed': S.estado === n ? 'true' : 'false'}, [document.createTextNode(n), el('span', {class:'n', text:String(cant)})]);
       b.addEventListener('click', function(){ S.estado = n; chips(); pintar(); });
       c.appendChild(b);
     });
@@ -220,30 +263,126 @@ dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-brea
     });
     c.appendChild(el('div', {class:'gest'}, [el('div', {}, [el('label', {text:'Estado'}), sel]), el('div', {}, [el('label', {text:'Nota'}), nota]), el('div', {}, [b])]));
     c.appendChild(msg);
+    if (S.admin) {
+      var rs = el('select', {'aria-label':'Pasar este pedido a'});
+      S.asesores.forEach(function(a){ var o = el('option', {value:a.id, text:a.nombre}); if (a.id === p.asesor) o.selected = true; rs.appendChild(o); });
+      var rb = el('button', {type:'button', class:'btn alt sm', text:'Pasar'}), rm = el('span', {'aria-live':'polite'});
+      rb.addEventListener('click', function(){
+        if (rs.value === p.asesor) { rm.textContent = 'Ya está con ' + nombreAsesor(p.asesor) + '.'; return; }
+        rb.disabled = true; rm.textContent = '';
+        run('reasignar', S.token, p.id, rs.value).then(function(r){
+          rb.disabled = false;
+          if (!r.ok) { if (r.sesion === false) return sesionVencida(); rm.textContent = r.error || 'No se pudo pasar.'; return; }
+          p.asesor = rs.value; pintar();
+        }).catch(function(){ rb.disabled = false; rm.textContent = 'No se pudo pasar.'; });
+      });
+      c.appendChild(el('div', {class:'reas'}, [el('span', {text:'Pasar este pedido a:'}), rs, rb, rm]));
+    }
     return c;
   }
 
-  $('b-clave').addEventListener('click', function(){
-    var e = $('e-cuenta'); e.className = 'err'; e.textContent = '';
-    run('cambiarClave', S.token, $('k1').value, $('k2').value).then(function(r){
-      if (!r.ok) { if (r.sesion === false) return sesionVencida(); e.textContent = r.error || 'No se pudo cambiar.'; return; }
-      e.className = 'err ok'; e.textContent = 'Clave cambiada ✓'; $('k1').value = ''; $('k2').value = '';
-    }).catch(function(){ e.textContent = 'No se pudo conectar.'; });
+  function msgEn(id, ok, txt){ var e = $(id); e.className = ok ? 'err ok' : 'err'; e.textContent = txt; }
+  function cargarCuenta(){
+    $('c-datos').textContent = 'Cargando…'; $('admin-usr').hidden = true;
+    run('cuenta', S.token).then(function(r){
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); $('c-datos').textContent = r.error || 'Error.'; return; }
+      S.mail = r.mail || '';
+      $('c-datos').textContent = r.nombre + ' · usuario: ' + r.usuario + ' · ' + (r.admin ? 'Administrador' : 'Asesor');
+      $('m-mail').value = S.mail;
+      $('admin-usr').hidden = !r.admin;
+      if (r.admin) usuarios(r.usuarios || []);
+    }).catch(function(){ $('c-datos').textContent = 'No se pudo cargar. Volvé a entrar a Mi cuenta.'; });
+  }
+  $('b-mail').addEventListener('click', function(){
+    var b = $('b-mail'); msgEn('e-mail', false, ''); b.disabled = true;
+    run('guardarMail', S.token, S.usuario, $('m-mail').value, $('m-clave').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); msgEn('e-mail', false, r.error || 'No se pudo guardar.'); return; }
+      S.mail = r.mail; $('m-mail').value = r.mail; $('m-clave').value = ''; msgEn('e-mail', true, 'Mail guardado ✓');
+    }).catch(function(){ b.disabled = false; msgEn('e-mail', false, 'No se pudo conectar.'); });
   });
-  function usuarios(){
+  $('b-clave').addEventListener('click', function(){
+    msgEn('e-cuenta', false, '');
+    if ($('k2').value.length < 8) { msgEn('e-cuenta', false, 'La clave nueva debe tener al menos 8 caracteres.'); return; }
+    if ($('k2').value !== $('k3').value) { msgEn('e-cuenta', false, 'Las dos claves nuevas no coinciden.'); return; }
+    var b = $('b-clave'); b.disabled = true;
+    run('cambiarClave', S.token, $('k1').value, $('k2').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); msgEn('e-cuenta', false, r.error || 'No se pudo cambiar.'); return; }
+      msgEn('e-cuenta', true, 'Clave cambiada ✓'); ['k1','k2','k3'].forEach(function(i){ $(i).value = ''; });
+    }).catch(function(){ b.disabled = false; msgEn('e-cuenta', false, 'No se pudo conectar.'); });
+  });
+
+  function usuarios(lista){
     var l = $('usr-lista'); l.textContent = '';
-    S.asesores.forEach(function(a){
-      var out = el('span', {'aria-live':'polite'}), b = el('button', {type:'button', class:'btn alt sm', text:'Generar clave nueva'});
-      b.addEventListener('click', function(){
-        if (!confirm('¿Generar una clave nueva para ' + a.nombre + '? La anterior deja de funcionar.')) return;
-        run('reiniciarClave', S.token, a.id).then(function(r){
-          if (!r.ok) { out.textContent = r.error || 'Error.'; return; }
-          out.textContent = ''; out.appendChild(document.createTextNode('Clave nueva de ' + a.nombre + ': ')); out.appendChild(el('span', {class:'clave', text:r.clave}));
+    lista.forEach(function(a){
+      var yo = a.id === S.usuario, out = el('span', {class:'prop', 'aria-live':'polite'});
+      var cab = el('div', {class:'l1'}, [el('b', {text:a.nombre}), el('span', {class:'prop', text:'usuario: ' + a.id}), el('span', {class:'rol' + (a.admin ? ' adm' : ''), text:a.admin ? 'Administrador' : 'Asesor'})]);
+      var fila;
+      if (yo) {
+        fila = el('div', {class:'l2'}, [el('span', {class:'prop', text:'Tu mail y tu clave se cambian en los cuadros de arriba.'})]);
+      } else {
+        var inp = el('input', {type:'email', value:a.mail || '', placeholder:'mail@dominio.com', autocapitalize:'none', spellcheck:'false', 'aria-label':'Mail de ' + a.nombre});
+        var bm = el('button', {type:'button', class:'btn alt sm', text:'Guardar mail'});
+        bm.addEventListener('click', function(){
+          bm.disabled = true; out.textContent = '';
+          run('guardarMail', S.token, a.id, inp.value, '').then(function(r){
+            bm.disabled = false;
+            if (!r.ok) { if (r.sesion === false) return sesionVencida(); out.textContent = r.error || 'No se pudo guardar.'; return; }
+            inp.value = r.mail; out.textContent = 'Mail guardado ✓';
+          }).catch(function(){ bm.disabled = false; out.textContent = 'No se pudo guardar.'; });
         });
-      });
-      l.appendChild(el('div', {class:'usr'}, [el('b', {text:a.nombre + ' (' + a.id + ')'}), b, out]));
+        var bv = el('button', {type:'button', class:'btn alt sm', text:'Clave nueva (verla)'});
+        bv.addEventListener('click', function(){
+          if (!confirm('¿Generar una clave nueva para ' + a.nombre + '? La anterior deja de funcionar.')) return;
+          run('reiniciarClave', S.token, a.id, false).then(function(r){
+            if (!r.ok) { out.textContent = r.error || 'Error.'; return; }
+            out.textContent = ''; out.appendChild(document.createTextNode('Clave nueva de ' + a.nombre + ': ')); out.appendChild(el('span', {class:'clave', text:r.clave}));
+          });
+        });
+        var bq = el('button', {type:'button', class:'btn alt sm', text:'Clave nueva por mail'});
+        bq.addEventListener('click', function(){
+          if (!confirm('¿Mandar una clave nueva al mail de ' + a.nombre + '? La anterior deja de funcionar.')) return;
+          bq.disabled = true;
+          run('reiniciarClave', S.token, a.id, true).then(function(r){
+            bq.disabled = false;
+            out.textContent = r.ok ? 'Clave nueva enviada a ' + r.mail + ' ✓' : (r.error || 'Error.');
+          }).catch(function(){ bq.disabled = false; out.textContent = 'No se pudo enviar.'; });
+        });
+        fila = el('div', {class:'l2'}, [inp, bm, bv, bq]);
+      }
+      l.appendChild(el('div', {class:'usr2'}, [cab, fila, el('div', {style:'margin-top:6px'}, [out])]));
     });
   }
+
+  // ---- Olvidé mi clave
+  var usuOlv = '';
+  $('b-olvido').addEventListener('click', function(){ $('e-olv1').textContent = ''; $('e-olv2').textContent = ''; $('f-olv1').hidden = false; $('f-olv2').hidden = true; $('o-u').value = $('u').value; vista('olvido'); });
+  $('b-olv-volver').addEventListener('click', function(){ vista('login'); });
+  $('f-olv1').addEventListener('submit', function(ev){
+    ev.preventDefault(); var e = $('e-olv1'); e.className = 'err'; e.textContent = '';
+    if (!$('o-u').value.trim()) { e.textContent = 'Escribí tu usuario.'; return; }
+    var b = $('b-olv1'); b.disabled = true; b.textContent = 'Mandando…';
+    run('pedirCodigoClave', $('o-u').value).then(function(r){
+      b.disabled = false; b.textContent = 'Mandar código';
+      if (!r.ok) { e.textContent = r.error || 'No se pudo mandar el código.'; return; }
+      usuOlv = $('o-u').value; $('f-olv1').hidden = true; $('f-olv2').hidden = false;
+      var e2 = $('e-olv2'); e2.className = 'err ok'; e2.textContent = r.mensaje; $('o-c').focus();
+    }).catch(function(){ b.disabled = false; b.textContent = 'Mandar código'; e.textContent = 'No se pudo conectar. Probá de nuevo.'; });
+  });
+  $('f-olv2').addEventListener('submit', function(ev){
+    ev.preventDefault(); var e = $('e-olv2'); e.className = 'err'; e.textContent = '';
+    if ($('o-k1').value.length < 8) { e.textContent = 'La clave nueva debe tener al menos 8 caracteres.'; return; }
+    if ($('o-k1').value !== $('o-k2').value) { e.textContent = 'Las dos claves nuevas no coinciden.'; return; }
+    var b = $('b-olv2'); b.disabled = true;
+    run('confirmarCodigoClave', usuOlv, $('o-c').value, $('o-k1').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { e.textContent = r.error || 'No se pudo cambiar la clave.'; return; }
+      ['o-c','o-k1','o-k2'].forEach(function(i){ $(i).value = ''; });
+      $('u').value = usuOlv; $('c').value = ''; vista('login');
+      var el2 = $('e-login'); el2.className = 'err ok'; el2.textContent = 'Clave cambiada ✓ Ya podés entrar con la nueva.';
+    }).catch(function(){ b.disabled = false; e.textContent = 'No se pudo conectar. Probá de nuevo.'; });
+  });
 })();
 </script>
 </body>

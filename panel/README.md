@@ -28,7 +28,9 @@ La cuenta que lo instale es la que guarda la planilla, desde la que salen los ma
 
 - Los pedidos se guardan en una planilla de Google (hoja `Pedidos`), que se crea sola.
 - Las claves no están en el código: se guardan con hash en las propiedades del script. Después de 5 intentos fallidos, el usuario queda bloqueado 15 minutos.
-- Si alguien olvida su clave, el administrador entra a **Mi cuenta → Usuarios** y genera una nueva.
+- **Mi cuenta** (botón arriba a la derecha): cada uno cambia **su mail** (pide la clave actual) y **su clave** (mínimo 8 caracteres, la actual y repetir la nueva). Los avisos de pedidos llegan al mail guardado ahí; los de `CONFIG.asesores` son solo el valor inicial.
+- **Olvidé mi clave** (en la pantalla de ingreso): el usuario recibe un código de 6 dígitos en su mail registrado (vale 30 minutos, máximo 3 pedidos por hora, 5 intentos) y elige una clave nueva. Si no tiene mail cargado, lo resuelve el administrador.
+- **Administrador (Ariel)**: en **Mi cuenta → Equipo y accesos** cambia el mail de cualquier asesor y le genera una clave nueva, ya sea para verla una sola vez o para mandársela al mail del asesor. También puede **pasar un pedido a otro asesor** desde la tarjeta del pedido. Solo `CONFIG.admins` (hoy `['ariel']`) tiene estos permisos.
 - Magali ya tiene su script anterior (agenda del calendario y mail). Hasta que se lo reemplace, sus pedidos van a los dos, y por eso `sinMail: ['magali']` evita que reciba el mail duplicado. Cuando se deje de usar el anterior, sacala de esa lista.
 - Para actualizar el código: pegá la versión nueva y **Implementar → Administrar implementaciones → lápiz → Versión nueva**. La dirección `/exec` no cambia.
 
