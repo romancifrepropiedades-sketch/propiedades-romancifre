@@ -616,10 +616,13 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 }
 
 /* ===== Preguntas frecuentes ===== */
-.faq-grid{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:32px 56px; align-items:start}
-.faq-intro{position:sticky; top:96px}
-.faq-intro .sub{margin:12px 0 22px}
-@media (max-width:860px){ .faq-grid{grid-template-columns:1fr} .faq-intro{position:static} }
+.faq-grid{display:block}
+.faq-intro{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px; margin-bottom:28px}
+.faq-intro h2{margin:0}
+.faq-intro .sub{margin:8px 0 0; max-width:560px}
+.faq-intro .btn{flex:none}
+.faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px; align-items:start}
+@media (max-width:860px){ .faq{grid-template-columns:1fr} }
 .faq-grupo{margin:28px 0 12px; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .faq-grupo:first-child{margin-top:0}
 .qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
@@ -1150,29 +1153,33 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
     <div class="container">
       <div class="faq-grid">
         <div class="faq-intro">
-          <h2>Preguntas frecuentes</h2>
-          <p class="sub">Lo que más nos consultan antes de comprar, vender, alquilar o tasar. Si tu duda no está acá, escribile a Ariel.</p>
+          <div><h2>Preguntas frecuentes</h2>
+          <p class="sub">Lo que más nos consultan antes de comprar, vender, alquilar o tasar. Si tu duda no está acá, escribile a Ariel.</p></div>
           <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntarle a Ariel</a>
         </div>
         <div class="faq">
-        <h3 class="faq-grupo">Vender</h3>
+        <div class="faq-col">
+<h3 class="faq-grupo">Vender</h3>
         <details class="qa" open><summary>¿Cómo hago para vender mi propiedad, galpón o lote?</summary><div class="qa-r"><p>El primer paso es la <a href="#tasacion">tasación</a>, sin cargo y en 24 hs. Después se firma una autorización de venta exclusiva y nos ocupamos de la publicación, las visitas, la reserva y el boleto de compraventa.</p></div></details>
         <details class="qa"><summary>¿La autorización de venta es exclusiva?</summary><div class="qa-r"><p>Sí. Es exclusiva y rige por <strong>120 días corridos</strong>. Los honorarios los consultás con Ariel.</p></div></details>
         <details class="qa"><summary>¿Qué documentación necesito para vender?</summary><div class="qa-r"><p>Título de propiedad, reglamento de copropiedad y planos, si los hubiere. La venta se hace con títulos perfectos, libre de deuda y gravamen, y la propiedad se entrega desocupada.</p></div></details>
         <details class="qa"><summary>¿Cuánto cuesta una tasación y cuánto tarda?</summary><div class="qa-r"><p>La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.</p><p>Completá el formulario en <a href="#tasacion">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.</p></div></details>
         <details class="qa"><summary>¿Qué servicios tienen para propietarios?</summary><div class="qa-r"><p>Análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu inmueble al tope del ranking de los portales.</p></div></details>
         <details class="qa"><summary>Tengo un lote o una propiedad de alto valor, ¿cómo lo trabajan?</summary><div class="qa-r"><p>Lo vemos directamente con Ariel. Completá el formulario de <a href="#captacion">Quiero vender</a> con la ubicación, la superficie y, si es un lote, la zonificación, o escribile por WhatsApp.</p></div></details>
-        <h3 class="faq-grupo">Comprar</h3>
+<h3 class="faq-grupo">Alquilar un galpón, una oficina o un local</h3>
+        <details class="qa"><summary>¿Qué condiciones tienen estos alquileres?</summary><div class="qa-r"><p>Varían según el inmueble, y te confirmo las exactas del que te interese antes de la visita. Como referencia, en locales comerciales: contrato de 3 años, actualización trimestral según IPC, depósito de 1 mes en dólares billetes en efectivo, adelanto de 1 mes, y el alquiler es + IVA.</p></div></details>
+        <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución. Consultalo con Ariel según el inmueble.</p></div></details>
+        </div>
+        <div class="faq-col">
+<h3 class="faq-grupo">Comprar</h3>
         <details class="qa"><summary>¿Cómo es el proceso de compra?</summary><div class="qa-r"><p><strong>1.</strong> Visitás la propiedad. <strong>2.</strong> Hacés tu oferta con una reserva, en dólares billetes y en efectivo, que queda sujeta a la aceptación del propietario. <strong>3.</strong> El propietario tiene 7 días hábiles para responder. <strong>4.</strong> Si acepta, se acuerda el refuerzo de la reserva. <strong>5.</strong> Se firma la escritura dentro de los 60 días corridos, ante el escribano que designe el comprador.</p><p>La información es orientativa: rige el contrato de reserva.</p></div></details>
         <details class="qa"><summary>¿Qué pasa si el propietario no acepta mi oferta?</summary><div class="qa-r"><p>Tiene 7 días hábiles para responder. Si no la acepta, la reserva se devuelve de inmediato, sin cargo ni intereses.</p></div></details>
         <details class="qa"><summary>¿Cuánto cobran de honorarios?</summary><div class="qa-r"><p>Los honorarios los consultás con Ariel, así te da el dato exacto de tu operación, sea que compres, vendas o alquiles.</p></div></details>
-        <h3 class="faq-grupo">Alquilar un galpón, una oficina o un local</h3>
-        <details class="qa"><summary>¿Qué condiciones tienen estos alquileres?</summary><div class="qa-r"><p>Varían según el inmueble, y te confirmo las exactas del que te interese antes de la visita. Como referencia, en locales comerciales: contrato de 3 años, actualización trimestral según IPC, depósito de 1 mes en dólares billetes en efectivo, adelanto de 1 mes, y el alquiler es + IVA.</p></div></details>
-        <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución. Consultalo con Ariel según el inmueble.</p></div></details>
-        <h3 class="faq-grupo">Visitas y atención</h3>
+<h3 class="faq-grupo">Visitas y atención</h3>
         <details class="qa"><summary>¿Cómo coordino una visita?</summary><div class="qa-r"><p>Elegí la propiedad, el día en el calendario y los horarios en que podés. Las visitas a galpones, oficinas, locales y propiedades en venta duran <strong>30 minutos</strong>. Enviás la solicitud (o escribís por WhatsApp) y Ariel te confirma o te propone otro horario. No es una reserva automática.</p></div></details>
         <details class="qa"><summary>¿En qué horario atienden?</summary><div class="qa-r"><p>Ariel atiende de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h. Fuera de ese horario podés dejar tu consulta por WhatsApp y te responde apenas retoma la atención.</p></div></details>
         <details class="qa"><summary>¿Qué tipos de propiedades manejan?</summary><div class="qa-r"><p>Departamentos, casas, PH, oficinas, locales, galpones, cocheras y lotes. Mirá las disponibles en <a href="#propiedades">Propiedades de Ariel</a>.</p></div></details>
+        </div>
         </div>
       </div>
     </div>
