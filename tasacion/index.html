@@ -931,7 +931,7 @@ body{padding:0}
       clearTimeout(corte);
       return {ok: false, detalle: (e && e.name === 'AbortError') ? 'el servicio no respondió a tiempo' : 'no se pudo conectar con el servicio'};
     }).then(function(res){
-      if (res.ok) { el.className = 'msg ok'; el.textContent = '✓ Solicitud enviada. Ariel y Magali la recibieron y te contactan para confirmarla. Si querés, también podés escribirnos por WhatsApp.'; }
+      if (res.ok) { el.className = 'msg ok'; el.textContent = '✓ Solicitud enviada. El asesor la recibió y te contacta para confirmarla. Si querés, también podés escribirnos por WhatsApp.'; }
       else { el.className = 'msg'; el.textContent = 'No pudimos enviar la solicitud (' + res.detalle + '). Escribinos por WhatsApp con el botón de abajo y llega igual.'; }
       return res;
     });
@@ -1197,7 +1197,7 @@ body{padding:0}
       e.preventDefault();
       var d = leer(); if (!d) return;
       var firma = JSON.stringify(d.datos);
-      if (enviadoFirma === firma) { msg.className = 'msg ok'; msg.textContent = '✓ Esta solicitud ya fue enviada. Ariel te contacta para confirmarla.'; return; }
+      if (enviadoFirma === firma) { msg.className = 'msg ok'; msg.textContent = '✓ Esta solicitud ya fue enviada. El asesor te contacta para confirmarla.'; return; }
       sbtn.disabled = true; sbtn.textContent = 'Enviando…';
       d.datos['Canal'] = 'Botón Enviar solicitud';
       registrar(d.asunto, d.datos, msg).then(function(res){ sbtn.disabled = false; sbtn.textContent = 'Enviar solicitud'; if (res.ok) enviadoFirma = firma; });
