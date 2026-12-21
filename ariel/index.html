@@ -1,0 +1,2200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ariel Cifre · Corredor inmobiliario · ROMÁN CIFRE Propiedades</title>
+<meta name="description" content="Ariel Cifre, corredor inmobiliario matriculado de ROMÁN CIFRE Propiedades. Venta y alquiler de propiedades, galpones, oficinas y lotes; tasaciones sin cargo y captación de propietarios.">
+<meta name="theme-color" content="#732F84">
+<link rel="canonical" href="https://romancifrepropiedades-sketch.github.io/propiedades-romancifre/ariel/">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, redes). Si se cambia la dirección de la página, actualizar estas URL. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="ROMÁN CIFRE Propiedades">
+<meta property="og:title" content="Ariel Cifre · Corredor inmobiliario · ROMÁN CIFRE Propiedades">
+<meta property="og:description" content="Corredor matriculado. Propiedades, galpones, oficinas y lotes en venta y alquiler. Tasación sin cargo en 24 hs y coordinación de visitas.">
+<meta property="og:url" content="https://romancifrepropiedades-sketch.github.io/propiedades-romancifre/ariel/">
+<meta property="og:image" content="https://romancifrepropiedades-sketch.github.io/propiedades-romancifre/ariel/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ariel Cifre, corredor inmobiliario matriculado de ROMÁN CIFRE Propiedades">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preload" as="image" href="esfera.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Identidad: violeta del logo de ROMÁN CIFRE (#732F84), blanco y grises neutros. Una sola apariencia, clara. */
+:root{
+  --violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8;
+  --wa:#12803F; --wa-ink:#FFFFFF;
+  --amber-bg:#FFF4DC; --amber-ink:#5E4210; --amber-line:#F0DBA6;
+  --font:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:#FFFFFF; color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.6;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px));
+}
+h1,h2,h3,p,dl,dd{margin:0}
+a{color:inherit}
+.container{
+  max-width:1080px; margin:0 auto;
+  padding-left:max(20px, env(safe-area-inset-left, 0px));
+  padding-right:max(20px, env(safe-area-inset-right, 0px));
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  min-height:52px; padding:14px 24px; border-radius:999px;
+  font-family:inherit; font-weight:700; font-size:1rem; text-decoration:none; border:2px solid transparent; cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tile:focus-visible,.tab:focus-visible,.fab:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.btn-wa{background:var(--wa); color:var(--wa-ink); box-shadow:0 8px 22px rgba(18,128,63,.3)}
+.btn-ghost{color:#fff; border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.ico-wa{width:22px; height:22px; flex:none}
+
+/* Barra superior */
+.bar{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.94); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top, 0px)}
+.bar .container{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px}
+.logo{height:44px; width:auto; display:block}
+.bar .btn{min-height:42px; padding:8px 18px; font-size:.92rem}
+
+/* Portada */
+.hero{
+  position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(55% 90% at 82% 45%, rgba(190,130,215,.38), rgba(190,130,215,0) 65%),
+    linear-gradient(135deg, var(--deep) 0%, #5B2370 55%, var(--violet) 100%);
+  padding:72px 0 104px;
+}
+.hero .container{position:relative; z-index:1}
+/* Escena 3D del isologo */
+.hero .container{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:24px 32px; align-items:center}
+.stage{position:relative; width:min(470px, 100%); aspect-ratio:1; margin:0 auto; perspective:1200px; touch-action:pan-y}
+.float{position:absolute; inset:0; transform-style:preserve-3d; animation:flotar 6.5s ease-in-out infinite}
+.orb{position:absolute; inset:7%; transform-style:preserve-3d; transform:rotateX(0deg) rotateY(0deg); will-change:transform}
+.orb img{position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-drag:none; pointer-events:none}
+.orb .halo{position:absolute; inset:-16%; border-radius:50%; transform:translateZ(-140px) scale(1.12);
+  background:radial-gradient(closest-side, rgba(205,160,230,.55), rgba(205,160,230,.12) 60%, rgba(205,160,230,0) 72%)}
+.orb .ring{position:absolute; inset:-9%; border-radius:50%; border:1px solid rgba(255,255,255,.2); transform:translateZ(-70px) scale(1.07)}
+.orb .sphere{transform:translateZ(0)}
+.orb .edif{transform:translateZ(60px) scale(.9500); filter:drop-shadow(0 22px 20px rgba(24,6,44,.5))}
+.orb .gloss{position:absolute; inset:0; border-radius:50%; transform:translateZ(100px) scale(.9167); pointer-events:none;
+  background:radial-gradient(circle at var(--gx,30%) var(--gy,22%), rgba(255,255,255,.5), rgba(255,255,255,0) 36%)}
+.floor{position:absolute; left:20%; right:20%; bottom:-1%; height:7%; border-radius:50%; filter:blur(8px);
+  background:radial-gradient(closest-side, rgba(12,0,28,.55), rgba(12,0,28,0)); animation:sombra 6.5s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes sombra{0%,100%{transform:scale(1); opacity:.9}50%{transform:scale(.84); opacity:.6}}
+@media (max-width:860px){
+  .hero .container{grid-template-columns:1fr}
+  .stage{width:min(300px, 78vw); margin-top:8px}
+  .hero{padding-bottom:120px}
+}
+@media (prefers-reduced-motion: reduce){.float,.floor{animation:none}}
+
+/* Aparición suave al hacer scroll (solo con JavaScript; sin JS todo se ve) */
+.rv{opacity:0; transform:translateY(22px); transition:opacity .6s ease, transform .6s ease}
+.rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1; transform:none; transition:none}}
+.eyebrow{font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; opacity:.8; margin-bottom:14px}
+h1{font-size:clamp(3rem, 11vw, 5.6rem); font-weight:800; letter-spacing:-0.04em; line-height:.95}
+.lead{font-size:clamp(1.1rem, 3.4vw, 1.35rem); max-width:30ch; margin-top:18px; opacity:.92}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:32px}
+.hours{
+  display:inline-flex; flex-wrap:wrap; gap:4px 20px; margin-top:32px;
+  padding:10px 20px; border-radius:18px; font-size:.92rem;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22);
+}
+.hours b{font-weight:700}
+
+/* Aviso: notificación que aparece, se puede cerrar y no vuelve a salir en esa visita */
+.toast-aviso{
+  position:fixed; z-index:35; top:calc(80px + env(safe-area-inset-top, 0px)); left:50%;
+  width:min(560px, calc(100vw - 32px)); display:flex; gap:14px; align-items:flex-start;
+  background:var(--amber-bg); color:var(--amber-ink); border:1px solid var(--amber-line);
+  border-radius:16px; padding:16px 48px 16px 18px; box-shadow:0 18px 44px rgba(30,17,40,.25);
+  opacity:0; transform:translate(-50%, -14px); transition:opacity .3s ease, transform .3s ease;
+}
+.toast-aviso[hidden]{display:none}
+.toast-aviso.show{opacity:1; transform:translate(-50%, 0)}
+.toast-aviso .ta-ico{flex:none; width:22px; height:22px; margin-top:2px}
+.toast-aviso strong{display:block; font-weight:800; margin-bottom:2px}
+.toast-aviso p{margin:0; font-size:.95rem; line-height:1.5}
+.toast-aviso .ta-x{position:absolute; top:8px; right:8px; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:inherit; font-size:1.5rem; line-height:1; cursor:pointer}
+.toast-aviso .ta-x:hover{background:rgba(0,0,0,.08)}
+.toast-aviso .ta-x:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+
+/* Secciones */
+section{padding:72px 0}
+.alt{background:var(--tint)}
+h2{font-size:clamp(1.8rem, 5.5vw, 2.6rem); font-weight:800; letter-spacing:-0.03em; line-height:1.1; text-wrap:balance}
+.sub{color:var(--muted); margin-top:10px; max-width:52ch}
+.sec-head{margin-bottom:32px}
+
+/* Accesos */
+.tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px}
+.tile{
+  display:flex; flex-direction:column; gap:10px; padding:26px; min-width:0;
+  background:#fff; border:1px solid var(--line); border-radius:22px; text-decoration:none;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.tile:hover{transform:translateY(-3px); box-shadow:0 16px 36px rgba(115,47,132,.14); border-color:#D7C3E0}
+.tile .ico{width:52px; height:52px; border-radius:16px; background:var(--tint); color:var(--violet); display:grid; place-items:center}
+.tile .ico svg{width:26px; height:26px}
+.tile h3{font-size:1.2rem; font-weight:800; letter-spacing:-0.01em; margin-top:6px}
+.tile p{color:var(--muted); font-size:.96rem}
+.tile .go{margin-top:auto; padding-top:8px; color:var(--violet); font-weight:700}
+
+/* Condiciones */
+.tabs{display:inline-flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px; margin-bottom:24px}
+.tab{appearance:none; border:0; background:transparent; font:inherit; font-weight:700; color:var(--muted); padding:10px 22px; border-radius:999px; cursor:pointer}
+.tab[aria-selected="true"]{background:var(--violet); color:#fff}
+.stats{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; margin-bottom:12px}
+.stat{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px}
+.stat b{display:block; font-size:clamp(1.25rem, 4.6vw, 1.8rem); font-weight:800; letter-spacing:-0.02em; color:var(--violet); line-height:1.15}
+.stat span{display:block; color:var(--muted); font-size:.88rem; margin-top:4px}
+.rows{background:#fff; border:1px solid var(--line); border-radius:22px; padding:6px 24px}
+.row{display:grid; grid-template-columns:180px minmax(0,1fr); gap:6px 24px; padding:18px 0; border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row dt{font-weight:700}
+.row dd{color:#3A3144}
+.fine{color:var(--muted); font-size:.92rem; margin-top:18px}
+.js .panel[hidden]{display:none}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr}
+  .row dt{font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
+  .rows{padding:4px 18px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:14px 18px}
+  .stat span{margin-top:0; text-align:right}
+}
+
+/* Agregamos valor */
+.valor{color:#fff; background:linear-gradient(160deg, var(--deep) 0%, #5B2370 60%, var(--violet) 100%)}
+.valor .eyebrow{margin-bottom:12px}
+.valor .intro{max-width:62ch; margin-top:14px; font-size:1.08rem; opacity:.95}
+.vgrid{display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:16px; margin-top:40px}
+.vitem{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); border-radius:22px; padding:28px; min-width:0}
+.vitem svg{width:46px; height:46px; stroke:#fff; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; display:block}
+.vitem h3{font-size:1.1rem; font-weight:800; letter-spacing:-0.01em; margin-top:18px}
+.vitem p{margin-top:8px; opacity:.92; font-size:.97rem}
+.valor .cta{margin-top:36px}
+.btn-white{background:#fff; color:var(--violet); box-shadow:0 10px 26px rgba(0,0,0,.2)}
+
+/* Tasación */
+.tasgrid{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr); gap:20px; align-items:start}
+@media (max-width:900px){.tasgrid{grid-template-columns:1fr}}
+.tpanel{position:relative; overflow:hidden; color:#fff; border-radius:28px; padding:clamp(24px, 5vw, 40px);
+  background:linear-gradient(160deg, var(--deep) 0%, #5B2370 55%, var(--violet) 100%)}
+.tpanel .eyebrow{margin-bottom:10px}
+.tpanel h2{max-width:14ch}
+.tpanel .lead2{margin-top:12px; opacity:.92; max-width:34ch}
+.checks{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+.checks li{display:flex; gap:12px; align-items:flex-start; font-weight:700; line-height:1.35}
+.checks .tick{flex:none; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.2); display:grid; place-items:center}
+.checks .tick svg{width:14px; height:14px}
+.steps{list-style:none; margin:28px 0 0; padding:22px 0 0; border-top:1px solid rgba(255,255,255,.25); display:flex; flex-direction:column; gap:12px; counter-reset:paso}
+.steps li{counter-increment:paso; display:flex; gap:12px; align-items:flex-start; font-size:.95rem}
+.steps li::before{content:counter(paso); flex:none; width:24px; height:24px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.82rem; display:grid; place-items:center}
+.tform h3{font-size:1.02rem; font-weight:800; margin:0 0 10px}
+.tform h3:not(:first-child){margin-top:24px}
+.fgrid{display:grid; grid-template-columns:1fr 1fr; gap:0 16px}
+.fgrid .full{grid-column:1 / -1}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+.opt{font-weight:500; color:var(--muted)}
+.chip{position:relative; display:inline-block}
+.chip input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.chip span{display:inline-block; padding:11px 20px; border:1px solid #CFC4D6; border-radius:999px; font-weight:700; background:#fff}
+.chip input:checked + span{background:var(--violet); border-color:var(--violet); color:#fff}
+.chip input:focus-visible + span{outline:3px solid var(--ink); outline-offset:2px}
+.seg{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.frow{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px 0; border-top:1px solid var(--line)}
+.frow:first-child{border-top:0}
+.frow > b{min-width:104px; font-weight:800}
+.fbtns{display:flex; flex-wrap:wrap; gap:8px}
+.fbtn{padding:10px 14px; border-radius:12px; border:1px solid #CFC4D6; background:#fff; font:inherit; font-size:.92rem; font-weight:700; color:var(--ink); cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--tint); border-color:var(--violet); color:var(--violet); box-shadow:inset 0 0 0 1px var(--violet)}
+.fbtn:disabled{opacity:.35; cursor:not-allowed; background:#F4F1F6}
+.tform .btn-wa{width:100%; margin-top:6px}
+
+/* Reseñas */
+.review{background:var(--tint); border:1px solid var(--line); border-radius:28px; padding:clamp(24px, 5vw, 44px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px}
+.review h2{font-size:clamp(1.5rem, 4.8vw, 2.1rem); max-width:20ch}
+.review p{color:var(--muted); margin-top:8px; max-width:46ch}
+.stars{display:flex; gap:4px; margin-bottom:14px}
+.stars svg{width:30px; height:30px; fill:#F5B301}
+.btn-violet{background:var(--violet); color:#fff; box-shadow:0 8px 22px rgba(115,47,132,.28)}
+
+/* Contacto */
+.contact{
+  background:linear-gradient(135deg, var(--deep), var(--violet)); color:#fff; border-radius:28px;
+  padding:clamp(28px, 6vw, 56px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px;
+}
+.contact h2{max-width:16ch}
+.contact p{opacity:.9; margin-top:10px; max-width:42ch}
+.contact .cta-row{margin-top:0}
+
+/* Coordinar visita */
+.visit{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:20px; align-items:start}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
+.vcard{background:#fff; border:1px solid var(--line); border-radius:22px; padding:clamp(18px, 4vw, 28px); min-width:0}
+.vcard h3{font-size:1.02rem; font-weight:800; margin:0 0 8px}
+.vcard h3:not(:first-child){margin-top:20px}
+.field{display:flex; flex-direction:column; gap:6px; margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field label{font-weight:700; font-size:.92rem}
+.field input,.field select{
+  font:inherit; width:100%; min-height:50px; padding:12px 14px; color:var(--ink);
+  background:#fff; border:1px solid #CFC4D6; border-radius:12px;
+}
+.field input:focus,.field select:focus{outline:3px solid rgba(115,47,132,.3); border-color:var(--violet)}
+.days{display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; scroll-snap-type:x proximity}
+.day{
+  flex:none; scroll-snap-align:start; min-width:66px; padding:10px 8px; border-radius:14px;
+  border:1px solid var(--line); background:#fff; font:inherit; color:var(--ink); cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+}
+.day small{font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700}
+.day b{font-size:1.25rem; line-height:1.1; font-weight:800}
+.day i{width:6px; height:6px; border-radius:50%; background:var(--violet); visibility:hidden}
+.day.has i{visibility:visible}
+.day[aria-pressed="true"]{background:var(--violet); border-color:var(--violet); color:#fff}
+.day[aria-pressed="true"] small{color:rgba(255,255,255,.85)}
+.day[aria-pressed="true"] i{background:#fff}
+.day.full{background:#F4F1F6; color:#8C8496}
+.day.full b{text-decoration:line-through}
+.day.full[aria-pressed="true"]{background:#6E6579; border-color:#6E6579; color:#fff}
+.slots{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.hour{display:grid; grid-template-columns:46px repeat(4, minmax(0,1fr)); gap:6px; align-items:center}
+.hour > span{font-weight:800; font-size:.85rem; color:var(--muted)}
+.slot{padding:10px 2px; border-radius:10px; border:1px solid #CFC4D6; background:#fff; font:inherit; font-size:.92rem; font-weight:700; color:var(--ink); cursor:pointer; font-variant-numeric:tabular-nums}
+.slot{position:relative}
+.slot:disabled{opacity:.35; cursor:not-allowed; background:#F4F1F6}
+.slot.sug:not(:disabled)::after{content:''; position:absolute; top:5px; right:5px; width:6px; height:6px; border-radius:50%; background:var(--violet)}
+.slot.sug:not(:disabled){border-color:var(--violet)}
+.sug-dot{display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:50%; background:var(--violet)}
+.cal-dia.sugd:not(.off):not(.full){background:var(--tint)}
+.slot[aria-pressed="true"]{background:var(--tint); border-color:var(--violet); color:var(--violet); box-shadow:inset 0 0 0 1px var(--violet)}
+.picked{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 0; padding:0; list-style:none}
+.picked li{display:inline-flex; align-items:center; gap:8px; padding:5px 6px 5px 12px; background:var(--tint); border-radius:999px; font-size:.9rem; font-weight:600}
+.picked button{border:0; background:#fff; border-radius:50%; width:26px; height:26px; cursor:pointer; font-size:1rem; line-height:1; color:var(--violet)}
+.help{color:var(--muted); font-size:.92rem}
+.aviso-nav{background:#FFF3D6; color:#5A4210; border-radius:10px; padding:8px 12px; margin-top:8px}
+.msg{margin-top:12px; color:#8A1F11; font-weight:600; min-height:1.3em}
+.msg.ok{color:#12803F}
+.consent{display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:.9rem; line-height:1.45; color:var(--muted); cursor:pointer}
+.consent input{flex:none; width:20px; height:20px; margin:1px 0 0; accent-color:var(--violet); cursor:pointer}
+.consent a{color:var(--violet); font-weight:700}
+.visit .btn-wa{width:100%; margin-top:6px}
+
+/* Pie */
+footer{border-top:1px solid var(--line); padding:32px 0}
+footer .container{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px}
+footer .logo{height:36px}
+footer p{color:var(--muted); font-size:.9rem}
+footer .container{align-items:flex-start}
+.branches{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px 32px; flex:1 1 520px}
+.branches strong{display:block; color:var(--ink); font-weight:700; margin-bottom:2px}
+.branches a{color:var(--violet); font-weight:600; text-decoration:none}
+.branches a:hover{text-decoration:underline}
+.contact .links{font-size:.95rem; margin-top:14px}
+.contact .links a{color:#fff; font-weight:600; text-underline-offset:3px}
+
+/* Botón flotante */
+.fab{
+  position:fixed; z-index:30;
+  right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px));
+  display:inline-flex; align-items:center; gap:10px; padding:15px 22px;
+  background:var(--violet); color:#fff; border-radius:999px;
+  font-weight:700; text-decoration:none; box-shadow:0 0 0 3px #fff, 0 12px 32px rgba(0,0,0,.28);
+}
+.fab:hover{transform:translateY(-2px); background:var(--deep)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important; scroll-behavior:auto !important}}
+
+/* ===== Celular: mejor distribución ===== */
+@media (max-width:860px){
+  .hero{padding:40px 0 92px}
+  .hero .container{
+    grid-template-columns:minmax(0,1fr) 142px; gap:0 6px;
+    grid-template-areas:"eyebrow stage" "title stage" "lead lead" "cta cta" "hours hours";
+    align-items:start;
+  }
+  .hero-copy{display:contents}
+  .hero .eyebrow{grid-area:eyebrow; align-self:end; margin-bottom:6px}
+  .hero h1{grid-area:title; align-self:start}
+  .hero .lead{grid-area:lead; margin-top:34px; max-width:none}
+  .hero .cta-row{grid-area:cta; margin-top:24px}
+  .hero .hours{grid-area:hours; margin-top:22px}
+  .stage{grid-area:stage; width:150px; margin:20px -8px -44px 0; justify-self:end; align-self:start}
+}
+@media (max-width:640px){
+  section{padding:48px 0}
+  .sec-head{margin-bottom:22px}
+  .hero .cta-row .btn{flex:1 1 100%}
+
+  /* Accesos: grilla 2 x 2 compacta */
+  .tiles{grid-template-columns:1fr 1fr; gap:12px}
+  .tile{padding:16px; gap:8px; border-radius:18px}
+  .tile .ico{width:42px; height:42px; border-radius:13px}
+  .tile .ico svg{width:22px; height:22px}
+  .tile h3{font-size:1rem; line-height:1.25; margin-top:2px}
+  .tile p{display:none}
+  .tile .go{font-size:.88rem; padding-top:2px}
+
+  /* Agregamos valor: carrusel horizontal */
+  .vgrid{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:20px;
+    margin:26px -20px 0; padding:0 20px 8px; scrollbar-width:none}
+  .vgrid::-webkit-scrollbar{display:none}
+  .vitem{flex:0 0 80%; scroll-snap-align:start; padding:22px}
+  .vitem svg{width:38px; height:38px}
+  .vitem h3{font-size:1.02rem; margin-top:14px}
+  .valor .cta{margin-top:22px}
+  .valor .cta .btn{width:100%}
+
+  /* Tasación: panel más corto */
+  .tpanel{padding:22px}
+  .steps{display:none}
+  .checks{margin-top:18px; gap:10px}
+
+  /* Contacto y reseñas */
+  .contact .cta-row, .contact .cta-row .btn, .review > .btn{width:100%}
+  .review{padding:24px}
+
+  /* Botón flotante: solo el ícono, para no tapar el contenido */
+  .fab{padding:0; width:56px; height:56px; justify-content:center}
+  .fab-txt{display:none}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+}
+
+/* ===== Menú de la barra ===== */
+section[id], #aviso, #hero{scroll-margin-top:84px}
+.bar .container{justify-content:flex-start; gap:20px}
+.bar-actions{display:flex; align-items:center; gap:10px; margin-left:auto}
+.menu{display:flex; align-items:center; gap:2px; margin-left:auto}
+.menu + .bar-actions{margin-left:0}
+.menu a{padding:9px 14px; border-radius:999px; text-decoration:none; font-weight:600; font-size:.95rem; color:var(--ink); transition:background .15s ease, color .15s ease}
+.menu a:hover{background:var(--tint); color:var(--violet)}
+.menu a.on{background:var(--tint); color:var(--violet)}
+.menu a:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.burger{display:none; width:44px; height:44px; border:1px solid var(--line); border-radius:12px; background:#fff; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px}
+.burger span{display:block; width:20px; height:2px; background:var(--ink); border-radius:2px; transition:transform .2s ease, opacity .2s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.burger:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+@media (max-width:1100px){
+  .burger{display:flex}
+  .bar .container{justify-content:space-between}
+  .menu{display:none; position:absolute; left:0; right:0; top:100%; margin:0; flex-direction:column; align-items:stretch; gap:0;
+    background:#fff; border-bottom:1px solid var(--line); box-shadow:0 18px 30px rgba(30,17,40,.12);
+    padding:6px max(20px, env(safe-area-inset-right, 0px)) 14px max(20px, env(safe-area-inset-left, 0px))}
+  .menu.open{display:flex}
+  .menu a{padding:15px 4px; border-radius:0; border-bottom:1px solid var(--line); font-size:1.05rem}
+  .menu a:last-child{border-bottom:0}
+  .menu a:hover,.menu a.on{background:transparent}
+  .bar-actions{margin-left:0}
+}
+@media (max-width:480px){
+  .bar .container{gap:10px}
+  .bar-actions .btn{display:none}
+  .logo{height:40px}
+}
+
+/* ===== Foto de Ariel (se muestra solo si existe ariel.jpg) ===== */
+.avatar,.portrait{overflow:hidden; border-radius:50%; flex:none; background:var(--tint)}
+.avatar[hidden],.portrait[hidden]{display:none}
+.avatar img,.portrait img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%}
+.eyebrow{display:flex; align-items:center; gap:10px}
+.avatar{width:40px; height:40px; border:2px solid rgba(255,255,255,.9); box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.contact-who{display:flex; align-items:center; gap:24px; min-width:0}
+.portrait{margin:0; width:136px; height:136px; border:4px solid rgba(255,255,255,.9); box-shadow:0 16px 34px rgba(0,0,0,.3)}
+@media (max-width:640px){
+  .contact-who{flex-direction:column; align-items:flex-start; gap:18px}
+  .portrait{width:112px; height:112px}
+}
+
+/* ===== Mapa de propiedades ===== */
+.mapbox{margin-bottom:20px; background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden}
+.mapbox[hidden]{display:none}
+.mapbar{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px; padding:16px 20px; border-bottom:1px solid var(--line)}
+.mapbar span{color:var(--muted); font-size:.92rem}
+.map{height:380px; background:#EEE9F2; position:relative; z-index:0; isolation:isolate}
+.mapnote{margin:0; padding:10px 20px; border-top:1px solid var(--line)}
+.mapnote[hidden]{display:none}
+.leaflet-container{font-family:var(--font)}
+.pin-img{border-radius:50%; border:3px solid #fff; background:#fff; box-shadow:0 8px 18px rgba(63,22,80,.45)}
+.leaflet-popup-content-wrapper{border-radius:16px; box-shadow:0 14px 32px rgba(30,17,40,.25)}
+.leaflet-popup-content{margin:14px 16px; line-height:1.4}
+.pop strong{display:block; font-size:1rem; color:var(--ink)}
+.pop span{display:block; margin-top:2px; font-size:.88rem; color:var(--muted)}
+.pop-acc{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+.pop-link{display:block; text-align:center; padding:10px 14px; border-radius:999px; background:var(--violet); color:#fff !important; font-weight:700; font-size:.9rem; text-decoration:none}
+.pop-btn{padding:9px 14px; border-radius:999px; border:1px solid var(--violet); background:#fff; color:var(--violet); font:inherit; font-weight:700; font-size:.9rem; cursor:pointer}
+@media (max-width:640px){ .map{height:300px} .mapbar{padding:14px 16px} }
+
+/* ===== Sucursales ===== */
+.btn-line{background:#fff; color:var(--violet); border-color:var(--violet)}
+.branch-grid{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:20px; align-items:stretch}
+@media (max-width:860px){.branch-grid{grid-template-columns:1fr}}
+.branch-list{display:flex; flex-direction:column; gap:12px}
+.branch{text-align:left; padding:18px 20px; border-radius:18px; border:1px solid var(--line); background:#fff; font:inherit; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; gap:2px}
+.branch b{font-size:1.05rem; font-weight:800}
+.branch span{color:var(--muted); font-size:.93rem}
+.branch[aria-pressed="true"]{border-color:var(--violet); background:var(--tint); box-shadow:inset 0 0 0 1px var(--violet)}
+.branch:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.branch-actions{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+.gmap{border-radius:22px; overflow:hidden; border:1px solid var(--line); background:var(--tint); min-height:340px}
+.gmap iframe{display:block; width:100%; height:100%; min-height:340px; border:0}
+
+/* ===== Pie de página ===== */
+footer{background:var(--tint); border-top:1px solid var(--line); padding:52px 0 28px}
+footer .container{display:block}
+.f-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:32px 28px}
+@media (max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+/* Celular: pie ordenado en bloques fáciles de tocar */
+@media (max-width:520px){
+  footer{padding-top:34px}
+  .f-grid{grid-template-columns:1fr; gap:26px}
+  .f-brand p{max-width:none; margin:10px 0 16px}
+  .f-btn{width:100%; min-height:52px}
+  .f-col h4{margin-bottom:10px}
+  /* Sucursales: dos tarjetas lado a lado */
+  .f-col:nth-child(2){display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .f-col:nth-child(2) h4{grid-column:1 / -1; margin-bottom:0}
+  .f-col:nth-child(2) p{margin:0; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:.92rem}
+  /* Contacto: filas completas, cómodas para el dedo */
+  .f-col:nth-child(3) a{display:flex; align-items:center; min-height:50px; margin-bottom:8px; padding:10px 14px; background:#fff; border:1px solid var(--line); border-radius:14px}
+  /* En esta página: botones chicos que se acomodan en filas */
+  .f-col:nth-child(4){display:flex; flex-wrap:wrap; gap:8px}
+  .f-col:nth-child(4) h4{width:100%; margin-bottom:2px}
+  .f-col:nth-child(4) a{display:inline-flex; align-items:center; min-height:44px; padding:8px 16px; background:#fff; border:1px solid #CFC4D6; border-radius:999px; color:var(--violet); font-size:.9rem}
+  .f-bottom{flex-direction:column; gap:6px; margin-top:26px; padding-top:16px}
+  .f-bottom a{display:inline-block; padding:12px 0; align-self:flex-start}
+}
+.f-brand .logo{height:40px}
+.f-brand p{margin:14px 0 18px; max-width:30ch; color:var(--muted); font-size:.95rem}
+.f-btn{min-height:46px; padding:10px 20px; font-size:.95rem}
+.f-col h4{margin:0 0 14px; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+footer .f-col p{margin:0 0 12px; color:var(--ink); font-size:.95rem; line-height:1.5}
+.f-col a{display:block; padding:4px 0; color:var(--ink); font-weight:600; font-size:.95rem; text-decoration:none; overflow-wrap:anywhere}
+.f-col a:hover{color:var(--violet); text-decoration:underline}
+.f-bottom{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; margin-top:36px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem}
+.f-bottom a{color:var(--muted); font-weight:600}
+.f-mat{flex-basis:100%; margin:0; color:var(--muted); font-size:.88rem}
+
+/* Pie sin franja blanca: el espacio del botón flotante queda dentro del pie */
+body{padding-bottom:0}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
+@media (max-width:640px){ footer{padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px))} }
+
+/* Filtros del mapa */
+.mapfilters{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 14px; padding:14px 20px; background:var(--tint); border-bottom:1px solid var(--line)}
+.mapfilters[hidden], .mapfilters label[hidden]{display:none}
+.mapfilters label{display:flex; flex-direction:column; gap:4px; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.mapfilters select{font:inherit; font-size:.95rem; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink); min-height:42px; padding:8px 34px 8px 12px; border:1px solid #CFC4D6; border-radius:12px; background:#fff}
+.mapfilters select:focus-visible{outline:3px solid rgba(115,47,132,.3); border-color:var(--violet)}
+.f-clear{margin-left:auto; border:0; background:none; font:inherit; font-size:.9rem; font-weight:700; color:var(--violet); cursor:pointer; padding:10px 4px; text-decoration:underline; text-underline-offset:3px}
+.pop-aprox{display:block; margin-top:6px; font-size:.8rem; font-weight:600; color:#8A5A00}
+.pop-exp{display:block; margin-top:2px; font-size:.82rem; font-weight:600; color:var(--muted)}
+.pop-precio{display:block; margin-top:8px; font-style:normal; font-weight:800; color:var(--violet); font-size:1.02rem}
+@media (max-width:640px){ .mapfilters{padding:12px 16px} .mapfilters label{flex:1 1 140px} .mapfilters select{width:100%} .f-clear{margin-left:0} }
+
+/* Calendario mensual de visitas */
+.cal{border:1px solid var(--line); border-radius:18px; padding:14px 14px 10px; background:#fff; margin-bottom:6px}
+.cal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+.cal-head strong{font-size:1.05rem; font-weight:800; text-transform:capitalize}
+.cal-nav{width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); font:inherit; font-size:1.4rem; line-height:1; cursor:pointer}
+.cal-nav:hover:not(:disabled){background:var(--tint)}
+.cal-nav:disabled{opacity:.3; cursor:not-allowed}
+.cal-nav:focus-visible,.cal-dia:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+.cal-sem,.cal-grid{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px}
+.cal-sem{text-align:center; margin-bottom:4px; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.cal-dia{position:relative; aspect-ratio:1; min-height:40px; border:0; border-radius:12px; background:transparent; color:var(--ink); font:inherit; font-weight:700; cursor:pointer}
+.cal-dia:hover:not(:disabled){background:var(--tint)}
+.cal-dia.hoy{box-shadow:inset 0 0 0 1px var(--violet)}
+.cal-dia.off{color:#BDB6C6; font-weight:500; cursor:not-allowed}
+.cal-dia.full{color:#BDB6C6; text-decoration:line-through}
+.cal-dia[aria-pressed="true"]{background:var(--violet); color:#fff; text-decoration:none}
+.cal-dia.has::after{content:''; position:absolute; left:50%; bottom:5px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--violet)}
+.cal-dia[aria-pressed="true"].has::after{background:#fff}
+.cal-ley{margin:8px 0 0; font-size:.84rem}
+.dia-sel{margin:10px 0 4px; font-size:1.02rem; font-weight:800}
+
+/* ===== Visitas: tres columnas (datos, calendario, horarios) y franja de envío ===== */
+.visit{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.05fr); gap:20px; align-items:stretch}
+.visit .vcard{display:flex; flex-direction:column}
+.visit .vcard h3{margin:0 0 14px; font-size:1.05rem; font-weight:800}
+.vc-datos .field:last-child{margin-bottom:0}
+.vc-cal .cal{margin-bottom:0}
+.vc-hor .help{margin:0 0 6px}
+.vc-hor .dia-sel{margin:8px 0 8px}
+.vc-hor .hour{grid-template-columns:40px repeat(4, minmax(0,1fr)); gap:5px}
+.vc-hor .slot{padding:9px 0; font-size:.86rem}
+.cal-sem,.cal-grid{gap:3px}
+.cal-dia{min-height:38px}
+.vfoot{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"c b" "m b" "n n"; gap:6px 28px; align-items:center;
+  background:#fff; border:1px solid var(--line); border-radius:22px; padding:20px 28px}
+.vfoot .consent{grid-area:c; margin:0}
+.vfoot .msg{grid-area:m; margin:0; min-height:1.3em}
+.btn-send{background:var(--violet); color:#fff; box-shadow:0 8px 22px rgba(115,47,132,.3)}
+.btn-send:disabled{opacity:.7; cursor:default}
+.btn-wsp{background:#fff; color:var(--wa); border:2px solid var(--wa)}
+.vacts,.tacts{display:flex; flex-direction:column; gap:10px}
+.vacts .btn,.tacts .btn{width:100%; margin:0}
+.tacts{margin-top:6px}
+.vfoot .vacts{grid-area:b; min-width:300px}
+.vfoot .vnote{grid-area:n; margin:6px 0 0}
+.vfoot noscript{grid-column:1 / -1}
+/* Tablet: datos arriba en dos columnas; calendario y horarios lado a lado */
+@media (max-width:980px){
+  .visit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .visit .vc-datos{grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:0 16px}
+  .visit .vc-datos h3, .visit .vc-datos .vf-prop{grid-column:1 / -1}
+}
+/* Celular: una sola columna */
+@media (max-width:700px){
+  .visit{grid-template-columns:1fr}
+  .visit .vc-datos{display:flex}
+  .vc-cal .cal{max-width:440px}
+  .vc-hor .slots{max-width:520px}
+  .vfoot{grid-template-columns:1fr; grid-template-areas:"c" "m" "b" "n"; padding:18px}
+  .vfoot .vacts{min-width:0; margin-top:8px}
+}
+
+/* Calendario de tasación */
+.t-agenda{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start}
+.t-agenda .cal{margin-bottom:0}
+.t-fr .help{margin:4px 0 0}
+.t-fr .frow{padding:10px 0}
+.t-fr .frow > b{min-width:0; flex-basis:100%}
+.t-fr[hidden], #t-fr-vacio[hidden]{display:none}
+@media (max-width:560px){ .t-agenda{grid-template-columns:1fr} }
+
+/* ===== Celular: formularios compactos y fáciles de tocar ===== */
+.fgrid3{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 12px}
+.amens{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
+.amens .chip span{display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; font-size:.9rem}
+.fbtn{min-height:44px}
+@media (max-width:900px){
+  .tpanel .steps{display:none}                     /* los pasos se ven en el propio formulario */
+  .tpanel .checks{margin-top:18px; gap:10px}
+  .tpanel{padding:22px 20px}
+}
+@media (max-width:640px){
+  .tform .fgrid{grid-template-columns:1fr 1fr; gap:0 12px}
+  .tform .fgrid.fgrid-1{grid-template-columns:1fr}
+  .tform .fgrid:not(.fgrid-1) .field:nth-child(2){grid-column:1 / -1}          /* Tipo de propiedad: ancho completo para que se lea entero */
+  .tform .fgrid:not(.fgrid-1) .field:nth-child(4){grid-column:auto}           /* Metros cuadrados junto a Ambientes */
+  .tform .field select, .tform .field input{min-width:0}
+  .tform .seg{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+  .tform .chip{display:block}
+  .tform .chip span{display:flex; align-items:center; justify-content:center; text-align:center; min-height:48px; padding:6px 8px; font-size:.9rem; line-height:1.2}
+  .t-fr .fbtns{width:100%}
+  .t-fr .fbtn{flex:1 1 28%; text-align:center; padding:10px 6px}
+  .t-fr #t-fr-vacio{display:none}
+  .tform .help{font-size:.9rem}
+  .slot{min-height:44px}
+  .tform .tacts{position:static}
+  .vcard{padding:16px}
+  .cal{padding:10px}
+  .cal-dia{aspect-ratio:auto; min-height:44px}
+  .cal-nav{width:44px; height:44px}
+}
+
+/* ===== Preguntas frecuentes ===== */
+.faq-grid{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:32px 56px; align-items:start}
+.faq-intro{position:sticky; top:96px}
+.faq-intro .sub{margin:12px 0 22px}
+@media (max-width:860px){ .faq-grid{grid-template-columns:1fr} .faq-intro{position:static} }
+.faq-grupo{margin:28px 0 12px; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+.faq-grupo:first-child{margin-top:0}
+.qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+.qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+.qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; font-weight:700; cursor:pointer; list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+.qa[open] summary::after{content:'–'}
+.qa summary:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
+.qa-r{padding:0 20px 18px; color:#3A3144}
+.qa-r p{margin:0 0 10px}
+.qa-r p:last-child{margin-bottom:0}
+.qa-r a{color:var(--violet); font-weight:700}
+
+/* ===== Nina: asistente virtual ===== */
+button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
+.nina{position:fixed; z-index:40; padding:0; gap:0;
+  right:max(16px, env(safe-area-inset-right, 0px)); bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+  width:min(380px, calc(100vw - 32px)); max-height:min(600px, calc(100vh - 130px));
+  display:flex; flex-direction:column; overflow:hidden;
+  background:#fff; border:1px solid var(--line); border-radius:22px; box-shadow:0 24px 60px rgba(30,17,40,.3)}
+.nina[hidden]{display:none}
+.nina-head{display:flex; align-items:center; gap:12px; padding:14px 16px; color:#fff; background:linear-gradient(135deg, var(--deep), var(--violet))}
+.nina-head img{width:40px; height:40px; border-radius:50%; background:#fff; border:2px solid rgba(255,255,255,.85); flex:none}
+.nina-head div{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25}
+.nina-head strong{font-size:1.05rem; font-weight:800}
+.nina-head span{font-size:.82rem; opacity:.9}
+.nina-x{border:0; background:rgba(255,255,255,.18); color:#fff; width:34px; height:34px; border-radius:50%; font-size:1.3rem; line-height:1; cursor:pointer}
+.nina-x:hover{background:rgba(255,255,255,.3)}
+.nina-head,.nina-chips,.nina-form,.nina-wa{flex:none}
+.nina-msgs{flex:1 1 auto; min-height:60px; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; background:#FAF8FC}
+.nm{max-width:88%; padding:11px 14px; border-radius:16px; font-size:.94rem; line-height:1.45; overflow-wrap:anywhere}
+.nm p{margin:0 0 8px}
+.nm p:last-child{margin-bottom:0}
+.nm ul{margin:0 0 8px; padding-left:18px}
+.nm li{margin-bottom:10px}
+.nm a{color:var(--violet); font-weight:700}
+.nm small{color:var(--muted)}
+.nm.bot{align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px}
+.nm.yo{align-self:flex-end; background:var(--violet); color:#fff; border-bottom-right-radius:4px}
+.nm-esc{color:var(--muted); font-style:italic}
+.nina-btn{display:block; margin-top:6px; padding:10px 14px; border-radius:999px; background:var(--wa); color:#fff !important; text-align:center; text-decoration:none; font-weight:700}
+.nina-btn.alt{background:#fff; color:var(--violet) !important; border:1px solid var(--violet); font:inherit; font-weight:700; font-size:.86rem; padding:8px 12px; width:100%; cursor:pointer}
+.nina-lead label{display:block; margin-top:8px; font-size:.82rem; font-weight:700; color:var(--muted)}
+.nina-lead input[type=text],.nina-lead input[type=tel]{display:block; width:100%; margin-top:4px; font:inherit; font-size:1rem; padding:10px 12px; border:1px solid #CFC4D6; border-radius:12px; color:var(--ink)}
+.nina-lead .chk{display:flex; gap:8px; align-items:flex-start; font-weight:500; font-size:.8rem; line-height:1.4}
+.nina-lead .chk input{margin-top:3px; flex:none; width:18px; height:18px}
+.nina-lead .lead-err{margin:8px 0 0; color:#B3261E; font-weight:700; font-size:.85rem}
+.nina-lead .lead-go:disabled{opacity:.6; cursor:default}
+.nina-chips{display:flex; gap:8px; overflow-x:auto; padding:10px 14px; border-top:1px solid var(--line); background:#fff; scrollbar-width:thin}
+.nina-chips button{flex:none; padding:8px 14px; border-radius:999px; border:1px solid #CFC4D6; background:#fff; color:var(--violet); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; white-space:nowrap}
+.nina-chips button:hover{background:var(--tint); border-color:var(--violet)}
+.nina-form{display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--line); background:#fff}
+.nina-form input{flex:1; min-width:0; font:inherit; font-size:.95rem; padding:11px 14px; border:1px solid #CFC4D6; border-radius:999px}
+.nina-form input:focus{outline:3px solid rgba(115,47,132,.3); border-color:var(--violet)}
+.nina-form button{flex:none; width:44px; border:0; border-radius:50%; background:var(--violet); color:#fff; font-size:1rem; cursor:pointer}
+.nina-wa{display:block; padding:12px 14px; text-align:center; text-decoration:none; font-weight:700; font-size:.92rem; color:var(--wa); border-top:1px solid var(--line); background:#fff}
+.nina-wa:hover{background:var(--tint)}
+.nina-chips button:focus-visible,.nina-form button:focus-visible,.nina-x:focus-visible,.nina-wa:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
+@media (max-width:640px){
+  .nina{left:max(12px, env(safe-area-inset-left, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); width:auto; bottom:calc(84px + env(safe-area-inset-bottom, 0px)); max-height:calc(100vh - 110px)}
+}
+/* ---- Propiedades de Ariel (tarjetas) ---- */
+.pfil{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px}
+.pfil button{min-height:44px; padding:8px 16px; border-radius:999px; border:1.5px solid var(--line); background:#fff; font:inherit; font-weight:700; font-size:.92rem; color:var(--deep); cursor:pointer}
+.pfil button[aria-pressed="true"]{background:var(--violet); border-color:var(--violet); color:#fff}
+.pgrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:18px}
+.pcard{display:flex; flex-direction:column; border:1.5px solid var(--line); border-radius:20px; overflow:hidden; background:#fff}
+.pcard .pimg{position:relative; aspect-ratio:4/3; background:var(--tint) center/cover no-repeat}
+.pcard .pbadge{position:absolute; top:10px; left:10px; padding:5px 11px; border-radius:999px; background:var(--violet); color:#fff; font-size:.78rem; font-weight:800; letter-spacing:.02em}
+.pcard .pbody{display:flex; flex-direction:column; gap:4px; padding:16px 16px 18px; flex:1}
+.pcard .ptipo{font-size:.78rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--violet)}
+.pcard h3{margin:0; font-size:1.05rem; line-height:1.25}
+.pcard .pdet{color:var(--muted); font-size:.92rem}
+.pcard .pprecio{margin-top:6px; font-size:1.25rem; font-weight:800; color:var(--ink)}
+.pcard .pprecio small{font-size:.8rem; font-weight:600; color:var(--muted)}
+.pcard .pacts{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:12px}
+.pcard .pacts a,.pcard .pacts button{flex:1 1 auto; min-height:44px; padding:8px 14px; border-radius:999px; font:inherit; font-weight:700; font-size:.9rem; text-align:center; text-decoration:none; cursor:pointer}
+.pcard .pacts a{border:1.5px solid var(--line); background:#fff; color:var(--deep)}
+.pcard .pacts button{border:0; background:var(--violet); color:#fff}
+.pnote{margin-top:18px}
+/* ---- El corredor ---- */
+.corr{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:40px; align-items:start}
+.corr-card{border:1.5px solid var(--line); border-radius:24px; padding:26px 22px; text-align:center; background:#fff; box-shadow:0 18px 40px rgba(63,22,80,.08)}
+.corr-card .portrait{margin:0 auto 14px; width:170px; height:170px; border:4px solid var(--tint); box-shadow:0 10px 26px rgba(63,22,80,.18)}
+.corr-card h3{margin:0; font-size:1.3rem}
+.corr-card .rol{color:var(--muted); margin-top:2px}
+.corr-card .mat{margin-top:14px; display:grid; gap:6px; font-weight:700; font-size:.95rem; color:var(--deep)}
+.corr-card .mat span{display:block; padding:8px 12px; border-radius:12px; background:var(--tint)}
+.corr-pts{display:grid; gap:14px; margin-top:22px; padding:0; list-style:none}
+.corr-pts li{display:flex; gap:12px; align-items:flex-start; line-height:1.5}
+.corr-pts li::before{content:"✓"; flex:none; width:26px; height:26px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; margin-top:1px}
+@media (max-width:860px){.corr{grid-template-columns:1fr; gap:26px}}
+/* ---- Captación ---- */
+.rc-cap{--v:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; color:var(--ink); padding:72px 0; background:var(--tint)}
+.rc-cap *{box-sizing:border-box}
+.rc-cap .rc-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:start}
+.rc-cap .rc-eyebrow{margin:0 0 8px; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--v)}
+.rc-cap h2{margin:0; font-size:clamp(1.8rem,4.6vw,2.6rem); font-weight:800; letter-spacing:-.02em; line-height:1.08; color:var(--ink)}
+.rc-cap .rc-sub{margin:14px 0 0; color:var(--muted); font-size:1.08rem; line-height:1.55}
+.rc-cap .rc-chips{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none}
+.rc-cap .rc-chips li{background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.88rem; color:var(--deep)}
+.rc-cap .rc-pts{margin:26px 0 0; padding:0; list-style:none; display:grid; gap:14px}
+.rc-cap .rc-pts li{display:flex; gap:12px; align-items:flex-start; line-height:1.5}
+.rc-cap .rc-pts li::before{content:"✓"; flex:none; width:26px; height:26px; border-radius:50%; background:var(--v); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; margin-top:1px}
+.rc-cap .rc-alto{margin-top:28px; padding:18px 20px; border-radius:18px; background:linear-gradient(135deg,var(--v),var(--deep)); color:#fff; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between}
+.rc-cap .rc-alto p{margin:0; font-weight:700; line-height:1.35; flex:1 1 220px}
+.rc-cap .rc-alto a{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 20px; border-radius:999px; background:#fff; color:var(--deep); font-weight:700; font-size:.95rem; text-decoration:none}
+.rc-cap .rc-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px 24px; box-shadow:0 18px 40px rgba(63,22,80,.10)}
+.rc-cap .rc-card h3{margin:0 0 4px; font-size:1.25rem; font-weight:800}
+.rc-cap .rc-hint{margin:0 0 18px; color:var(--muted); font-size:.95rem; line-height:1.45}
+.rc-cap .rc-f{display:grid; gap:14px}
+.rc-cap .rc-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+.rc-cap label{display:block; font-weight:700; font-size:.92rem; margin:0 0 6px}
+.rc-cap label small{font-weight:500; color:var(--muted)}
+.rc-cap input,.rc-cap select{width:100%; min-height:48px; padding:10px 14px; border:1.5px solid #CFC4D6; border-radius:12px; font:inherit; font-size:1rem; color:var(--ink); background:#fff}
+.rc-cap input:focus,.rc-cap select:focus{outline:3px solid rgba(115,47,132,.35); border-color:var(--v)}
+.rc-cap .rc-solo-lote{display:none}
+.rc-cap .rc-f.es-lote .rc-solo-lote{display:block}
+.rc-cap .rc-go{min-height:54px; border:0; border-radius:999px; background:var(--wa); color:#fff; font:inherit; font-weight:800; font-size:1.05rem; cursor:pointer; padding:12px 22px}
+.rc-cap .rc-go:hover{filter:brightness(1.08)}
+.rc-cap .rc-nota{margin:12px 0 0; color:var(--muted); font-size:.82rem; line-height:1.45}
+.rc-cap .rc-ok{display:none; margin-top:14px; padding:14px 16px; border-radius:14px; background:#EAF6EE; color:#0E5A2C; font-weight:600; line-height:1.45}
+.rc-cap .rc-ok a{color:#0E5A2C; font-weight:800}
+@media (max-width:860px){.rc-cap .rc-wrap{grid-template-columns:1fr; gap:28px}}
+@media (max-width:560px){.rc-cap{padding:52px 0} .rc-cap .rc-row{grid-template-columns:1fr} .rc-cap .rc-card{padding:22px 18px} .rc-cap .rc-alto a{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="container">
+    <a target="_top" class="brand" href="https://romancifre.com.ar/" aria-label="ROMÁN CIFRE Propiedades, ir a la web de la inmobiliaria"><img class="logo" src="logo.webp" width="465" height="126" alt="Román Cifre Propiedades"></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#propiedades">Propiedades</a>
+      <a href="#visita">Visitas</a>
+      <a href="#corredor">Corredor</a>
+      <a href="#captacion">Vender</a>
+      <a href="#tasacion">Tasaciones</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#sucursales">Sucursales</a>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Escribime</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero" id="hero">
+    <div class="container">
+      <div class="hero-copy">
+      <p class="eyebrow"><span class="avatar" hidden><img src="ariel.jpg" alt="Ariel Cifre" width="64" height="64" onload="this.parentNode.hidden=false"></span>Corredor inmobiliario matriculado</p>
+      <h1>Ariel Cifre</h1>
+      <p class="lead">Corredor responsable de ROMÁN CIFRE Propiedades. Te acompaño a vender o alquilar tu propiedad, galpón, oficina o lote, con respaldo profesional y matriculado.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">
+          <svg class="ico-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.2 2.4 4.3 4.8 5.2l1.3-1.3-1.9-1-.8.6a4 4 0 0 1-1.7-1.7l.6-.8-1-1.9L9 9.2z" fill="currentColor" stroke="none"/></svg>
+          Hablar conmigo por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#propiedades">Ver propiedades</a>
+      </div>
+      <p class="hours"><span><b>Lunes a viernes</b> 10:00 a 18:00 h</span><span><b>Sábados</b> 10:00 a 13:00 h</span></p>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="float">
+          <div class="orb" id="orb">
+            <div class="halo"></div>
+            <div class="ring"></div>
+            <img class="sphere" src="esfera.webp" alt="" width="900" height="900" decoding="async">
+            <img class="edif" src="edificios.webp" alt="" width="900" height="900" decoding="async">
+            <div class="gloss"></div>
+          </div>
+        </div>
+        <div class="floor"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="que-buscas">
+    <div class="container">
+      <div class="sec-head">
+        <h2>¿Qué necesitás?</h2>
+        <p class="sub">Elegí una opción. Todo en un solo lugar, sin vueltas.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#propiedades">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6-4 6 4v12"/><path d="M15 21V12l6 3v6"/><path d="M7 21v-4h4v4M7 11h4"/></svg></span>
+          <h3>Mis propiedades</h3>
+          <p>Galpones, oficinas, departamentos, cocheras y lotes, en venta y en alquiler.</p>
+          <span class="go">Ver propiedades →</span>
+        </a>
+        <a class="tile" href="#visita">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></span>
+          <h3>Coordinar una visita</h3>
+          <p>Elegí la propiedad y los horarios en que podés. Yo te confirmo.</p>
+          <span class="go">Pedir visita →</span>
+        </a>
+        <a class="tile" href="#captacion">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span>
+          <h3>Quiero vender</h3>
+          <p>Tu propiedad, galpón, edificio o lote, con un plan de venta a medida.</p>
+          <span class="go">Consultar →</span>
+        </a>
+        <a class="tile" href="#tasacion">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12l9-8 9 8"/><path d="M5 10.5V20h14v-9.5"/><path d="M12 8.5v7M14 10h-3a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3h-3"/></svg></span>
+          <h3>Tasá tu propiedad</h3>
+          <p>Tasación sin cargo en 24 hs, con informe firmado por un matriculado.</p>
+          <span class="go">Solicitar tasación →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="propiedades">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Propiedades de Ariel</h2>
+        <p class="sub">Elegí una y pedí tu visita en un toque. Los datos y precios son orientativos: confirmá disponibilidad con Ariel.</p>
+      </div>
+      <div class="pfil" id="pfil" role="group" aria-label="Filtrar propiedades" hidden>
+        <button type="button" data-f="" aria-pressed="true">Todas</button>
+        <button type="button" data-f="venta" aria-pressed="false">En venta</button>
+        <button type="button" data-f="alquiler" aria-pressed="false">En alquiler</button>
+        <button type="button" data-f="industrial" aria-pressed="false">Galpones y oficinas</button>
+      </div>
+      <div class="pgrid" id="pgrid" aria-live="polite"><p class="help">Cargando propiedades…</p></div>
+      <p class="help pnote">¿No ves lo que buscás? Escribile a Ariel por <a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">WhatsApp</a>: puede haber otras opciones que todavía no están publicadas.</p>
+    </div>
+  </section>
+
+  <section id="visita">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Coordiná tu visita</h2>
+        <p class="sub">Elegí los días y horarios en que podés. Ariel recibe tu solicitud y te confirma la visita.</p>
+      </div>
+            <form class="visit" id="visit-form" novalidate>
+        <div class="vcard vc-datos">
+          <h3>Tus datos</h3>
+          <div class="field vf-prop">
+            <label for="v-prop" id="v-lab">Propiedad</label>
+            <select id="v-sel" hidden>
+              <option value="">Elegí una propiedad…</option>
+              <option value="otra">Otra: escribir link, código o dirección</option>
+            </select>
+            <input id="v-prop" type="text" placeholder="Link o código del aviso, o dirección" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="v-name">Tu nombre</label>
+            <input id="v-name" type="text" placeholder="Nombre y apellido" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="v-phone">Tu celular</label>
+            <input id="v-phone" type="tel" inputmode="tel" placeholder="Ej: 11 5555-1234" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="v-people">Personas que asisten</label>
+            <select id="v-people"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 o más</option></select>
+          </div>
+        </div>
+
+        <div class="vcard vc-cal">
+          <h3>1. Elegí el día</h3>
+          <div class="cal" id="cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" aria-label="Mes anterior">‹</button>
+              <strong id="cal-mes" aria-live="polite"></strong>
+              <button type="button" class="cal-nav" id="cal-next" aria-label="Mes siguiente">›</button>
+            </div>
+            <div class="cal-sem" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+            <div class="cal-grid" id="days" role="group" aria-label="Días disponibles"></div>
+            <p class="help cal-ley">Los días en gris no tienen horarios disponibles.</p>
+            <p class="help aviso-nav" data-hasta="2027-01-04T00:00:00-03:00"><b>Aviso por Navidad y Año Nuevo:</b> No hay atención el jueves 24, viernes 25 y sábado 26 de diciembre, ni el jueves 31 de diciembre, viernes 1 y sábado 2 de enero. Retomamos el lunes 28 de diciembre y el lunes 4 de enero.</p>
+          </div>
+        </div>
+
+        <div class="vcard vc-hor">
+          <h3>2. Elegí los horarios</h3>
+          <p class="help" id="dur-help">Las visitas a galpones, oficinas, locales y propiedades en venta duran 30 minutos. Podés marcar varios horarios y de distintos días.</p>
+          <p class="help" id="prop-help">Elegí primero la propiedad: los horarios se ajustan a su ubicación y al recorrido del día.</p>
+          <p class="help" id="legend" hidden><b>Los horarios en gris no están disponibles</b> (reservados, fuera de plazo o sin tiempo para llegar desde otra visita).</p>
+          <p class="help" id="legend-sug" hidden><span class="sug-dot" aria-hidden="true"></span><b>Horario sugerido:</b> queda cerca de otra visita de ese día.</p>
+          <p class="dia-sel" id="dia-sel" aria-live="polite"></p>
+          <div class="slots" id="slots" role="group" aria-label="Horarios disponibles"></div>
+          <ul class="picked" id="picked" aria-live="polite"></ul>
+        </div>
+
+        <div class="vfoot">
+          <label class="consent"><input type="checkbox" id="v-ok"><span>Acepto que usen mis datos para contactarme y que se envíen a los proveedores indicados en el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+          <p class="msg" id="msg" role="alert"></p>
+          <div class="vacts"><button class="btn btn-send" type="submit">Enviar solicitud</button><button class="btn btn-wsp" type="button" id="v-wsp">Escribir por WhatsApp</button></div>
+          <p class="help vnote">No es una reserva automática: Ariel te confirma o te propone otro horario. Atiende de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h.</p>
+          <noscript><p class="help"><a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20coordinar%20una%20visita" target="_blank" rel="noopener">Pedir una visita por WhatsApp</a></p></noscript>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt" id="corredor">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Operás con un corredor matriculado</h2>
+        <p class="sub">Detrás de cada operación hay una persona con matrícula y responsabilidad profesional. Esa persona soy yo.</p>
+      </div>
+      <div class="corr">
+        <div class="corr-card">
+          <figure class="portrait" hidden><img src="ariel.jpg" alt="Ariel Cifre, corredor inmobiliario de ROMÁN CIFRE Propiedades" width="170" height="170" onload="this.parentNode.hidden=false"></figure>
+          <h3>Ariel Luis Cifre</h3>
+          <p class="rol">Corredor inmobiliario · ROMÁN CIFRE Propiedades</p>
+          <div class="mat"><span>Matrícula CUCICBA 5634</span><span>Matrícula CMCPSI 5957</span></div>
+        </div>
+        <div>
+          <ul class="corr-pts">
+            <li><span><strong>Respaldo profesional.</strong> Cada operación de la inmobiliaria está a cargo de un corredor matriculado, que responde por ella.</span></li>
+            <li><span><strong>Tasación firmada.</strong> El informe de tasación lo firma un profesional matriculado y lo recibís en 24 hs, sin cargo.</span></li>
+            <li><span><strong>Venta exclusiva con plan de trabajo.</strong> Se firma una autorización de venta exclusiva y nos ocupamos de la publicación, las visitas, la reserva y el boleto de compraventa.</span></li>
+            <li><span><strong>Asesoría integral.</strong> Convenio con Escribanía para lo jurídico notarial y asesoría contable dentro del equipo.</span></li>
+            <li><span><strong>Trato directo.</strong> Hablás con el corredor desde la primera consulta, sin vueltas.</span></li>
+          </ul>
+          <div class="cta-row" style="margin-top:26px">
+            <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Hablar con Ariel por WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="captacion">
+    <div class="rc-cap">
+    <div class="container">
+    <div class="rc-wrap">
+    <div>
+      <p class="rc-eyebrow">Propietarios, dueños de lotes y de galpones</p>
+      <h2 id="rc-cap-t">¿Tenés una propiedad, un galpón o un lote para vender?</h2>
+      <p class="rc-sub">Te decimos cuánto vale y cómo venderlo al mejor precio, con un corredor matriculado a cargo. Tasación sin cargo en 24 hs.</p>
+      <ul class="rc-chips" aria-label="Qué tasamos y vendemos"><li>Casas y PH</li><li>Departamentos</li><li>Lotes y terrenos</li><li>Galpones e industria</li><li>Edificios y desarrollos</li><li>Locales y oficinas</li></ul>
+      <ul class="rc-pts">
+        <li><span><strong>Precio real de mercado.</strong> Analizamos qué se ofrece en la zona y a cuánto se vende de verdad, para que publiques al valor correcto.</span></li>
+        <li><span><strong>Plan de venta completo.</strong> Fotos profesionales, publicación en los principales portales, visitas, reserva y boleto de compraventa. Nos ocupamos de todo el proceso.</span></li>
+        <li><span><strong>Operaciones de mayor valor.</strong> Si tu propiedad, tu lote o tu galpón es de alto valor, lo vemos directamente conmigo.</span></li>
+      </ul>
+      <div class="rc-alto"><p>¿Tu inmueble es de alto valor? Escribime directo y lo vemos personalmente.</p><a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20consultar%20por%20la%20venta%20de%20una%20propiedad%20o%20lote" target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
+    </div>
+    <div class="rc-card">
+      <h3>Pedí tu tasación sin cargo</h3>
+      <p class="rc-hint">Completá lo que sepas. Con eso armo tu pedido y te respondo por WhatsApp.</p>
+      <form class="rc-f" id="rc-cap-f" novalidate>
+        <div><label for="rc-c-tipo">¿Qué querés vender?</label>
+        <select id="rc-c-tipo" required><option value="">Elegí una opción</option><option>Casa</option><option>PH</option><option>Departamento</option><option>Lote / Terreno</option><option>Galpón / Industria</option><option>Edificio / Desarrollo</option><option>Local / Oficina</option><option>Otro</option></select></div>
+        <div><label for="rc-c-dir">Dirección o barrio</label><input id="rc-c-dir" type="text" autocomplete="street-address" placeholder="Ej: Av. Cabildo 2000, Belgrano" required></div>
+        <div class="rc-row"><div><label for="rc-c-m2">Superficie <small>(m², si la sabés)</small></label><input id="rc-c-m2" type="text" inputmode="numeric" placeholder="Ej: 450"></div>
+        <div class="rc-solo-lote"><label for="rc-c-zona">Zonificación <small>(opcional)</small></label><input id="rc-c-zona" type="text" placeholder="Ej: C3, U-D, R2b"></div></div>
+        <div><label for="rc-c-plazo">¿Cuándo querés vender?</label>
+        <select id="rc-c-plazo"><option value="">Elegí una opción</option><option>Lo antes posible</option><option>En 3 a 6 meses</option><option>Solo quiero saber cuánto vale</option></select></div>
+        <div class="rc-row"><div><label for="rc-c-nom">Tu nombre</label><input id="rc-c-nom" type="text" autocomplete="name" required></div>
+        <div><label for="rc-c-tel">WhatsApp</label><input id="rc-c-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 5555 5555" required></div></div>
+        <button class="rc-go" type="submit">Quiero mi tasación sin cargo</button>
+        <div class="rc-ok" id="rc-c-ok" role="status" aria-live="polite"></div>
+      </form>
+      <p class="rc-nota">Usamos tus datos solo para responder esta consulta, según el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. Sin compromiso.</p>
+    </div>
+    </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="valor" id="agregamos-valor">
+    <div class="container">
+      <p class="eyebrow">Para propietarios</p>
+      <h2>Agregamos valor a tu inmueble</h2>
+      <p class="intro">Publicar en portales lo puede hacer cualquiera. Nosotros sabemos cómo obtener el mejor precio por tu inmueble, incrementando su valor a través de:</p>
+      <div class="vgrid">
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/><path d="M6 18l4-4 3 2 5-6" stroke-width="1.8"/></svg>
+          <h3>Market analysis</h3>
+          <p>Con big data sabemos qué se ofrece en la zona y cuál es el valor real de venta.</p>
+        </div>
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 12.5v4M10 14.5h4"/></svg>
+          <h3>Puesta en valor</h3>
+          <p>Nuestro arquitecto propone mejoras simples que realzan los aspectos más importantes de tu unidad.</p>
+        </div>
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20 3.5V7h-3.5"/><text x="12" y="14.6" font-size="6.6" font-weight="800" text-anchor="middle" fill="#fff" stroke="none" font-family="Plus Jakarta Sans, Arial, sans-serif">360</text></svg>
+          <h3>Tour virtual 360°</h3>
+          <p>Aumentamos la visualización de tu unidad destacándose sobre el resto con tecnología RICOH y MATTERPORT.</p>
+        </div>
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8h3.2l1.6-2.2h7.4L17.3 8h3.2v11.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>
+          <h3>Fotografía inmobiliaria</h3>
+          <p>Fotografía profesional que impacta y atrae interesados.</p>
+        </div>
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.6 14.2l2 2 3.6-4.2"/></svg>
+          <h3>Asesoría integral inmobiliaria</h3>
+          <p>Convenio con Escribanía para asesorarte en lo jurídico notarial y asesoría contable dentro del equipo.</p>
+        </div>
+        <div class="vitem">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg>
+          <h3>Publicidad digital</h3>
+          <p>Invertimos en posicionar tu unidad al tope del ranking de los portales.</p>
+        </div>
+      </div>
+      <div class="cta"><a class="btn btn-white" href="#captacion">Quiero asesoramiento inmobiliario</a></div>
+    </div>
+  </section>
+
+  <section id="tasacion">
+    <div class="container">
+      <div class="tasgrid">
+        <div class="tpanel">
+          <p class="eyebrow">Tasaciones</p>
+          <h2>Conocé el valor real de tu propiedad</h2>
+          <p class="lead2">Para vender o para alquilar, con respaldo profesional.</p>
+          <ul class="checks">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Sin cargo</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Tasación en 24 hs</span></li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Informe profesional firmado por un matriculado</span></li>
+          </ul>
+          <ol class="steps">
+            <li>Completás los datos de tu inmueble y tu disponibilidad.</li>
+            <li>Coordinamos la visita para tasar.</li>
+            <li>Recibís el informe profesional firmado por un matriculado.</li>
+          </ol>
+        </div>
+
+        <form class="vcard tform" id="tas-form" novalidate>
+          <h3>Tu inmueble</h3>
+          <div class="seg" role="radiogroup" aria-label="¿Qué querés hacer?">
+            <label class="chip"><input type="radio" name="t-op" value="Vender" checked><span>Vender</span></label>
+            <label class="chip"><input type="radio" name="t-op" value="Alquilar"><span>Alquilar</span></label>
+            <label class="chip"><input type="radio" name="t-op" value="Todavía no lo sé"><span>Todavía no lo sé</span></label>
+          </div>
+          <div class="fgrid">
+            <div class="field full">
+              <label for="t-dir">Dirección</label>
+              <input id="t-dir" type="text" placeholder="Calle, número y barrio" autocomplete="street-address">
+            </div>
+            <div class="field">
+              <label for="t-tipo">Tipo de propiedad</label>
+              <select id="t-tipo"><option>Departamento</option><option>Casa</option><option>PH</option><option>Local comercial</option><option>Oficina</option><option>Terreno</option><option>Otro</option></select>
+            </div>
+            <div class="field">
+              <label for="t-amb">Ambientes <span class="opt">(opcional)</span></label>
+              <select id="t-amb"><option value="">Elegí</option><option>Monoambiente</option><option>2 ambientes</option><option>3 ambientes</option><option>4 ambientes</option><option>5 o más</option></select>
+            </div>
+            <div class="field full">
+              <label for="t-m2">Metros cuadrados <span class="opt">(opcional)</span></label>
+              <input id="t-m2" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ej: 65" autocomplete="off">
+            </div>
+          </div>
+          <div class="fgrid3">
+            <div class="field">
+              <label for="t-coch">Cochera</label>
+              <select id="t-coch"><option value="">Elegí</option><option>Sí</option><option>No</option></select>
+            </div>
+            <div class="field">
+              <label for="t-baul">Baulera</label>
+              <select id="t-baul"><option value="">Elegí</option><option>Sí</option><option>No</option></select>
+            </div>
+          </div>
+          <div class="field full">
+            <label id="t-amen-lab">Amenities <span class="opt">(opcional, podés elegir varios)</span></label>
+            <div class="amens" role="group" aria-labelledby="t-amen-lab" id="t-amens">
+              <label class="chip"><input type="checkbox" name="t-amen" value="Pileta"><span>Pileta</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Parrilla"><span>Parrilla</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Gimnasio"><span>Gimnasio</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="SUM"><span>SUM</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Solárium"><span>Solárium</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Laundry"><span>Laundry</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Seguridad 24 hs"><span>Seguridad 24 hs</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Cowork"><span>Cowork</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Salón de juegos"><span>Salón de juegos</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Terraza común"><span>Terraza común</span></label>
+              <label class="chip"><input type="checkbox" name="t-amen" value="Ninguno"><span>Ninguno</span></label>
+            </div>
+            <input id="t-amen-otro" type="text" maxlength="80" placeholder="Otros (ej: sauna, bicicletero)" autocomplete="off" style="margin-top:10px">
+          </div>
+
+          <h3>Tus datos</h3>
+          <div class="fgrid fgrid-1">
+            <div class="field">
+              <label for="t-name">Nombre y apellido</label>
+              <input id="t-name" type="text" placeholder="Tu nombre" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="t-phone">Celular</label>
+              <input id="t-phone" type="tel" inputmode="tel" placeholder="Ej: 11 5555-1234" autocomplete="tel">
+            </div>
+          </div>
+
+          <h3>¿Cuándo podemos ir a tasar?</h3>
+          <p class="help">Tocá los días que te quedan cómodos y elegí la franja horaria de cada uno.</p>
+          <div class="t-agenda">
+            <div class="cal" id="t-cal">
+              <div class="cal-head">
+                <button type="button" class="cal-nav" id="t-cal-prev" aria-label="Mes anterior">‹</button>
+                <strong id="t-cal-mes" aria-live="polite"></strong>
+                <button type="button" class="cal-nav" id="t-cal-next" aria-label="Mes siguiente">›</button>
+              </div>
+              <div class="cal-sem" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+              <div class="cal-grid" id="t-days" role="group" aria-label="Días disponibles para tasar"></div>
+              <p class="help cal-ley">Los días en gris no están disponibles.</p>
+            <p class="help aviso-nav" data-hasta="2027-01-04T00:00:00-03:00"><b>Aviso por Navidad y Año Nuevo:</b> No hay atención el jueves 24, viernes 25 y sábado 26 de diciembre, ni el jueves 31 de diciembre, viernes 1 y sábado 2 de enero. Retomamos el lunes 28 de diciembre y el lunes 4 de enero.</p>
+            </div>
+            <div class="t-fr">
+              <p class="help" id="t-fr-vacio">Cuando elijas un día, acá aparecen sus franjas horarias.</p>
+              <div id="t-franjas"></div>
+            </div>
+          </div>
+
+          <label class="consent"><input type="checkbox" id="t-ok"><span>Acepto que usen mis datos para contactarme y que se envíen a los proveedores indicados en el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+          <p class="msg" id="t-msg" role="alert"></p>
+          <div class="tacts"><button class="btn btn-send" type="submit">Enviar solicitud</button><button class="btn btn-wsp" type="button" id="t-wsp">Escribir por WhatsApp</button></div>
+          <p class="help" style="margin-top:10px">«Enviar solicitud» le llega a Ariel por mail y a su panel. Si preferís, escribile por WhatsApp con el pedido ya escrito.</p>
+          <noscript><p class="help"><a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20solicitar%20una%20tasaci%C3%B3n" target="_blank" rel="noopener">Solicitar tasación por WhatsApp</a></p></noscript>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="preguntas">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-intro">
+          <h2>Preguntas frecuentes</h2>
+          <p class="sub">Lo que más nos consultan antes de comprar, vender, alquilar o tasar. Si tu duda no está acá, escribile a Ariel.</p>
+          <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntarle a Ariel</a>
+        </div>
+        <div class="faq">
+        <h3 class="faq-grupo">Vender</h3>
+        <details class="qa" open><summary>¿Cómo hago para vender mi propiedad, galpón o lote?</summary><div class="qa-r"><p>El primer paso es la <a href="#tasacion">tasación</a>, sin cargo y en 24 hs. Después se firma una autorización de venta exclusiva y nos ocupamos de la publicación, las visitas, la reserva y el boleto de compraventa.</p></div></details>
+        <details class="qa"><summary>¿La autorización de venta es exclusiva?</summary><div class="qa-r"><p>Sí. Es exclusiva y rige por <strong>120 días corridos</strong>. Los honorarios los consultás con Ariel.</p></div></details>
+        <details class="qa"><summary>¿Qué documentación necesito para vender?</summary><div class="qa-r"><p>Título de propiedad, reglamento de copropiedad y planos, si los hubiere. La venta se hace con títulos perfectos, libre de deuda y gravamen, y la propiedad se entrega desocupada.</p></div></details>
+        <details class="qa"><summary>¿Cuánto cuesta una tasación y cuánto tarda?</summary><div class="qa-r"><p>La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.</p><p>Completá el formulario en <a href="#tasacion">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.</p></div></details>
+        <details class="qa"><summary>¿Qué servicios tienen para propietarios?</summary><div class="qa-r"><p>Análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu inmueble al tope del ranking de los portales.</p></div></details>
+        <details class="qa"><summary>Tengo un lote o una propiedad de alto valor, ¿cómo lo trabajan?</summary><div class="qa-r"><p>Lo vemos directamente con Ariel. Completá el formulario de <a href="#captacion">Quiero vender</a> con la ubicación, la superficie y, si es un lote, la zonificación, o escribile por WhatsApp.</p></div></details>
+        <h3 class="faq-grupo">Comprar</h3>
+        <details class="qa"><summary>¿Cómo es el proceso de compra?</summary><div class="qa-r"><p><strong>1.</strong> Visitás la propiedad. <strong>2.</strong> Hacés tu oferta con una reserva, en dólares billetes y en efectivo, que queda sujeta a la aceptación del propietario. <strong>3.</strong> El propietario tiene 7 días hábiles para responder. <strong>4.</strong> Si acepta, se acuerda el refuerzo de la reserva. <strong>5.</strong> Se firma la escritura dentro de los 60 días corridos, ante el escribano que designe el comprador.</p><p>La información es orientativa: rige el contrato de reserva.</p></div></details>
+        <details class="qa"><summary>¿Qué pasa si el propietario no acepta mi oferta?</summary><div class="qa-r"><p>Tiene 7 días hábiles para responder. Si no la acepta, la reserva se devuelve de inmediato, sin cargo ni intereses.</p></div></details>
+        <details class="qa"><summary>¿Cuánto cobran de honorarios?</summary><div class="qa-r"><p>Los honorarios los consultás con Ariel, así te da el dato exacto de tu operación, sea que compres, vendas o alquiles.</p></div></details>
+        <h3 class="faq-grupo">Alquilar un galpón, una oficina o un local</h3>
+        <details class="qa"><summary>¿Qué condiciones tienen estos alquileres?</summary><div class="qa-r"><p>Varían según el inmueble, y te confirmo las exactas del que te interese antes de la visita. Como referencia, en locales comerciales: contrato de 3 años, actualización trimestral según IPC, depósito de 1 mes en dólares billetes en efectivo, adelanto de 1 mes, y el alquiler es + IVA.</p></div></details>
+        <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución. Consultalo con Ariel según el inmueble.</p></div></details>
+        <h3 class="faq-grupo">Visitas y atención</h3>
+        <details class="qa"><summary>¿Cómo coordino una visita?</summary><div class="qa-r"><p>Elegí la propiedad, el día en el calendario y los horarios en que podés. Las visitas a galpones, oficinas, locales y propiedades en venta duran <strong>30 minutos</strong>. Enviás la solicitud (o escribís por WhatsApp) y Ariel te confirma o te propone otro horario. No es una reserva automática.</p></div></details>
+        <details class="qa"><summary>¿En qué horario atienden?</summary><div class="qa-r"><p>Ariel atiende de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h. Fuera de ese horario podés dejar tu consulta por WhatsApp y te responde apenas retoma la atención.</p></div></details>
+        <details class="qa"><summary>¿Qué tipos de propiedades manejan?</summary><div class="qa-r"><p>Departamentos, casas, PH, oficinas, locales, galpones, cocheras y lotes. Mirá las disponibles en <a href="#propiedades">Propiedades de Ariel</a>.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resenas">
+    <div class="container">
+      <div class="review">
+        <div>
+          <div class="stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/></svg></div>
+          <h2>¿Te atendí? Tu opinión me ayuda</h2>
+          <p>Si te gustó la atención, dejame tu calificación en Google. Te lleva menos de un minuto y me ayuda a que más personas me encuentren.</p>
+        </div>
+        <a class="btn btn-violet" href="https://g.page/r/CSZXRKOMePNGEBM/review" target="_blank" rel="noopener">Calificar mi atención en Google</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="contact">
+        <div class="contact-who">
+          <figure class="portrait" hidden><img src="ariel.jpg" alt="Ariel Cifre, corredor inmobiliario de ROMÁN CIFRE Propiedades" width="264" height="264" onload="this.parentNode.hidden=false"></figure>
+          <div>
+          <h2>¿Hablamos?</h2>
+          <p>Contame qué necesitás: vender, alquilar, tasar o visitar una propiedad. Para una visita, indicame el link o código del aviso y los días y horarios en que podés.</p>
+          <p class="links"><a href="mailto:ariel@romancifre.com.ar">ariel@romancifre.com.ar</a><span aria-hidden="true"> · </span><a href="https://www.instagram.com/romancifrepropiedades/" target="_blank" rel="noopener">Instagram @romancifrepropiedades</a></p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sucursales">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Nuestras sucursales</h2>
+        <p class="sub">Visitanos en Belgrano o en Colegiales.</p>
+      </div>
+      <div class="branch-grid">
+        <div class="branch-list">
+          <button class="branch" type="button" aria-pressed="true" data-dir="Av. Olazábal 2690, Belgrano, Ciudad Autónoma de Buenos Aires, Argentina"><b>Sucursal Belgrano</b><span>Av. Olazábal 2690, Belgrano, CABA</span></button>
+          <button class="branch" type="button" aria-pressed="false" data-dir="Ciudad de la Paz 1384, Colegiales, Ciudad Autónoma de Buenos Aires, Argentina"><b>Sucursal Colegiales</b><span>Ciudad de la Paz 1384, Colegiales, CABA</span></button>
+          <div class="branch-actions">
+            <a class="btn btn-violet" id="branch-go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Olaz%C3%A1bal%202690%2C%20Belgrano%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">Cómo llegar <span aria-hidden="true">→</span></a>
+            <a class="btn btn-line" id="branch-view" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Olaz%C3%A1bal%202690%2C%20Belgrano%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
+        </div>
+        <div class="gmap">
+          <iframe id="gmap" title="Mapa de la sucursal en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+            src="https://www.google.com/maps?q=Av.%20Olaz%C3%A1bal%202690%2C%20Belgrano%2C%20Ciudad%20Aut%C3%B3noma%20de%20Buenos%20Aires%2C%20Argentina&amp;hl=es&amp;z=16&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img class="logo" src="logo.webp" width="465" height="126" alt="Román Cifre Propiedades">
+        <p>Asesoramiento inmobiliario con atención personalizada. Corredor matriculado.</p>
+        <a class="btn btn-wa f-btn" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      </div>
+      <div class="f-col">
+        <h4>Sucursales</h4>
+        <p><strong>Belgrano</strong><br>Av. Olazábal 2690</p>
+        <p><strong>Colegiales</strong><br>Ciudad de la Paz 1384</p>
+      </div>
+      <div class="f-col">
+        <h4>Contacto</h4>
+        <a href="mailto:ariel@romancifre.com.ar">ariel@romancifre.com.ar</a>
+        <a href="https://www.instagram.com/romancifrepropiedades/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://g.page/r/CSZXRKOMePNGEBM/review" target="_blank" rel="noopener">Dejá tu reseña en Google</a>
+        <a target="_top" href="https://romancifre.com.ar/">Web de ROMÁN CIFRE</a>
+        <a target="_top" href="https://romancifre.com.ar/equipo/">Todo el equipo</a>
+      </div>
+      <div class="f-col">
+        <h4>En esta página</h4>
+        <a href="#propiedades">Propiedades</a>
+        <a href="#visita">Coordinar una visita</a>
+        <a href="#captacion">Quiero vender</a>
+        <a href="#tasacion">Tasaciones</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <a href="#sucursales">Sucursales</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <p class="f-mat">Corredor inmobiliario: Ariel Luis Cifre · Matrícula CUCICBA 5634 / CMCPSI 5957</p>
+      <span>© 2026 ROMÁN CIFRE Propiedades</span>
+      <a href="privacidad.html">Aviso de privacidad</a>
+    </div>
+  </div>
+</footer>
+
+<aside class="toast-aviso" id="aviso" role="status" aria-live="polite" hidden>
+  <svg class="ta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+  <div><strong>Aviso por Navidad y Año Nuevo</strong><p>No hay atención el jueves 24, viernes 25 y sábado 26 de diciembre, ni el jueves 31 de diciembre, viernes 1 y sábado 2 de enero. Retomamos el lunes 28 de diciembre y el lunes 4 de enero. Podés escribirme igual y te respondo apenas retomemos.</p></div>
+  <button type="button" class="ta-x" aria-label="Cerrar aviso">&times;</button>
+</aside>
+<noscript><p style="margin:0; padding:12px 16px; background:#FFF3D6; color:#5A4210; text-align:center">Aviso por Navidad y Año Nuevo: no hay atención el 24, 25 y 26 de diciembre, ni el 31 de diciembre, 1 y 2 de enero. Retomamos el 28 de diciembre y el 4 de enero.</p></noscript>
+<a class="fab" id="fab-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribirle a Ariel por WhatsApp">
+  <svg class="ico-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.2 2.4 4.3 4.8 5.2l1.3-1.3-1.9-1-.8.6a4 4 0 0 1-1.7-1.7l.6-.8-1-1.9L9 9.2z" fill="currentColor" stroke="none"/></svg>
+  <span class="fab-txt">Escribile a Ariel</span>
+</a>
+
+
+<script>
+  // Registro de pedidos por mail (servicio FormSubmit). El destino se puede cambiar acá.
+  var MAIL_PEDIDOS = 'ariel@romancifre.com.ar';
+  // Dirección de la aplicación web de Google Apps Script (agenda de visitas + recepción de pedidos).
+  // Si está vacía, los pedidos van por FormSubmit y no se lee ningún calendario.
+  // Dirección del script de Google que lee la agenda (franjas ocupadas del calendario). Solo Magali la usa hoy.
+  var AGENDA_URL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec';
+  // Id del asesor: el panel de pedidos usa este dato para asignar el pedido y mandarle el mail.
+  var ASESOR_ID = 'ariel';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec';
+  // FormSubmit no respondió en las pruebas: queda apagado. Los pedidos van por WhatsApp hasta conectar el script de Google.
+  var USAR_FORMSUBMIT = false;
+  // Para el chat de Nina: manda un contacto al script de Google (mail + hoja). Sin script publicado avisa con sinServicio.
+  window.rcEnviar = function(asunto, datos){
+    if (!SCRIPT_URL) return Promise.resolve({ok: false, sinServicio: true});
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 10000);
+    return fetch(SCRIPT_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({asunto: asunto, datos: datos, asesor: ASESOR_ID}), signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok && d.ok === true}; }); })
+      .catch(function(){ clearTimeout(corte); return {ok: false}; });
+  };
+  function registrar(asunto, datos, el, visitas){
+    if (!SCRIPT_URL && !USAR_FORMSUBMIT) { el.className = 'msg'; el.textContent = ''; return Promise.resolve({ok: true}); }
+    el.className = 'msg'; el.textContent = 'Registrando tu pedido…';
+    var cuerpo = {_subject: asunto, _template: 'table', _captcha: 'false'};
+    for (var k in datos) cuerpo[k] = datos[k];
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 8000);
+    var pedido;
+    if (SCRIPT_URL) {
+      // Google Apps Script: texto plano para evitar la consulta previa de CORS.
+      pedido = fetch(SCRIPT_URL, {
+        method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'},
+        body: JSON.stringify({asunto: asunto, datos: datos, visitas: visitas || [], asesor: ASESOR_ID}), signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){
+        clearTimeout(corte);
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          return {ok: r.ok && d.ok === true, detalle: (d && d.error) ? String(d.error) : ('respuesta ' + r.status)};
+        });
+      });
+    } else {
+      pedido = fetch('https://formsubmit.co/ajax/' + MAIL_PEDIDOS, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(cuerpo), signal: ctrl ? ctrl.signal : undefined
+      }).then(function(r){
+        clearTimeout(corte);
+        return r.json().catch(function(){ return {}; }).then(function(d){
+          var exito = r.ok && (d.success === true || d.success === 'true');
+          return {ok: exito, detalle: (d && d.message) ? String(d.message) : ('respuesta ' + r.status)};
+        });
+      });
+    }
+    return pedido.catch(function(e){
+      clearTimeout(corte);
+      return {ok: false, detalle: (e && e.name === 'AbortError') ? 'el servicio no respondió a tiempo' : 'no se pudo conectar con el servicio'};
+    }).then(function(res){
+      if (res.ok) { el.className = 'msg ok'; el.textContent = '✓ Solicitud enviada. Ariel la recibió y te contacta para confirmarla. Si querés, también podés escribirle por WhatsApp.'; }
+      else { el.className = 'msg'; el.textContent = 'No pudimos enviar la solicitud (' + res.detalle + '). Escribile a Ariel por WhatsApp con el botón de abajo y llega igual.'; }
+      return res;
+    });
+  }
+  // Texto con que se muestra una propiedad en el selector y en el mapa.
+  function etiquetaProp(x){
+    return x.tipo + ' · ' + x.direccion + (x.barrio ? ' · ' + x.barrio : '') + (x.detalle ? ' (' + x.detalle + ')' : (x.m2 ? ' (' + x.m2 + ')' : ''));
+  }
+  // Abre WhatsApp en la pestaña que se abrió al tocar el botón (así no lo bloquea el navegador).
+  function abrirWhatsApp(w, url){
+    if (w && !w.closed) { try { w.opener = null; } catch (e) {} w.location.href = url; }
+    else { window.location.href = url; }
+  }
+
+  (function(){
+    [].forEach.call(document.querySelectorAll('.aviso-nav'), function(n){ if (Date.now() >= new Date(n.getAttribute('data-hasta')).getTime()) n.parentNode.removeChild(n); });
+    // Aviso de Navidad y Año Nuevo (24-26 de diciembre y 31 de diciembre-2 de enero): aparece como notificación (una vez por visita) y deja de salir el lunes 4 de enero de 2027, 10:00 (hora de Argentina).
+    (function(){
+      var a = document.getElementById('aviso'); if (!a) return;
+      var visto = false; try { visto = sessionStorage.getItem('rcAvisoNavidad') === '1'; } catch (e) {}
+      if (Date.now() >= new Date('2027-01-04T10:00:00-03:00').getTime() || visto) return;
+      var auto;
+      var cerrar = function(){
+        clearTimeout(auto); a.classList.remove('show');
+        setTimeout(function(){ a.hidden = true; }, 300);
+        try { sessionStorage.setItem('rcAvisoNavidad', '1'); } catch (e) {}
+      };
+      setTimeout(function(){
+        a.hidden = false;
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('show'); }); });
+        auto = setTimeout(cerrar, 25000);
+      }, 1200);
+      a.querySelector('.ta-x').addEventListener('click', cerrar);
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !a.hidden) cerrar(); });
+      var fab = document.getElementById('fab'); if (fab) fab.addEventListener('click', function(){ if (!a.hidden) cerrar(); });
+    })();
+
+    // Pestañas Vivienda / Local comercial. Sin JavaScript se ven las dos secciones.
+    document.documentElement.className += ' js';
+    var tabs = document.querySelectorAll('.tab');
+    function show(id){
+      for (var i = 0; i < tabs.length; i++) {
+        var t = tabs[i], on = t.id === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+      }
+    }
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener('click', function(){ show(this.id); });
+    }
+    show('tab-vivienda');
+  })();
+
+  // Coordinar visita: el cliente marca días y horarios y se arma un mensaje de WhatsApp para Ariel, que confirma.
+  // Los horarios ocupados se leen de una hoja de Google Sheets (ver AGENDA_CSV_URL).
+  (function(){
+    var TZ = 'America/Argentina/Buenos_Aires';
+    var PASO = 15;               // duración de cada visita, en minutos (grilla de horarios)
+    var DUR_LOCAL = 30;          // galpones, oficinas, locales y propiedades en venta: 30 minutos
+    var VEL_CAMINATA = 400;      // metros por minuto en auto por la ciudad (unos 24 km/h); las propiedades de Ariel están repartidas por el Gran Buenos Aires
+    var MARGEN_TRASLADO = 10;    // minutos extra de colchón entre una visita y la siguiente
+    var TRASLADO_DEFECTO = 10;   // si falta la ubicación de alguna propiedad
+    var SUG_MAX_CAMINATA = 20;   // solo se sugieren horarios cerca de visitas a menos de 20 min de traslado
+    var SUG_VENTANA = 30;        // un horario es sugerido si empieza (o termina) dentro de 30 min de otra visita
+    // Horario de atención por día de la semana (0 = domingo), en minutos desde las 00:00: [apertura, cierre]
+    var HORARIOS = {1:[600,1080], 2:[600,1080], 3:[600,1080], 4:[600,1080], 5:[600,1080], 6:[600,780]};
+    var DIAS_ADELANTE = 30;      // cuántos días hacia adelante se muestran
+    var AVISO_PREVIO_H = 3;      // no se ofrecen turnos con menos de 3 horas de anticipación
+    // Sin atención: 24, 25 y 26 de diciembre (se retoma el lunes 28) y 31 de diciembre, 1 y 2 de enero (se retoma el lunes 4).
+    var SIN_ATENCION = [[new Date('2026-12-24T00:00:00-03:00').getTime(), new Date('2026-12-27T00:00:00-03:00').getTime()], [new Date('2026-12-31T00:00:00-03:00').getTime(), new Date('2027-01-03T00:00:00-03:00').getTime()]];
+    function sinAtencion(ini, fin){ return SIN_ATENCION.some(function(r){ return fin > r[0] && ini < r[1]; }); }
+    var NUM = '5491162508286';
+    // Link CSV de la hoja de horarios ocupados. Vacío = no se leen ocupados.
+    // Formato: https://docs.google.com/spreadsheets/d/ID_DE_LA_HOJA/gviz/tq?tqx=out:csv&sheet=Ocupados
+    var AGENDA_CSV_URL = '';
+    var DIA = ['dom','lun','mar','mié','jue','vie','sáb'];
+    var DIA_LARGO = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+    var form = document.getElementById('visit-form');
+    if (!form) return;
+    var elDays = document.getElementById('days'), elSlots = document.getElementById('slots'),
+        elPicked = document.getElementById('picked'), elMsg = document.getElementById('msg'),
+        elLegend = document.getElementById('legend'), elLegendSug = document.getElementById('legend-sug'),
+        elDurHelp = document.getElementById('dur-help'), elPropHelp = document.getElementById('prop-help');
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function fmt(min){ return pad(Math.floor(min / 60)) + ':' + pad(min % 60); }
+    function hoyAR(){
+      var p = new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(new Date()).split('-');
+      return {y:+p[0], m:+p[1], d:+p[2]};
+    }
+
+    var t = hoyAR(), ahora = Date.now(), days = [];
+    for (var i = 0; i <= DIAS_ADELANTE; i++) {
+      var dt = new Date(Date.UTC(t.y, t.m - 1, t.d + i)), wd = dt.getUTCDay(), cfg = HORARIOS[wd];
+      if (!cfg) continue;
+      var key = dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+      var base = {}, n = 0;
+      for (var m = cfg[0]; m + PASO <= cfg[1]; m += PASO) {
+        var ini = new Date(key + 'T' + fmt(m) + ':00-03:00').getTime();
+        var cae = sinAtencion(ini, ini + PASO * 60000);   // el turno toca el feriado
+        if (ini >= ahora + AVISO_PREVIO_H * 3600000 && !cae) { base[m] = true; n++; }
+      }
+      if (n) days.push({key:key, wd:wd, d:dt.getUTCDate(), m:dt.getUTCMonth() + 1, open:cfg[0], close:cfg[1], base:base, avail:{}, free:0});
+    }
+    var busy = {};   // key -> [[desde, hasta, propiedad], ...] en minutos (propiedad = dirección del evento, o '')
+    var lista = [], porDir = {}, propActual = null;   // lista de propiedades (propiedades.json) y la elegida en el formulario
+
+    function norm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+    // Minutos a pie entre dos propiedades (calles en cuadrícula: se suman las distancias norte-sur y este-oeste).
+    function caminata(a, b){
+      if (!a || !b || a === b) return 0;
+      if (typeof a.lat !== 'number' || typeof a.lng !== 'number' || typeof b.lat !== 'number' || typeof b.lng !== 'number') return TRASLADO_DEFECTO;
+      var kLat = 111200, kLng = 111200 * Math.cos(a.lat * Math.PI / 180);
+      var m = Math.abs(a.lat - b.lat) * kLat + Math.abs(a.lng - b.lng) * kLng;
+      return Math.ceil(m / VEL_CAMINATA);
+    }
+    function duracionActual(){ return (propActual && (propActual.operacion === 'venta' || ['Local', 'Galpón', 'Oficina', 'Depósito'].indexOf(propActual.tipo) > -1)) ? DUR_LOCAL : PASO; }
+    // Qué propiedad de la lista corresponde a un evento ocupado (si el calendario la informa).
+    function propDeEvento(r){
+      if (!r[2]) return null;
+      var n = norm(r[2]);
+      if (porDir[n]) return porDir[n];
+      for (var i = 0; i < lista.length; i++) { var d = norm(lista[i].direccion); if (d && n.indexOf(d) > -1) return lista[i]; }
+      return null;
+    }
+    // Colchón de traslado entre la propiedad elegida y la del evento. 0 si no hay datos o es la misma propiedad.
+    function colchon(r){
+      var pe = propDeEvento(r);
+      if (!propActual || !pe) return 0;
+      if (pe === propActual || norm(pe.direccion) === norm(propActual.direccion)) return 0;   // mismo edificio: sin traslado
+      return caminata(propActual, pe) + MARGEN_TRASLADO;
+    }
+
+    function applyBusy(){
+      var dur = duracionActual();
+      days.forEach(function(day){
+        day.avail = {}; day.sug = {}; day.free = 0; day.nsug = 0;
+        var b = busy[day.key] || [];
+        Object.keys(day.base).forEach(function(k){
+          var m = +k, ok = true, t;
+          for (t = m; t < m + dur; t += PASO) if (!day.base[t]) { ok = false; break; }
+          if (!ok || m + dur > day.close) return;
+          var taken = b.some(function(r){ var c = colchon(r); return m < r[1] + c && m + dur > r[0] - c; });
+          if (taken) return;
+          day.avail[m] = true; day.free++;
+          // Sugerido: pegado a otra visita de ese día, a poca distancia a pie
+          if (propActual) {
+            var cerca = b.some(function(r){
+              var pe = propDeEvento(r); if (!pe) return false;
+              if (caminata(propActual, pe) > SUG_MAX_CAMINATA) return false;
+              var c = colchon(r), despues = m - (r[1] + c), antes = (r[0] - c) - (m + dur);
+              return (despues >= 0 && despues <= SUG_VENTANA) || (antes >= 0 && antes <= SUG_VENTANA);
+            });
+            if (cerca) { day.sug[m] = true; day.nsug++; }
+          }
+        });
+        // si algo elegido se ocupó mientras tanto, se descarta
+        if (sel[day.key]) {
+          sel[day.key] = sel[day.key].filter(function(m){ return day.avail[m]; });
+          if (!sel[day.key].length) delete sel[day.key];
+        }
+      });
+    }
+
+    var sel = {};          // key -> minutos elegidos
+    var current = days.length ? days[0].key : null;
+    var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var hoyClave = t.y + '-' + pad(t.m) + '-' + pad(t.d);
+    var ultimo = new Date(Date.UTC(t.y, t.m - 1, t.d + DIAS_ADELANTE));
+    var minMes = t.y * 12 + (t.m - 1), maxMes = ultimo.getUTCFullYear() * 12 + ultimo.getUTCMonth();
+    var vistaMes = current ? (+current.slice(0, 4)) * 12 + (+current.slice(5, 7) - 1) : minMes;
+    var elDiaSel = document.getElementById('dia-sel'), elMes = document.getElementById('cal-mes'),
+        calPrev = document.getElementById('cal-prev'), calNext = document.getElementById('cal-next');
+    calPrev.addEventListener('click', function(){ if (vistaMes > minMes) { vistaMes--; renderDays(); } });
+    calNext.addEventListener('click', function(){ if (vistaMes < maxMes) { vistaMes++; renderDays(); } });
+
+    function find(k){ for (var i = 0; i < days.length; i++) if (days[i].key === k) return days[i]; }
+    function count(k){ return (sel[k] || []).length; }
+
+    function renderDays(){
+      elDays.innerHTML = '';
+      var y = Math.floor(vistaMes / 12), mes = vistaMes % 12;
+      elMes.textContent = MESES[mes] + ' ' + y;
+      calPrev.disabled = vistaMes <= minMes; calNext.disabled = vistaMes >= maxMes;
+      var offset = (new Date(Date.UTC(y, mes, 1)).getUTCDay() + 6) % 7;      // la semana empieza el lunes
+      var total = new Date(Date.UTC(y, mes + 1, 0)).getUTCDate();
+      for (var i = 0; i < offset; i++) elDays.appendChild(document.createElement('span'));
+      for (var d = 1; d <= total; d++) {
+        var clave = y + '-' + pad(mes + 1) + '-' + pad(d), day = find(clave);
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = d; b.className = 'cal-dia' + (clave === hoyClave ? ' hoy' : '');
+        var largo = DIA_LARGO[new Date(Date.UTC(y, mes, d)).getUTCDay()] + ' ' + d + ' de ' + MESES[mes];
+        if (!day) { b.disabled = true; b.className += ' off'; b.setAttribute('aria-label', largo + ', no disponible'); }
+        else {
+          if (!day.free) b.className += ' full';
+          if (day.nsug) b.className += ' sugd';
+          if (count(clave)) b.className += ' has';
+          b.setAttribute('aria-pressed', clave === current ? 'true' : 'false');
+          b.setAttribute('aria-label', largo + (day.free ? '' : ', sin horarios disponibles'));
+          (function(k){ b.addEventListener('click', function(){ current = k; renderDays(); renderSlots(); }); })(clave);
+        }
+        elDays.appendChild(b);
+      }
+    }
+    function renderSlots(){
+      elSlots.innerHTML = '';
+      var day = find(current), anyOff = false, anySug = false;
+      if (!day) { elLegend.hidden = true; elLegendSug.hidden = true; if (elDiaSel) elDiaSel.textContent = ''; return; }
+      if (elDiaSel) { var txt = DIA_LARGO[day.wd] + ' ' + day.d + ' de ' + MESES[day.m - 1]; elDiaSel.textContent = txt.charAt(0).toUpperCase() + txt.slice(1); }
+      if (!day.free) {
+        var p = document.createElement('p'); p.className = 'help';
+        p.textContent = 'Este día ya no tiene horarios disponibles. Probá con otro día.';
+        elSlots.appendChild(p);
+        elLegend.hidden = true; elLegendSug.hidden = true; return;
+      }
+      for (var h = Math.floor(day.open / 60); h * 60 < day.close; h++) {
+        var row = document.createElement('div'); row.className = 'hour';
+        var lab = document.createElement('span'); lab.textContent = pad(h) + ' h'; row.appendChild(lab);
+        for (var q = 0; q < 60; q += PASO) {
+          var min = h * 60 + q;
+          if (min < day.open || min + PASO > day.close) { row.appendChild(document.createElement('span')); continue; }
+          if (!day.avail[min]) anyOff = true; else if (day.sug[min]) anySug = true;
+          row.appendChild(slotBtn(day, min));
+        }
+        elSlots.appendChild(row);
+      }
+      elLegend.hidden = !anyOff; elLegendSug.hidden = !anySug;
+    }
+    function slotBtn(day, min){
+      var on = (sel[day.key] || []).indexOf(min) > -1;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot' + (day.sug && day.sug[min] ? ' sug' : ''); b.textContent = fmt(min);
+      if (day.sug && day.sug[min]) b.title = 'Sugerido: queda cerca de otra visita';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (!day.avail[min]) { b.disabled = true; b.title = 'No disponible'; return b; }
+      b.addEventListener('click', function(){ toggle(day.key, min); });
+      return b;
+    }
+    function toggle(k, min){
+      var a = sel[k] || [], ix = a.indexOf(min);
+      if (ix > -1) a.splice(ix, 1); else a.push(min);
+      a.sort(function(x, y){ return x - y; });
+      sel[k] = a; if (!a.length) delete sel[k];
+      elMsg.textContent = '';
+      renderDays(); renderSlots(); renderPicked();
+    }
+    function renderPicked(){
+      elPicked.innerHTML = '';
+      days.forEach(function(day){
+        (sel[day.key] || []).forEach(function(min){
+          var li = document.createElement('li');
+          li.appendChild(document.createTextNode(DIA[day.wd] + ' ' + day.d + '/' + day.m + ' · ' + fmt(min)));
+          var x = document.createElement('button');
+          x.type = 'button'; x.textContent = '×';
+          x.setAttribute('aria-label', 'Quitar ' + DIA_LARGO[day.wd] + ' ' + day.d + '/' + day.m + ' ' + fmt(min));
+          x.addEventListener('click', function(){ toggle(day.key, min); });
+          li.appendChild(x); elPicked.appendChild(li);
+        });
+      });
+    }
+    function refresh(){ applyBusy(); renderDays(); renderSlots(); renderPicked(); }
+
+    // --- Lectura de horarios ocupados (hoja de Google Sheets en CSV) ---
+    function parseCSV(text){
+      var rows = [], row = [], cur = '', q = false;
+      for (var i = 0; i < text.length; i++) {
+        var c = text[i];
+        if (q) {
+          if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c;
+        } else if (c === '"') q = true;
+        else if (c === ',') { row.push(cur); cur = ''; }
+        else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+        else cur += c;
+      }
+      if (cur.length || row.length) { row.push(cur); rows.push(row); }
+      return rows;
+    }
+    function parseFecha(s){
+      s = (s || '').trim(); var m;
+      if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + '-' + pad(+m[2]) + '-' + pad(+m[3]);
+      if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/))) { var y = +m[3]; if (y < 100) y += 2000; return y + '-' + pad(+m[2]) + '-' + pad(+m[1]); }
+      return null;
+    }
+    function parseHora(s){
+      var m = (s || '').trim().match(/^(\d{1,2}):(\d{2})/);
+      return m ? (+m[1]) * 60 + (+m[2]) : null;
+    }
+    // Agenda de Google Calendar a través del script: solo recibe franjas ocupadas (sin títulos ni detalles).
+    function cargarAgendaGoogle(){
+      var url = AGENDA_URL + (AGENDA_URL.indexOf('?') > -1 ? '&' : '?') + 'accion=agenda&asesor=' + encodeURIComponent(ASESOR_ID) + '&t=' + Date.now();
+      fetch(url).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).then(function(d){
+        if (!d || !d.ok || !d.ocupados) return;
+        var nuevo = {};
+        days.forEach(function(day){
+          var ini = new Date(day.key + 'T00:00:00-03:00').getTime(), fin = ini + 86400000;
+          d.ocupados.forEach(function(o){
+            var s = new Date(o.s).getTime(), e = new Date(o.e).getTime();
+            if (isNaN(s) || isNaN(e) || e <= ini || s >= fin) return;
+            (nuevo[day.key] = nuevo[day.key] || []).push([Math.round((Math.max(s, ini) - ini) / 60000), Math.round((Math.min(e, fin) - ini) / 60000), o.p || '']);
+          });
+        });
+        busy = nuevo; refresh();
+      }).catch(function(){ /* si falla la lectura, se muestran todos los horarios y Ariel confirma igual */ });
+    }
+    function cargarOcupados(){
+      if (AGENDA_URL) { cargarAgendaGoogle(); return; }
+      if (!AGENDA_CSV_URL) return;
+      var url = AGENDA_CSV_URL + (AGENDA_CSV_URL.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now();
+      fetch(url).then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.text(); }).then(function(txt){
+        var nuevo = {};
+        parseCSV(txt).forEach(function(r){
+          var k = parseFecha(r[0]); if (!k) return;      // salta encabezados y filas vacías
+          var d = parseHora(r[1]), h = parseHora(r[2]);
+          if (d === null && h === null) { d = 0; h = 1440; }   // sin horas = todo el día
+          else if (d === null) d = 0;
+          else if (h === null) h = d + PASO;
+          (nuevo[k] = nuevo[k] || []).push([d, h, '']);
+        });
+        busy = nuevo; refresh();
+      }).catch(function(){ /* si falla la lectura, se muestran todos los horarios y Ariel confirma igual */ });
+    }
+
+    if (!days.length) {
+      elDays.innerHTML = '<p class="help">No hay horarios disponibles por ahora. Escribime por WhatsApp y coordinamos.</p>';
+    }
+    refresh();
+    cargarOcupados();
+    setInterval(cargarOcupados, 120000);
+
+    // Lista de propiedades (propiedades.json). Si no carga, queda el campo de texto.
+    var selProp = document.getElementById('v-sel'), inProp = document.getElementById('v-prop'), labProp = document.getElementById('v-lab');
+    function mostrarOtra(){ var otra = selProp.value === 'otra'; inProp.hidden = !otra; if (otra) inProp.focus(); }
+    function propSeleccionada(){
+      if (!selProp.hidden && selProp.value && selProp.value !== 'otra') return selProp.options[selProp.selectedIndex].text;
+      return inProp.value.trim();
+    }
+    function linkSeleccionado(){
+      if (!selProp.hidden && selProp.value && selProp.value !== 'otra') return selProp.options[selProp.selectedIndex].getAttribute('data-link') || '';
+      return '';
+    }
+    function cambioPropiedad(){
+      var antes = 0, despues = 0;
+      Object.keys(sel).forEach(function(k){ antes += sel[k].length; });
+      var ix = (!selProp.hidden && selProp.value && selProp.value !== 'otra') ? selProp.options[selProp.selectedIndex].getAttribute('data-i') : null;
+      propActual = (ix !== null && lista[+ix]) ? lista[+ix] : null;
+      var dur = duracionActual();
+      elDurHelp.textContent = dur === DUR_LOCAL
+        ? 'Las visitas a galpones, oficinas, locales y propiedades en venta duran 30 minutos. Podés marcar varios horarios y de distintos días.'
+        : 'Cada visita dura 15 minutos. Podés marcar varios horarios y de distintos días.';
+      elPropHelp.hidden = !!propActual;
+      applyBusy(); renderDays(); renderSlots(); renderPicked();
+      // Si ya hay visitas cerca de esta propiedad, se muestra el primer día sugerido (si todavía no marcó nada)
+      if (propActual && !Object.keys(sel).length) {
+        var dsug = days.filter(function(x){ return x.nsug; })[0];
+        if (dsug) { current = dsug.key; vistaMes = (+dsug.key.slice(0, 4)) * 12 + (+dsug.key.slice(5, 7) - 1); renderDays(); renderSlots(); }
+      }
+      Object.keys(sel).forEach(function(k){ despues += sel[k].length; });
+      if (despues < antes) { elMsg.className = 'msg'; elMsg.textContent = 'Quitamos horarios que no están disponibles para esa propiedad (por la duración o el tiempo de traslado desde otra visita).'; }
+    }
+    selProp.addEventListener('change', function(){ elMsg.textContent = ''; mostrarOtra(); cambioPropiedad(); });
+    fetch('propiedades.json', {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw new Error('sin lista'); return r.json(); }).then(function(datos){
+      if (!datos || !datos.length) return;
+      lista = datos; porDir = {};
+      lista.forEach(function(x){ porDir[norm(x.direccion)] = x; });
+      var nombres = {alquiler: 'En alquiler', venta: 'En venta'};
+      ['alquiler', 'venta'].forEach(function(op){
+        var items = lista.filter(function(x){ return x.operacion === op; });
+        if (!items.length) return;
+        var og = document.createElement('optgroup'); og.label = nombres[op];
+        items.forEach(function(x){
+          var o = document.createElement('option');
+          o.textContent = etiquetaProp(x);
+          o.setAttribute('data-i', lista.indexOf(x));
+          if (x.link) o.setAttribute('data-link', x.link);
+          og.appendChild(o);
+        });
+        selProp.insertBefore(og, selProp.querySelector('option[value="otra"]'));
+      });
+      selProp.hidden = false; inProp.hidden = true; labProp.setAttribute('for', 'v-sel');
+      refresh();   // ya se conocen las propiedades de los eventos ocupados
+    }).catch(function(){ /* sin lista: queda el campo de texto */ });
+
+    var enviadoFirma = '';
+    function leer(){
+      elMsg.className = 'msg';
+      var prop = propSeleccionada(),
+          name = document.getElementById('v-name').value.trim(),
+          phone = document.getElementById('v-phone').value.trim(),
+          people = document.getElementById('v-people').value;
+      var picked = days.filter(function(d){ return count(d.key); });
+      if (!prop) { elMsg.textContent = 'Elegí o indicá la propiedad o local que querés visitar.'; (selProp.hidden ? inProp : selProp).focus(); return null; }
+      if (!name) { elMsg.textContent = 'Escribí tu nombre.'; document.getElementById('v-name').focus(); return null; }
+      if (phone.replace(/\D/g, '').length < 8) { elMsg.textContent = 'Escribí tu número de celular con código de área.'; document.getElementById('v-phone').focus(); return null; }
+      if (!picked.length) { elMsg.textContent = 'Marcá al menos un día y horario.'; return null; }
+      if (!document.getElementById('v-ok').checked) { elMsg.textContent = 'Para enviar, aceptá el aviso de privacidad.'; document.getElementById('v-ok').focus(); return null; }
+      elMsg.textContent = '';
+      var lines = picked.map(function(d){
+        return '- ' + DIA_LARGO[d.wd] + ' ' + d.d + '/' + d.m + ': ' + sel[d.key].map(fmt).join(', ');
+      });
+      var dur = duracionActual(), visitas = [];
+      picked.forEach(function(d){
+        sel[d.key].forEach(function(min){
+          visitas.push({inicio: d.key + 'T' + fmt(min) + ':00-03:00', fin: d.key + 'T' + fmt(min + dur) + ':00-03:00', prop: propActual ? propActual.direccion : prop});
+        });
+      });
+      var text = 'Hola Ariel, quiero coordinar una visita.\n' +
+        'Propiedad: ' + prop + '\n' +
+        (linkSeleccionado() ? 'Aviso: ' + linkSeleccionado() + '\n' : '') +
+        'Nombre: ' + name + '\n' +
+        'Celular: ' + phone + '\n' +
+        'Personas: ' + people + '\n' +
+        'Días y horarios que me sirven (visitas de ' + dur + ' min):\n' + lines.join('\n') + '\n' +
+        'Quedo a la espera de tu confirmación. ¡Gracias!';
+      var datos = {'Propiedad o local': prop, 'Link del aviso': linkSeleccionado() || '-', 'Nombre': name, 'Celular': phone, 'Personas': people};
+      datos['Días y horarios (visitas de ' + dur + ' min)'] = lines.join('\n');
+      datos['Aceptó el aviso de privacidad'] = 'Sí';
+      return {
+        asunto: 'Nueva solicitud de visita - ' + name,
+        visitas: visitas,
+        url: 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text),
+        datos: datos
+      };
+    }
+    var sbtn = form.querySelector('button[type=submit]'), wbtn = document.getElementById('v-wsp');
+    // «Enviar solicitud»: le llega a Ariel por mail y al panel.
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var d = leer(); if (!d) return;
+      var firma = JSON.stringify(d.datos);
+      if (enviadoFirma === firma) { elMsg.className = 'msg ok'; elMsg.textContent = '✓ Esta solicitud ya fue enviada. Ariel te contacta para confirmarla.'; return; }
+      sbtn.disabled = true; sbtn.textContent = 'Enviando…';
+      d.datos['Canal'] = 'Botón Enviar solicitud';
+      registrar(d.asunto, d.datos, elMsg, d.visitas).then(function(res){
+        sbtn.disabled = false; sbtn.textContent = 'Enviar solicitud';
+        if (res.ok) { enviadoFirma = firma; sel = {}; cargarOcupados(); refresh(); }
+      });
+    });
+    // «Escribir por WhatsApp»: abre el chat con el pedido escrito. Si todavía no se envió, también lo registra para que no se pierda.
+    wbtn.addEventListener('click', function(){
+      var d = leer(); if (!d) return;
+      var firma = JSON.stringify(d.datos);
+      abrirWhatsApp(window.open('', '_blank'), d.url);
+      if (enviadoFirma !== firma) {
+        d.datos['Canal'] = 'Botón WhatsApp';
+        registrar(d.asunto, d.datos, document.createElement('p'), d.visitas).then(function(res){ if (res.ok) { enviadoFirma = firma; sel = {}; cargarOcupados(); refresh(); } });
+      }
+    });
+  })();
+
+  // Tasación: el cliente completa los datos del inmueble y su disponibilidad, y el pedido se envía a Ariel por WhatsApp.
+  (function(){
+    var TZ = 'America/Argentina/Buenos_Aires';
+    var DIAS_ADELANTE = 30, AVISO_PREVIO_H = 3;
+    // Sin atención: 24, 25 y 26 de diciembre (se retoma el lunes 28) y 31 de diciembre, 1 y 2 de enero (se retoma el lunes 4).
+    var SIN_ATENCION = [[new Date('2026-12-24T00:00:00-03:00').getTime(), new Date('2026-12-27T00:00:00-03:00').getTime()], [new Date('2026-12-31T00:00:00-03:00').getTime(), new Date('2027-01-03T00:00:00-03:00').getTime()]];
+    function sinAtencion(ini, fin){ return SIN_ATENCION.some(function(r){ return fin > r[0] && ini < r[1]; }); }
+    var NUM = '5491162508286';
+    // Franjas horarias para ir a tasar, en minutos desde las 00:00: [desde, hasta]
+    var SEMANA = [[600,780],[780,960],[960,1080]];   // lunes a viernes: 10 a 13, 13 a 16, 16 a 18
+    var SABADO = [[600,780]];                        // sábados: 10 a 13
+    var DIA = ['dom','lun','mar','mié','jue','vie','sáb'];
+    var DIA_LARGO = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+    var form = document.getElementById('tas-form');
+    if (!form) return;
+    var elDays = document.getElementById('t-days'), elFr = document.getElementById('t-franjas'), msg = document.getElementById('t-msg');
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function hh(min){ return Math.floor(min / 60); }
+    function etiqueta(f){ return hh(f[0]) + ' a ' + hh(f[1]) + ' h'; }
+    function hoyAR(){
+      var p = new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(new Date()).split('-');
+      return {y:+p[0], m:+p[1], d:+p[2]};
+    }
+    function v(id){ return document.getElementById(id).value.trim(); }
+    // Amenities: casillas elegidas (o "Ninguno") más lo que se escriba en "Otros".
+    function amenities(){
+      var a = [].map.call(document.querySelectorAll('#t-amens input:checked'), function(i){ return i.value; });
+      var otro = v('t-amen-otro');
+      if (otro && a.indexOf('Ninguno') < 0) a.push(otro);
+      return a.join(', ');
+    }
+    [].forEach.call(document.querySelectorAll('#t-amens input'), function(i){
+      i.addEventListener('change', function(){
+        if (!i.checked) return;
+        [].forEach.call(document.querySelectorAll('#t-amens input'), function(o){ if (o !== i && (i.value === 'Ninguno' || o.value === 'Ninguno')) o.checked = false; });
+      });
+    });
+
+    var t0 = hoyAR(), ahora = Date.now(), days = [];
+    for (var i = 0; i <= DIAS_ADELANTE; i++) {
+      var dt = new Date(Date.UTC(t0.y, t0.m - 1, t0.d + i)), wd = dt.getUTCDay();
+      if (wd === 0) continue;
+      var key = dt.getUTCFullYear() + '-' + pad(dt.getUTCMonth() + 1) + '-' + pad(dt.getUTCDate());
+      var fr = (wd === 6 ? SABADO : SEMANA).map(function(f){
+        var ini = new Date(key + 'T' + pad(hh(f[0])) + ':00:00-03:00').getTime();
+        return {f:f, ok: ini >= ahora + AVISO_PREVIO_H * 3600000 && !sinAtencion(ini, ini + 1)};
+      });
+      fr.forEach(function(x){ x.ok0 = x.ok; });
+      if (fr.some(function(x){ return x.ok; })) days.push({key:key, wd:wd, d:dt.getUTCDate(), m:dt.getUTCMonth() + 1, fr:fr});
+    }
+    var todosLosDias = days.slice();   // antes de descontar lo que ya tiene programado Ariel
+
+    var on = {};    // día elegido: key -> true
+    var sel = {};   // key -> índices de franjas elegidas
+    var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var hoyClave = t0.y + '-' + pad(t0.m) + '-' + pad(t0.d);
+    var ult = new Date(Date.UTC(t0.y, t0.m - 1, t0.d + DIAS_ADELANTE));
+    var minMes = t0.y * 12 + (t0.m - 1), maxMes = ult.getUTCFullYear() * 12 + ult.getUTCMonth();
+    var vistaMes = days.length ? (+days[0].key.slice(0, 4)) * 12 + (+days[0].key.slice(5, 7) - 1) : minMes;
+    var elMes = document.getElementById('t-cal-mes'), calPrev = document.getElementById('t-cal-prev'),
+        calNext = document.getElementById('t-cal-next'), elVacio = document.getElementById('t-fr-vacio');
+    calPrev.addEventListener('click', function(){ if (vistaMes > minMes) { vistaMes--; renderDays(); } });
+    calNext.addEventListener('click', function(){ if (vistaMes < maxMes) { vistaMes++; renderDays(); } });
+    function find(k){ for (var i = 0; i < days.length; i++) if (days[i].key === k) return days[i]; }
+
+    function renderDays(){
+      elDays.innerHTML = '';
+      var y = Math.floor(vistaMes / 12), mes = vistaMes % 12;
+      elMes.textContent = MESES[mes] + ' ' + y;
+      calPrev.disabled = vistaMes <= minMes; calNext.disabled = vistaMes >= maxMes;
+      var offset = (new Date(Date.UTC(y, mes, 1)).getUTCDay() + 6) % 7;      // la semana empieza el lunes
+      var total = new Date(Date.UTC(y, mes + 1, 0)).getUTCDate();
+      for (var i = 0; i < offset; i++) elDays.appendChild(document.createElement('span'));
+      for (var d = 1; d <= total; d++) {
+        var clave = y + '-' + pad(mes + 1) + '-' + pad(d), day = find(clave);
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = d; b.className = 'cal-dia' + (clave === hoyClave ? ' hoy' : '');
+        var largo = DIA_LARGO[new Date(Date.UTC(y, mes, d)).getUTCDay()] + ' ' + d + ' de ' + MESES[mes];
+        if (!day) { b.disabled = true; b.className += ' off'; b.setAttribute('aria-label', largo + ', no disponible'); }
+        else {
+          if ((sel[clave] || []).length) b.className += ' has';
+          b.setAttribute('aria-pressed', on[clave] ? 'true' : 'false');
+          b.setAttribute('aria-label', largo);
+          (function(k){ b.addEventListener('click', function(){
+            if (on[k]) { delete on[k]; delete sel[k]; } else on[k] = true;
+            msg.textContent = ''; renderDays(); renderFr();
+          }); })(clave);
+        }
+        elDays.appendChild(b);
+      }
+    }
+    function renderFr(){
+      elFr.innerHTML = '';
+      if (elVacio) elVacio.hidden = days.some(function(d){ return on[d.key]; });
+      days.forEach(function(day){
+        if (!on[day.key]) return;
+        var row = document.createElement('div'); row.className = 'frow';
+        var lab = document.createElement('b'); lab.textContent = DIA_LARGO[day.wd] + ' ' + day.d + '/' + day.m; row.appendChild(lab);
+        var box = document.createElement('div'); box.className = 'fbtns';
+        day.fr.forEach(function(x, ix){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'fbtn'; b.textContent = etiqueta(x.f);
+          b.setAttribute('aria-pressed', (sel[day.key] || []).indexOf(ix) > -1 ? 'true' : 'false');
+          if (!x.ok) b.disabled = true;
+          b.addEventListener('click', function(){
+            var a = sel[day.key] || [], p = a.indexOf(ix);
+            if (p > -1) a.splice(p, 1); else a.push(ix);
+            a.sort(function(m, n){ return m - n; });
+            sel[day.key] = a; msg.textContent = ''; renderFr(); renderDays();
+          });
+          box.appendChild(b);
+        });
+        row.appendChild(box); elFr.appendChild(row);
+      });
+    }
+    if (!days.length) elDays.innerHTML = '<p class="help">No hay días disponibles por ahora. Enviá tu pedido y coordinamos por WhatsApp.</p>';
+    renderDays(); renderFr();
+
+    // Las tasaciones NO leen la agenda de Ariel: puede ir otro asesor. Si algún día se quiere que las franjas respeten una agenda,
+    // poner TASACION_USA_AGENDA en true (una franja queda en gris si no queda al menos 1 hora libre).
+    var TASACION_USA_AGENDA = false;
+    var TASACION_MIN = 60;
+    function libreEnFranja(ocup, f){
+      var iv = ocup.map(function(o){ return [Math.max(o[0], f[0]), Math.min(o[1], f[1])]; })
+                   .filter(function(o){ return o[1] > o[0]; }).sort(function(a, b){ return a[0] - b[0]; });
+      var usado = 0, fin = -1;
+      iv.forEach(function(o){ var d = Math.max(o[0], fin); if (o[1] > d) usado += o[1] - d; fin = Math.max(fin, o[1]); });
+      return (f[1] - f[0]) - usado;
+    }
+    function aplicarAgenda(ocupados){
+      var porDia = {};
+      todosLosDias.forEach(function(day){
+        var ini = new Date(day.key + 'T00:00:00-03:00').getTime(), fin = ini + 86400000;
+        ocupados.forEach(function(o){
+          var s = new Date(o.s).getTime(), e = new Date(o.e).getTime();
+          if (isNaN(s) || isNaN(e) || e <= ini || s >= fin) return;
+          (porDia[day.key] = porDia[day.key] || []).push([Math.round((Math.max(s, ini) - ini) / 60000), Math.round((Math.min(e, fin) - ini) / 60000)]);
+        });
+      });
+      days = todosLosDias.filter(function(day){
+        day.fr.forEach(function(x){ x.ok = x.ok0 && libreEnFranja(porDia[day.key] || [], x.f) >= TASACION_MIN; });
+        return day.fr.some(function(x){ return x.ok; });
+      });
+      Object.keys(on).forEach(function(k){ if (!find(k)) { delete on[k]; delete sel[k]; } });
+      Object.keys(sel).forEach(function(k){ var d = find(k); if (d) sel[k] = sel[k].filter(function(ix){ return d.fr[ix].ok; }); });
+      renderDays(); renderFr();
+    }
+    if (TASACION_USA_AGENDA && AGENDA_URL) {
+      fetch(AGENDA_URL + (AGENDA_URL.indexOf('?') > -1 ? '&' : '?') + 'accion=agenda&asesor=' + encodeURIComponent(ASESOR_ID) + '&t=' + Date.now())
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(d){ if (d && d.ok && d.ocupados) aplicarAgenda(d.ocupados); })
+        .catch(function(){ /* si falla la lectura, se muestran todas las franjas y Ariel confirma igual */ });
+    }
+
+    var enviadoFirma = '';
+    function leer(){
+      msg.className = 'msg';
+      var op = (form.querySelector('input[name="t-op"]:checked') || {}).value || '';
+      if (!v('t-dir')) { msg.textContent = 'Indicá la dirección del inmueble.'; document.getElementById('t-dir').focus(); return null; }
+      if (!v('t-name')) { msg.textContent = 'Escribí tu nombre.'; document.getElementById('t-name').focus(); return null; }
+      if (v('t-phone').replace(/\D/g, '').length < 8) { msg.textContent = 'Escribí tu número de celular con código de área.'; document.getElementById('t-phone').focus(); return null; }
+      var elegidos = days.filter(function(d){ return (sel[d.key] || []).length; });
+      if (days.length && !elegidos.length) { msg.textContent = 'Marcá al menos un día y una franja horaria para ir a tasar.'; return null; }
+      if (!document.getElementById('t-ok').checked) { msg.textContent = 'Para enviar, aceptá el aviso de privacidad.'; document.getElementById('t-ok').focus(); return null; }
+      msg.textContent = '';
+      var lineas = elegidos.map(function(d){
+        return '- ' + DIA_LARGO[d.wd] + ' ' + d.d + '/' + d.m + ': ' + sel[d.key].map(function(ix){ return etiqueta(d.fr[ix].f); }).join(' / ');
+      });
+      var amb = v('t-amb'), m2 = v('t-m2');
+      var text = 'Hola Ariel, quiero solicitar una tasación.\n' +
+        'Quiero: ' + op + '\n' +
+        'Tipo de propiedad: ' + v('t-tipo') + '\n' +
+        'Dirección: ' + v('t-dir') + '\n' +
+        (amb ? 'Ambientes: ' + amb + '\n' : '') +
+        (m2 ? 'Superficie: ' + m2 + ' m²\n' : '') +
+        (v('t-coch') ? 'Cochera: ' + v('t-coch') + '\n' : '') + (v('t-baul') ? 'Baulera: ' + v('t-baul') + '\n' : '') + (amenities() ? 'Amenities: ' + amenities() + '\n' : '') +
+        'Nombre: ' + v('t-name') + '\n' +
+        'Celular: ' + v('t-phone') + '\n' +
+        (lineas.length ? 'Días y horarios para ir a tasar:\n' + lineas.join('\n') + '\n' : '') +
+        'Quedo a la espera de tu contacto. ¡Gracias!';
+      return {
+        asunto: 'Nueva solicitud de tasación - ' + v('t-name'),
+        url: 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text),
+        datos: {
+          'Quiere': op, 'Tipo de propiedad': v('t-tipo'), 'Dirección': v('t-dir'),
+          'Ambientes': amb || '-', 'Superficie (m2)': m2 || '-',
+          'Cochera': v('t-coch') || '-', 'Baulera': v('t-baul') || '-', 'Amenities': amenities() || '-',
+          'Nombre': v('t-name'), 'Celular': v('t-phone'),
+          'Días y horarios para ir a tasar': lineas.join('\n') || '-',
+          'Aceptó el aviso de privacidad': 'Sí'
+        }
+      };
+    }
+    var sbtn = form.querySelector('button[type=submit]'), wbtn = document.getElementById('t-wsp');
+    // «Enviar solicitud»: le llega a Ariel por mail y al panel.
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var d = leer(); if (!d) return;
+      var firma = JSON.stringify(d.datos);
+      if (enviadoFirma === firma) { msg.className = 'msg ok'; msg.textContent = '✓ Esta solicitud ya fue enviada. Ariel te contacta para confirmarla.'; return; }
+      sbtn.disabled = true; sbtn.textContent = 'Enviando…';
+      d.datos['Canal'] = 'Botón Enviar solicitud';
+      registrar(d.asunto, d.datos, msg).then(function(res){ sbtn.disabled = false; sbtn.textContent = 'Enviar solicitud'; if (res.ok) enviadoFirma = firma; });
+    });
+    // «Escribir por WhatsApp»: abre el chat con el pedido escrito. Si todavía no se envió, también lo registra para que no se pierda.
+    wbtn.addEventListener('click', function(){
+      var d = leer(); if (!d) return;
+      var firma = JSON.stringify(d.datos);
+      abrirWhatsApp(window.open('', '_blank'), d.url);
+      if (enviadoFirma !== firma) {
+        d.datos['Canal'] = 'Botón WhatsApp';
+        registrar(d.asunto, d.datos, document.createElement('p')).then(function(res){ if (res.ok) enviadoFirma = firma; });
+      }
+    });
+  })();
+
+  // Isologo en 3D: se inclina con el mouse o el dedo y, en reposo, se mece suavemente.
+  (function(){
+    var hero = document.getElementById('hero'), orb = document.getElementById('orb');
+    if (!hero || !orb) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var rx = 0, ry = 0, tx = 0, ty = 0, active = false, visible = true, running = false, t0 = performance.now();
+    function loop(now){
+      if (!visible) { running = false; return; }
+      if (!active) {                       // reposo: balanceo lento
+        var s = (now - t0) / 1000;
+        tx = Math.sin(s * 0.7) * 16; ty = Math.cos(s * 0.5) * 6;
+      }
+      rx += (ty - rx) * 0.08; ry += (tx - ry) * 0.08;
+      orb.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      orb.style.setProperty('--gx', (30 - ry * 1.4).toFixed(1) + '%');
+      orb.style.setProperty('--gy', (22 + rx * 1.6).toFixed(1) + '%');
+      requestAnimationFrame(loop);
+    }
+    function start(){ if (!running) { running = true; requestAnimationFrame(loop); } }
+    function aim(e){
+      var r = hero.getBoundingClientRect();
+      var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+      tx = Math.max(-1, Math.min(1, nx * 2)) * 28; ty = -Math.max(-1, Math.min(1, ny * 2)) * 20;
+      active = true;
+    }
+    hero.addEventListener('pointermove', aim);
+    hero.addEventListener('pointerdown', aim);
+    hero.addEventListener('pointerleave', function(){ active = false; t0 = performance.now(); });
+    hero.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') active = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if (visible) start(); }, {threshold:0}).observe(hero);
+    }
+    start();
+  })();
+
+  // Aparición suave de los bloques al hacer scroll.
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vh = window.innerHeight || 800;
+    var movil = (window.innerWidth || 800) <= 640;
+    var els = document.querySelectorAll(movil ? '.vcard, .review, .contact, .tpanel, .sec-head' : '.tile, .vitem, .vcard, .stat, .review, .contact, .tpanel, .sec-head');
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){
+        if (!x.isIntersecting) return;
+        var el = x.target; el.classList.add('in'); io.unobserve(el);
+        setTimeout(function(){ el.classList.remove('rv', 'in'); }, 900);
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -6% 0px'});
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getBoundingClientRect().top < vh) continue;   // lo que ya se ve al cargar no se anima
+      els[i].classList.add('rv'); io.observe(els[i]);
+    }
+  })();
+
+  // Menú de la barra: se abre y cierra en el celular, y resalta la sección que se está viendo.
+  (function(){
+    var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+    if (!burger || !menu) return;
+    function setOpen(o){
+      menu.classList.toggle('open', o);
+      burger.setAttribute('aria-expanded', o ? 'true' : 'false');
+      burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+    }
+    burger.addEventListener('click', function(){ setOpen(!menu.classList.contains('open')); });
+    menu.addEventListener('click', function(e){ if (e.target.tagName === 'A') setOpen(false); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setOpen(false); });
+    document.addEventListener('click', function(e){ if (!menu.contains(e.target) && !burger.contains(e.target)) setOpen(false); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 1100) setOpen(false); });
+
+    if (!('IntersectionObserver' in window)) return;
+    var links = menu.querySelectorAll('a'), map = {};
+    for (var i = 0; i < links.length; i++) {
+      var id = links[i].getAttribute('href').slice(1), sec = document.getElementById(id);
+      if (sec) map[id] = links[i];
+    }
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(x){
+        if (!x.isIntersecting) return;
+        for (var k in map) map[k].classList.remove('on');
+        var a = map[x.target.id]; if (a) a.classList.add('on');
+      });
+    }, {rootMargin:'-35% 0px -60% 0px'});
+    for (var id2 in map) io.observe(document.getElementById(id2));
+  })();
+
+
+  // Propiedades de Ariel: tarjetas con foto, precio y botón para pedir la visita.
+  (function(){
+    var grid = document.getElementById('pgrid'), fil = document.getElementById('pfil'); if (!grid) return;
+    var IMG = 'https://static1.adinco.net/', lista = [], filtro = '';
+    function fmtPrecio(x){
+      var n = String(Math.round(+x.precio || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      if (!(+x.precio)) return 'Consultar';
+      return (x.moneda === 'USD' ? 'USD ' : '$ ') + n;
+    }
+    function pasa(x){
+      if (filtro === 'venta' || filtro === 'alquiler') return x.operacion === filtro;
+      if (filtro === 'industrial') return ['Galpón', 'Oficina', 'Local', 'Depósito'].indexOf(x.tipo) > -1;
+      return true;
+    }
+    function render(){
+      grid.innerHTML = '';
+      var n = 0;
+      lista.forEach(function(x, i){
+        if (!pasa(x)) return;
+        n++;
+        var c = document.createElement('article'); c.className = 'pcard';
+        var img = document.createElement('div'); img.className = 'pimg'; img.setAttribute('role', 'img'); img.setAttribute('aria-label', x.tipo + ' en ' + x.direccion);
+        if (x.foto) img.style.backgroundImage = 'url("' + IMG + x.foto + '")';
+        var b = document.createElement('span'); b.className = 'pbadge'; b.textContent = x.operacion === 'alquiler' ? 'En alquiler' : 'En venta'; img.appendChild(b);
+        var body = document.createElement('div'); body.className = 'pbody';
+        var t = document.createElement('span'); t.className = 'ptipo'; t.textContent = x.tipo;
+        var h = document.createElement('h3'); h.textContent = x.direccion + (x.barrio ? ' · ' + x.barrio : '');
+        body.appendChild(t); body.appendChild(h);
+        if (x.detalle) { var d = document.createElement('span'); d.className = 'pdet'; d.textContent = x.detalle; body.appendChild(d); }
+        var p = document.createElement('span'); p.className = 'pprecio'; p.textContent = fmtPrecio(x);
+        if (x.operacion === 'alquiler' && +x.precio) { var sm = document.createElement('small'); sm.textContent = ' por mes'; p.appendChild(sm); }
+        body.appendChild(p);
+        var ac = document.createElement('div'); ac.className = 'pacts';
+        if (x.link) { var a = document.createElement('a'); a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Ver aviso'; ac.appendChild(a); }
+        var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = 'Pedir visita';
+        bt.addEventListener('click', function(){
+          var sel = document.getElementById('v-sel');
+          if (sel) {
+            for (var k = 0; k < sel.options.length; k++) { if (sel.options[k].getAttribute('data-i') === String(i)) { sel.value = sel.options[k].value; sel.dispatchEvent(new Event('change')); break; } }
+          }
+          var v = document.getElementById('visita'); if (v) v.scrollIntoView({behavior: 'smooth', block: 'start'});
+        });
+        ac.appendChild(bt); body.appendChild(ac);
+        c.appendChild(img); c.appendChild(body); grid.appendChild(c);
+      });
+      if (!n) { var e = document.createElement('p'); e.className = 'help'; e.textContent = 'No hay propiedades con ese filtro por ahora.'; grid.appendChild(e); }
+    }
+    fetch('propiedades.json', {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw new Error('sin lista'); return r.json(); }).then(function(d){
+      if (!d || !d.length) { grid.innerHTML = '<p class="help">Escribile a Ariel por WhatsApp para conocer las propiedades disponibles.</p>'; return; }
+      lista = d; fil.hidden = false; render();
+    }).catch(function(){ grid.innerHTML = '<p class="help">No pudimos cargar las propiedades. Escribile a Ariel por WhatsApp y te las muestra.</p>'; });
+    [].forEach.call(fil.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){
+        filtro = b.getAttribute('data-f');
+        [].forEach.call(fil.querySelectorAll('button'), function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        render();
+      });
+    });
+  })();
+
+  // Quiero vender (captación): arma el mensaje de WhatsApp para Ariel y lo registra en el panel (mail + hoja de pedidos).
+  (function(){
+    var NUM = '5491162508286';
+    var f = document.getElementById('rc-cap-f'); if (!f) return;
+    var $ = function(id){ return document.getElementById(id); };
+    function esLote(){ var t = $('rc-c-tipo').value; return t === 'Lote / Terreno' || t === 'Edificio / Desarrollo'; }
+    $('rc-c-tipo').addEventListener('change', function(){ f.classList.toggle('es-lote', esLote()); });
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var tipo = $('rc-c-tipo').value, dir = $('rc-c-dir').value.trim(), nom = $('rc-c-nom').value.trim(), tel = $('rc-c-tel').value.trim();
+      var falta = !tipo ? 'rc-c-tipo' : !dir ? 'rc-c-dir' : !nom ? 'rc-c-nom' : (tel.replace(/\D/g, '').length < 8) ? 'rc-c-tel' : '';
+      if (falta) { var el = $(falta); el.focus(); el.setAttribute('aria-invalid', 'true'); el.style.borderColor = '#B3261E'; return; }
+      ['rc-c-tipo', 'rc-c-dir', 'rc-c-nom', 'rc-c-tel'].forEach(function(i){ var x = $(i); x.removeAttribute('aria-invalid'); x.style.borderColor = ''; });
+      var m2 = $('rc-c-m2').value.trim(), zona = $('rc-c-zona').value.trim(), plazo = $('rc-c-plazo').value;
+      var L = ['Hola Ariel, quiero pedir una tasación sin cargo.', 'Tipo: ' + tipo, 'Dirección o barrio: ' + dir];
+      if (m2) L.push('Superficie: ' + m2 + ' m²'); if (esLote() && zona) L.push('Zonificación: ' + zona); if (plazo) L.push('Plazo: ' + plazo);
+      L.push('Nombre: ' + nom, 'WhatsApp: ' + tel);
+      var url = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(L.join('\n'));
+      var datos = {'Tipo': tipo, 'Dirección o barrio': dir, 'Nombre': nom, 'Celular': tel, 'Origen': 'Página de Ariel · Quiero vender'};
+      if (m2) datos['Superficie (m²)'] = m2; if (esLote() && zona) datos['Zonificación'] = zona; if (plazo) datos['Plazo'] = plazo;
+      if (window.rcEnviar) window.rcEnviar('Captación - ' + tipo + ' en ' + dir, datos);
+      var ok = $('rc-c-ok'); ok.style.display = 'block';
+      ok.innerHTML = '¡Listo! Recibimos tu consulta y se abrió WhatsApp con tu pedido. Enviá el mensaje para que te respondamos más rápido. ¿No se abrió? <a target="_blank" rel="noopener">Tocá acá</a>.';
+      ok.querySelector('a').href = url;
+      var w = window.open(url, '_blank'); if (!w) { window.location.href = url; }
+    });
+  })();
+
+  // Sucursales: el mapa de Google cambia según la sucursal elegida.
+  (function(){
+    var btns = document.querySelectorAll('.branch'), frame = document.getElementById('gmap'),
+        ir = document.getElementById('branch-go'), ver = document.getElementById('branch-view');
+    if (!btns.length || !frame) return;
+    function elegir(b){
+      var dir = b.getAttribute('data-dir');
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === b ? 'true' : 'false');
+      frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(dir) + '&hl=es&z=16&output=embed';
+      ir.href = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dir);
+      ver.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(dir);
+    }
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(){ elegir(this); });
+  })();
+
+</script>
+</body>
+</html>
