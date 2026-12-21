@@ -201,7 +201,9 @@ h2{font-size:clamp(1.8rem, 5.5vw, 2.6rem); font-weight:800; letter-spacing:-0.03
 .tpanel{position:relative; overflow:hidden; color:#fff; border-radius:28px; padding:clamp(24px, 5vw, 40px);
   background:linear-gradient(160deg, var(--deep) 0%, #5B2370 55%, var(--violet) 100%)}
 .tpanel .eyebrow{margin-bottom:10px}
-.tpanel h2{max-width:14ch}
+.tpanel h2{max-width:16ch}
+.tpanel .alto{margin-top:24px; padding-top:20px; border-top:1px solid rgba(255,255,255,.22)}
+.tpanel .alto p{margin:0 0 12px; font-weight:700; line-height:1.4}
 .tpanel .lead2{margin-top:12px; opacity:.92; max-width:34ch}
 .checks{list-style:none; margin:24px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
 .checks li{display:flex; gap:12px; align-items:flex-start; font-weight:700; line-height:1.35}
@@ -585,6 +587,8 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 @media (max-width:560px){ .t-agenda{grid-template-columns:1fr} }
 
 /* ===== Celular: formularios compactos y fáciles de tocar ===== */
+.dyn[hidden]{display:none !important}
+#tas-form .fgrid{align-items:end}
 .fgrid3{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 12px}
 .amens{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px}
 .amens .chip span{display:inline-flex; align-items:center; min-height:44px; padding:8px 14px; font-size:.9rem}
@@ -717,38 +721,6 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
 .corr-pts li::before{content:"✓"; flex:none; width:26px; height:26px; border-radius:50%; background:var(--violet); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; margin-top:1px}
 @media (max-width:860px){.corr{grid-template-columns:1fr; gap:26px}}
 /* ---- Captación ---- */
-.rc-cap{--v:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; color:var(--ink); padding:72px 0; background:var(--tint)}
-.rc-cap *{box-sizing:border-box}
-.rc-cap .rc-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:start}
-.rc-cap .rc-eyebrow{margin:0 0 8px; font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--v)}
-.rc-cap h2{margin:0; font-size:clamp(1.8rem,4.6vw,2.6rem); font-weight:800; letter-spacing:-.02em; line-height:1.08; color:var(--ink)}
-.rc-cap .rc-sub{margin:14px 0 0; color:var(--muted); font-size:1.08rem; line-height:1.55}
-.rc-cap .rc-chips{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none}
-.rc-cap .rc-chips li{background:#fff; border:1px solid var(--line); border-radius:999px; padding:8px 14px; font-weight:700; font-size:.88rem; color:var(--deep)}
-.rc-cap .rc-pts{margin:26px 0 0; padding:0; list-style:none; display:grid; gap:14px}
-.rc-cap .rc-pts li{display:flex; gap:12px; align-items:flex-start; line-height:1.5}
-.rc-cap .rc-pts li::before{content:"✓"; flex:none; width:26px; height:26px; border-radius:50%; background:var(--v); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; margin-top:1px}
-.rc-cap .rc-alto{margin-top:28px; padding:18px 20px; border-radius:18px; background:linear-gradient(135deg,var(--v),var(--deep)); color:#fff; display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between}
-.rc-cap .rc-alto p{margin:0; font-weight:700; line-height:1.35; flex:1 1 220px}
-.rc-cap .rc-alto a{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 20px; border-radius:999px; background:#fff; color:var(--deep); font-weight:700; font-size:.95rem; text-decoration:none}
-.rc-cap .rc-card{background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px 24px; box-shadow:0 18px 40px rgba(63,22,80,.10)}
-.rc-cap .rc-card h3{margin:0 0 4px; font-size:1.25rem; font-weight:800}
-.rc-cap .rc-hint{margin:0 0 18px; color:var(--muted); font-size:.95rem; line-height:1.45}
-.rc-cap .rc-f{display:grid; gap:14px}
-.rc-cap .rc-row{display:grid; grid-template-columns:1fr 1fr; gap:14px}
-.rc-cap label{display:block; font-weight:700; font-size:.92rem; margin:0 0 6px}
-.rc-cap label small{font-weight:500; color:var(--muted)}
-.rc-cap input,.rc-cap select{width:100%; min-height:48px; padding:10px 14px; border:1.5px solid #CFC4D6; border-radius:12px; font:inherit; font-size:1rem; color:var(--ink); background:#fff}
-.rc-cap input:focus,.rc-cap select:focus{outline:3px solid rgba(115,47,132,.35); border-color:var(--v)}
-.rc-cap .rc-solo-lote{display:none}
-.rc-cap .rc-f.es-lote .rc-solo-lote{display:block}
-.rc-cap .rc-go{min-height:54px; border:0; border-radius:999px; background:var(--wa); color:#fff; font:inherit; font-weight:800; font-size:1.05rem; cursor:pointer; padding:12px 22px}
-.rc-cap .rc-go:hover{filter:brightness(1.08)}
-.rc-cap .rc-nota{margin:12px 0 0; color:var(--muted); font-size:.82rem; line-height:1.45}
-.rc-cap .rc-ok{display:none; margin-top:14px; padding:14px 16px; border-radius:14px; background:#EAF6EE; color:#0E5A2C; font-weight:600; line-height:1.45}
-.rc-cap .rc-ok a{color:#0E5A2C; font-weight:800}
-@media (max-width:860px){.rc-cap .rc-wrap{grid-template-columns:1fr; gap:28px}}
-@media (max-width:560px){.rc-cap{padding:52px 0} .rc-cap .rc-row{grid-template-columns:1fr} .rc-cap .rc-card{padding:22px 18px} .rc-cap .rc-alto a{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -760,8 +732,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
       <a href="#propiedades">Propiedades</a>
       <a href="#visita">Visitas</a>
       <a href="#corredor">Corredor</a>
-      <a href="#captacion">Vender</a>
-      <a href="#tasacion">Tasaciones</a>
+      <a href="#tasacion">Vender</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
       <a href="#sucursales">Sucursales</a>
@@ -825,7 +796,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
           <p>Elegí la propiedad y los horarios en que podés. Yo te confirmo.</p>
           <span class="go">Pedir visita →</span>
         </a>
-        <a class="tile" href="#captacion">
+        <a class="tile" href="#tasacion">
           <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg></span>
           <h3>Quiero vender</h3>
           <p>Tu propiedad, galpón, edificio o lote, con un plan de venta a medida.</p>
@@ -955,44 +926,6 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
     </div>
   </section>
 
-  <section id="captacion">
-    <div class="rc-cap">
-    <div class="container">
-    <div class="rc-wrap">
-    <div>
-      <p class="rc-eyebrow">Propietarios, dueños de lotes y de galpones</p>
-      <h2 id="rc-cap-t">¿Tenés una propiedad, un galpón o un lote para vender?</h2>
-      <p class="rc-sub">Te decimos cuánto vale y cómo venderlo al mejor precio, con un corredor matriculado a cargo. Tasación sin cargo en 24 hs.</p>
-      <ul class="rc-chips" aria-label="Qué tasamos y vendemos"><li>Casas y PH</li><li>Departamentos</li><li>Lotes y terrenos</li><li>Galpones e industria</li><li>Edificios y desarrollos</li><li>Locales y oficinas</li></ul>
-      <ul class="rc-pts">
-        <li><span><strong>Precio real de mercado.</strong> Analizamos qué se ofrece en la zona y a cuánto se vende de verdad, para que publiques al valor correcto.</span></li>
-        <li><span><strong>Plan de venta completo.</strong> Fotos profesionales, publicación en los principales portales, visitas, reserva y boleto de compraventa. Nos ocupamos de todo el proceso.</span></li>
-        <li><span><strong>Operaciones de mayor valor.</strong> Si tu propiedad, tu lote o tu galpón es de alto valor, lo vemos directamente conmigo.</span></li>
-      </ul>
-      <div class="rc-alto"><p>¿Tu inmueble es de alto valor? Escribime directo y lo vemos personalmente.</p><a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20consultar%20por%20la%20venta%20de%20una%20propiedad%20o%20lote" target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
-    </div>
-    <div class="rc-card">
-      <h3>Pedí tu tasación sin cargo</h3>
-      <p class="rc-hint">Completá lo que sepas. Con eso armo tu pedido y te respondo por WhatsApp.</p>
-      <form class="rc-f" id="rc-cap-f" novalidate>
-        <div><label for="rc-c-tipo">¿Qué querés vender?</label>
-        <select id="rc-c-tipo" required><option value="">Elegí una opción</option><option>Casa</option><option>PH</option><option>Departamento</option><option>Lote / Terreno</option><option>Galpón / Industria</option><option>Edificio / Desarrollo</option><option>Local / Oficina</option><option>Otro</option></select></div>
-        <div><label for="rc-c-dir">Dirección o barrio</label><input id="rc-c-dir" type="text" autocomplete="street-address" placeholder="Ej: Av. Cabildo 2000, Belgrano" required></div>
-        <div class="rc-row"><div><label for="rc-c-m2">Superficie <small>(m², si la sabés)</small></label><input id="rc-c-m2" type="text" inputmode="numeric" placeholder="Ej: 450"></div>
-        <div class="rc-solo-lote"><label for="rc-c-zona">Zonificación <small>(opcional)</small></label><input id="rc-c-zona" type="text" placeholder="Ej: C3, U-D, R2b"></div></div>
-        <div><label for="rc-c-plazo">¿Cuándo querés vender?</label>
-        <select id="rc-c-plazo"><option value="">Elegí una opción</option><option>Lo antes posible</option><option>En 3 a 6 meses</option><option>Solo quiero saber cuánto vale</option></select></div>
-        <div class="rc-row"><div><label for="rc-c-nom">Tu nombre</label><input id="rc-c-nom" type="text" autocomplete="name" required></div>
-        <div><label for="rc-c-tel">WhatsApp</label><input id="rc-c-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="11 5555 5555" required></div></div>
-        <button class="rc-go" type="submit">Quiero mi tasación sin cargo</button>
-        <div class="rc-ok" id="rc-c-ok" role="status" aria-live="polite"></div>
-      </form>
-      <p class="rc-nota">Usamos tus datos solo para responder esta consulta, según el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. Sin compromiso.</p>
-    </div>
-    </div>
-    </div>
-    </div>
-  </section>
 
   <section class="valor" id="agregamos-valor">
     <div class="container">
@@ -1031,7 +964,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
           <p>Invertimos en posicionar tu unidad al tope del ranking de los portales.</p>
         </div>
       </div>
-      <div class="cta"><a class="btn btn-white" href="#captacion">Quiero asesoramiento inmobiliario</a></div>
+      <div class="cta"><a class="btn btn-white" href="#tasacion">Quiero asesoramiento inmobiliario</a></div>
     </div>
   </section>
 
@@ -1039,9 +972,9 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
     <div class="container">
       <div class="tasgrid">
         <div class="tpanel">
-          <p class="eyebrow">Tasaciones</p>
-          <h2>Conocé el valor real de tu propiedad</h2>
-          <p class="lead2">Para vender o para alquilar, con respaldo profesional.</p>
+          <p class="eyebrow">Vender y tasar</p>
+          <h2>¿Tenés una propiedad, un galpón o un lote?</h2>
+          <p class="lead2">Te decimos cuánto vale y cómo venderlo o alquilarlo, con un corredor matriculado a cargo.</p>
           <ul class="checks">
             <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Sin cargo</span></li>
             <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Tasación en 24 hs</span></li>
@@ -1052,6 +985,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
             <li>Coordinamos la visita para tasar.</li>
             <li>Recibís el informe profesional firmado por un matriculado.</li>
           </ol>
+          <div class="alto"><p>¿Tu inmueble es de alto valor? Escribime directo y lo vemos personalmente.</p><a class="btn btn-white" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20consultar%20por%20la%20venta%20de%20una%20propiedad%20o%20lote" target="_blank" rel="noopener">Hablar por WhatsApp</a></div>
         </div>
 
         <form class="vcard tform" id="tas-form" novalidate>
@@ -1066,45 +1000,83 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
               <label for="t-dir">Dirección</label>
               <input id="t-dir" type="text" placeholder="Calle, número y barrio" autocomplete="street-address">
             </div>
-            <div class="field">
-              <label for="t-tipo">Tipo de propiedad</label>
-              <select id="t-tipo"><option>Departamento</option><option>Casa</option><option>PH</option><option>Local comercial</option><option>Oficina</option><option>Terreno</option><option>Otro</option></select>
+            <div class="field full">
+              <label for="t-tipo">¿Qué tipo de inmueble es?</label>
+              <select id="t-tipo"><option>Departamento</option><option>Casa</option><option>PH</option><option>Lote / Terreno</option><option>Galpón / Industria</option><option>Local comercial</option><option>Oficina</option><option>Edificio / Desarrollo</option><option>Otro</option></select>
             </div>
-            <div class="field">
+            <div class="field dyn" data-cat="dep casa ph">
               <label for="t-amb">Ambientes <span class="opt">(opcional)</span></label>
               <select id="t-amb"><option value="">Elegí</option><option>Monoambiente</option><option>2 ambientes</option><option>3 ambientes</option><option>4 ambientes</option><option>5 o más</option></select>
             </div>
-            <div class="field full">
-              <label for="t-m2">Metros cuadrados <span class="opt">(opcional)</span></label>
-              <input id="t-m2" type="number" inputmode="numeric" min="1" max="100000" placeholder="Ej: 65" autocomplete="off">
+            <div class="field dyn" data-cat="dep ph local oficina otro">
+              <label for="t-m2"><span class="lab">Metros cuadrados</span> <span class="opt">(opcional)</span></label>
+              <input id="t-m2" type="number" inputmode="numeric" min="0" placeholder="Ej: 65" autocomplete="off">
             </div>
-          </div>
-          <div class="fgrid3">
-            <div class="field">
-              <label for="t-coch">Cochera</label>
+            <div class="field dyn" data-cat="casa galpon edificio">
+              <label for="t-m2c"><span class="lab">m² cubiertos</span> <span class="opt">(opcional)</span></label>
+              <input id="t-m2c" type="number" inputmode="numeric" min="0" placeholder="Ej: 450" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="casa galpon edificio lote">
+              <label for="t-m2t"><span class="lab">Terreno total (m²)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-m2t" type="number" inputmode="numeric" min="0" placeholder="Ej: 1200" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="lote galpon local">
+              <label for="t-frente"><span class="lab">Frente (m)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-frente" type="number" inputmode="numeric" min="0" placeholder="Ej: 10" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="lote">
+              <label for="t-fondo"><span class="lab">Fondo (m)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-fondo" type="number" inputmode="numeric" min="0" placeholder="Ej: 30" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="galpon">
+              <label for="t-altura"><span class="lab">Altura libre (m)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-altura" type="number" inputmode="numeric" min="0" placeholder="Ej: 8" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="galpon">
+              <label for="t-kva"><span class="lab">Potencia eléctrica (kVA)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-kva" type="text" placeholder="Ej: 100" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="galpon">
+              <label for="t-acceso">Acceso de camiones <span class="opt">(opcional)</span></label>
+              <select id="t-acceso"><option value="">Elegí</option><option>Camión chico / utilitario</option><option>Camión grande</option><option>Semirremolque (tráiler)</option><option>Solo vehículos livianos</option></select>
+            </div>
+            <div class="field dyn" data-cat="galpon">
+              <label for="t-piso">Piso <span class="opt">(opcional)</span></label>
+              <select id="t-piso"><option value="">Elegí</option><option>Hormigón alisado</option><option>Cemento</option><option>Cerámico / baldosa</option><option>Tierra / ripio</option><option>Otro</option></select>
+            </div>
+            <div class="field dyn" data-cat="lote galpon edificio">
+              <label for="t-zona"><span class="lab">Zonificación (si la sabés)</span> <span class="opt">(opcional)</span></label>
+              <input id="t-zona" type="text" placeholder="Ej: C3, U-D, R2b" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="local oficina">
+              <label for="t-planta"><span class="lab">Planta o piso</span> <span class="opt">(opcional)</span></label>
+              <input id="t-planta" type="text" placeholder="Ej: planta baja, 3° piso" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="edificio">
+              <label for="t-fot"><span class="lab">m² construibles o proyecto</span> <span class="opt">(opcional)</span></label>
+              <input id="t-fot" type="text" placeholder="Ej: 3200 m² o “proyecto de 24 unidades”" autocomplete="off">
+            </div>
+            <div class="field dyn" data-cat="dep casa ph oficina">
+              <label for="t-coch">Cochera <span class="opt">(opcional)</span></label>
               <select id="t-coch"><option value="">Elegí</option><option>Sí</option><option>No</option></select>
             </div>
-            <div class="field">
-              <label for="t-baul">Baulera</label>
+            <div class="field dyn" data-cat="dep">
+              <label for="t-baul">Baulera <span class="opt">(opcional)</span></label>
               <select id="t-baul"><option value="">Elegí</option><option>Sí</option><option>No</option></select>
             </div>
-          </div>
-          <div class="field full">
-            <label id="t-amen-lab">Amenities <span class="opt">(opcional, podés elegir varios)</span></label>
-            <div class="amens" role="group" aria-labelledby="t-amen-lab" id="t-amens">
-              <label class="chip"><input type="checkbox" name="t-amen" value="Pileta"><span>Pileta</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Parrilla"><span>Parrilla</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Gimnasio"><span>Gimnasio</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="SUM"><span>SUM</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Solárium"><span>Solárium</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Laundry"><span>Laundry</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Seguridad 24 hs"><span>Seguridad 24 hs</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Cowork"><span>Cowork</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Salón de juegos"><span>Salón de juegos</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Terraza común"><span>Terraza común</span></label>
-              <label class="chip"><input type="checkbox" name="t-amen" value="Ninguno"><span>Ninguno</span></label>
+            <div class="field dyn" data-cat="dep casa ph lote galpon local oficina edificio otro">
+              <label for="t-ocup">Estado de ocupación <span class="opt">(opcional)</span></label>
+              <select id="t-ocup"><option value="">Elegí</option><option>Libre</option><option>Ocupado por el propietario</option><option>Alquilado</option><option>Con otros ocupantes</option></select>
             </div>
+          </div>
+          <div class="field full dyn" id="t-amen-box" data-cat="dep casa ph lote galpon local oficina edificio">
+            <label id="t-amen-lab"><span id="t-amen-tit">Amenities</span> <span class="opt">(opcional, podés elegir varios)</span></label>
+            <div class="amens" role="group" aria-labelledby="t-amen-lab" id="t-amens"></div>
             <input id="t-amen-otro" type="text" maxlength="80" placeholder="Otros (ej: sauna, bicicletero)" autocomplete="off" style="margin-top:10px">
+          </div>
+          <div class="field full dyn" data-cat="dep casa ph lote galpon local oficina edificio otro" id="t-plazo-box">
+            <label for="t-plazo">¿Cuándo querés vender? <span class="opt">(opcional)</span></label>
+            <select id="t-plazo"><option value="">Elegí</option><option>Lo antes posible</option><option>En 3 a 6 meses</option><option>Solo quiero saber cuánto vale</option></select>
           </div>
 
           <h3>Tus datos</h3>
@@ -1165,7 +1137,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
         <details class="qa"><summary>¿Qué documentación necesito para vender?</summary><div class="qa-r"><p>Título de propiedad, reglamento de copropiedad y planos, si los hubiere. La venta se hace con títulos perfectos, libre de deuda y gravamen, y la propiedad se entrega desocupada.</p></div></details>
         <details class="qa"><summary>¿Cuánto cuesta una tasación y cuánto tarda?</summary><div class="qa-r"><p>La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.</p><p>Completá el formulario en <a href="#tasacion">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.</p></div></details>
         <details class="qa"><summary>¿Qué servicios tienen para propietarios?</summary><div class="qa-r"><p>Análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu inmueble al tope del ranking de los portales.</p></div></details>
-        <details class="qa"><summary>Tengo un lote o una propiedad de alto valor, ¿cómo lo trabajan?</summary><div class="qa-r"><p>Lo vemos directamente con Ariel. Completá el formulario de <a href="#captacion">Quiero vender</a> con la ubicación, la superficie y, si es un lote, la zonificación, o escribile por WhatsApp.</p></div></details>
+        <details class="qa"><summary>Tengo un lote o una propiedad de alto valor, ¿cómo lo trabajan?</summary><div class="qa-r"><p>Lo vemos directamente con Ariel. Completá el formulario de <a href="#tasacion">Quiero vender</a> con la ubicación, la superficie y, si es un lote, la zonificación, o escribile por WhatsApp.</p></div></details>
 <h3 class="faq-grupo">Alquilar un galpón, una oficina o un local</h3>
         <details class="qa"><summary>¿Qué condiciones tienen estos alquileres?</summary><div class="qa-r"><p>Varían según el inmueble, y te confirmo las exactas del que te interese antes de la visita. Como referencia, en locales comerciales: contrato de 3 años, actualización trimestral según IPC, depósito de 1 mes en dólares billetes en efectivo, adelanto de 1 mes, y el alquiler es + IVA.</p></div></details>
         <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución. Consultalo con Ariel según el inmueble.</p></div></details>
@@ -1266,8 +1238,7 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
         <h4>En esta página</h4>
         <a href="#propiedades">Propiedades</a>
         <a href="#visita">Coordinar una visita</a>
-        <a href="#captacion">Quiero vender</a>
-        <a href="#tasacion">Tasaciones</a>
+        <a href="#tasacion">Vender y tasar</a>
         <a href="#preguntas">Preguntas frecuentes</a>
         <a href="#sucursales">Sucursales</a>
       </div>
@@ -1827,19 +1798,63 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
       return {y:+p[0], m:+p[1], d:+p[2]};
     }
     function v(id){ return document.getElementById(id).value.trim(); }
-    // Amenities: casillas elegidas (o "Ninguno") más lo que se escriba en "Otros".
+    // Campos según el tipo de inmueble: cada campo declara en data-cat para qué tipos se muestra.
+    var CAT = {'Departamento':'dep','Casa':'casa','PH':'ph','Lote / Terreno':'lote','Galpón / Industria':'galpon','Local comercial':'local','Oficina':'oficina','Edificio / Desarrollo':'edificio','Otro':'otro'};
+    var CHIPS = {
+      dep:['Pileta','Parrilla','Gimnasio','SUM','Solárium','Laundry','Seguridad 24 hs','Cowork','Salón de juegos','Terraza común'],
+      ph:['Terraza propia','Patio','Parrilla','Pileta'],
+      casa:['Jardín','Pileta','Parrilla','Quincho','Terraza','Seguridad / alarma'],
+      lote:['Esquina','Con medianeras','Libre de ocupantes','Con planos aprobados','Con demolición a cargo'],
+      galpon:['Oficinas administrativas','Baños y vestuarios','Playa de maniobras','Andén de carga','Puente grúa','Montacargas','Gas natural','Hidrantes / sprinklers','Vigilancia'],
+      local:['Vidriera','Baño','Cocina / office','Habilitación vigente','Entrepiso o subsuelo','Sobre avenida'],
+      oficina:['Baño privado','Cocina / office','Aire acondicionado','Recepción','Ascensor'],
+      edificio:['Libre de ocupantes','Con proyecto o planos','A demoler','En obra o en pozo','Con cocheras']
+    };
+    var TIT = {dep:'Amenities', ph:'Características', casa:'Características', lote:'Características del terreno', galpon:'Características técnicas', local:'Características', oficina:'Características', edificio:'Características'};
+    var LAB_M2 = {casa:'m² cubiertos', galpon:'m² cubiertos', edificio:'m² cubiertos o construibles'};
+    function cat(){ return CAT[v('t-tipo')] || 'otro'; }
+    function esVender(){ return ((form.querySelector('input[name="t-op"]:checked') || {}).value || '') === 'Vender'; }
+    function chips(){
+      var c = cat(), box = document.getElementById('t-amens'), list = CHIPS[c] || [];
+      box.innerHTML = '';
+      list.concat(['Ninguno']).forEach(function(n){
+        var l = document.createElement('label'); l.className = 'chip';
+        var i = document.createElement('input'); i.type = 'checkbox'; i.name = 't-amen'; i.value = n;
+        i.addEventListener('change', function(){
+          if (!i.checked) return;
+          [].forEach.call(box.querySelectorAll('input'), function(o){ if (o !== i && (n === 'Ninguno' || o.value === 'Ninguno')) o.checked = false; });
+        });
+        var sp = document.createElement('span'); sp.textContent = n;
+        l.appendChild(i); l.appendChild(sp); box.appendChild(l);
+      });
+      document.getElementById('t-amen-tit').textContent = TIT[c] || 'Características';
+      document.getElementById('t-amen-otro').placeholder = c === 'galpon' ? 'Otros (ej: cantidad de portones)' : 'Otros (ej: sauna, bicicletero)';
+    }
+    function aplicarTipo(){
+      var c = cat();
+      [].forEach.call(form.querySelectorAll('.dyn'), function(f){
+        var ok = (' ' + f.getAttribute('data-cat') + ' ').indexOf(' ' + c + ' ') > -1;
+        if (f.id === 't-plazo-box') ok = ok && esVender();
+        if (f.id === 't-amen-box') ok = ok && !!CHIPS[c];
+        f.hidden = !ok;
+      });
+      var lm = form.querySelector('label[for="t-m2c"] .lab'); if (lm) lm.textContent = LAB_M2[c] || 'm² cubiertos';
+      var lt = form.querySelector('label[for="t-m2t"] .lab'); if (lt) lt.textContent = (c === 'lote') ? 'Superficie del terreno (m²)' : 'Terreno total (m²)';
+      chips();
+    }
+    function visible(id){ var e = document.getElementById(id); return e && !e.closest('.dyn').hidden; }
+    function vv(id){ return visible(id) ? v(id) : ''; }
+    // Características elegidas (o "Ninguno") más lo que se escriba en "Otros".
     function amenities(){
+      if (!visible('t-amen-otro')) return '';
       var a = [].map.call(document.querySelectorAll('#t-amens input:checked'), function(i){ return i.value; });
       var otro = v('t-amen-otro');
       if (otro && a.indexOf('Ninguno') < 0) a.push(otro);
       return a.join(', ');
     }
-    [].forEach.call(document.querySelectorAll('#t-amens input'), function(i){
-      i.addEventListener('change', function(){
-        if (!i.checked) return;
-        [].forEach.call(document.querySelectorAll('#t-amens input'), function(o){ if (o !== i && (i.value === 'Ninguno' || o.value === 'Ninguno')) o.checked = false; });
-      });
-    });
+    document.getElementById('t-tipo').addEventListener('change', aplicarTipo);
+    [].forEach.call(form.querySelectorAll('input[name="t-op"]'), function(r){ r.addEventListener('change', aplicarTipo); });
+    aplicarTipo();
 
     var t0 = hoyAR(), ahora = Date.now(), days = [];
     for (var i = 0; i <= DIAS_ADELANTE; i++) {
@@ -1971,29 +1986,32 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
       var lineas = elegidos.map(function(d){
         return '- ' + DIA_LARGO[d.wd] + ' ' + d.d + '/' + d.m + ': ' + sel[d.key].map(function(ix){ return etiqueta(d.fr[ix].f); }).join(' / ');
       });
-      var amb = v('t-amb'), m2 = v('t-m2');
+      var tipo = v('t-tipo'), dir = v('t-dir');
+      // Campos técnicos que se muestran según el tipo (solo los visibles).
+      var CAMPOS = [['t-amb','Ambientes',''],['t-m2','Superficie',' m²'],['t-m2c','Superficie cubierta',' m²'],['t-m2t','Superficie del terreno',' m²'],['t-frente','Frente',' m'],['t-fondo','Fondo',' m'],['t-altura','Altura libre',' m'],['t-kva','Potencia eléctrica',' kVA'],['t-acceso','Acceso de camiones',''],['t-piso','Piso',''],['t-zona','Zonificación',''],['t-planta','Planta o piso',''],['t-fot','m² construibles o proyecto',''],['t-coch','Cochera',''],['t-baul','Baulera',''],['t-ocup','Ocupación','']];
+      var tec = [];
+      CAMPOS.forEach(function(c){ var x = vv(c[0]); if (x) tec.push([c[1], x + c[2]]); });
+      var car = amenities(); if (car) tec.push([document.getElementById('t-amen-tit').textContent, car]);
+      var plazo = esVender() ? vv('t-plazo') : ''; if (plazo) tec.push(['Plazo', plazo]);
       var text = 'Hola Ariel, quiero solicitar una tasación.\n' +
         'Quiero: ' + op + '\n' +
-        'Tipo de propiedad: ' + v('t-tipo') + '\n' +
-        'Dirección: ' + v('t-dir') + '\n' +
-        (amb ? 'Ambientes: ' + amb + '\n' : '') +
-        (m2 ? 'Superficie: ' + m2 + ' m²\n' : '') +
-        (v('t-coch') ? 'Cochera: ' + v('t-coch') + '\n' : '') + (v('t-baul') ? 'Baulera: ' + v('t-baul') + '\n' : '') + (amenities() ? 'Amenities: ' + amenities() + '\n' : '') +
+        'Tipo de inmueble: ' + tipo + '\n' +
+        'Dirección: ' + dir + '\n' +
+        tec.map(function(t){ return t[0] + ': ' + t[1] + '\n'; }).join('') +
         'Nombre: ' + v('t-name') + '\n' +
         'Celular: ' + v('t-phone') + '\n' +
         (lineas.length ? 'Días y horarios para ir a tasar:\n' + lineas.join('\n') + '\n' : '') +
         'Quedo a la espera de tu contacto. ¡Gracias!';
+      var datos = {'Quiere': op, 'Tipo de propiedad': tipo, 'Dirección': dir};
+      tec.forEach(function(t){ datos[t[0]] = t[1]; });
+      datos['Nombre'] = v('t-name'); datos['Celular'] = v('t-phone');
+      datos['Días y horarios para ir a tasar'] = lineas.join('\n') || '-';
+      datos['Origen'] = 'Página de Ariel · Vender y tasar';
+      datos['Aceptó el aviso de privacidad'] = 'Sí';
       return {
-        asunto: 'Nueva solicitud de tasación - ' + v('t-name'),
+        asunto: (op === 'Vender' ? 'Captación - Tasación de ' : 'Tasación - ' + op + ' de ') + tipo + ' en ' + dir,
         url: 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text),
-        datos: {
-          'Quiere': op, 'Tipo de propiedad': v('t-tipo'), 'Dirección': v('t-dir'),
-          'Ambientes': amb || '-', 'Superficie (m2)': m2 || '-',
-          'Cochera': v('t-coch') || '-', 'Baulera': v('t-baul') || '-', 'Amenities': amenities() || '-',
-          'Nombre': v('t-name'), 'Celular': v('t-phone'),
-          'Días y horarios para ir a tasar': lineas.join('\n') || '-',
-          'Aceptó el aviso de privacidad': 'Sí'
-        }
+        datos: datos
       };
     }
     var sbtn = form.querySelector('button[type=submit]'), wbtn = document.getElementById('t-wsp');
@@ -2163,34 +2181,6 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
         [].forEach.call(fil.querySelectorAll('button'), function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
         render();
       });
-    });
-  })();
-
-  // Quiero vender (captación): arma el mensaje de WhatsApp para Ariel y lo registra en el panel (mail + hoja de pedidos).
-  (function(){
-    var NUM = '5491162508286';
-    var f = document.getElementById('rc-cap-f'); if (!f) return;
-    var $ = function(id){ return document.getElementById(id); };
-    function esLote(){ var t = $('rc-c-tipo').value; return t === 'Lote / Terreno' || t === 'Edificio / Desarrollo'; }
-    $('rc-c-tipo').addEventListener('change', function(){ f.classList.toggle('es-lote', esLote()); });
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      var tipo = $('rc-c-tipo').value, dir = $('rc-c-dir').value.trim(), nom = $('rc-c-nom').value.trim(), tel = $('rc-c-tel').value.trim();
-      var falta = !tipo ? 'rc-c-tipo' : !dir ? 'rc-c-dir' : !nom ? 'rc-c-nom' : (tel.replace(/\D/g, '').length < 8) ? 'rc-c-tel' : '';
-      if (falta) { var el = $(falta); el.focus(); el.setAttribute('aria-invalid', 'true'); el.style.borderColor = '#B3261E'; return; }
-      ['rc-c-tipo', 'rc-c-dir', 'rc-c-nom', 'rc-c-tel'].forEach(function(i){ var x = $(i); x.removeAttribute('aria-invalid'); x.style.borderColor = ''; });
-      var m2 = $('rc-c-m2').value.trim(), zona = $('rc-c-zona').value.trim(), plazo = $('rc-c-plazo').value;
-      var L = ['Hola Ariel, quiero pedir una tasación sin cargo.', 'Tipo: ' + tipo, 'Dirección o barrio: ' + dir];
-      if (m2) L.push('Superficie: ' + m2 + ' m²'); if (esLote() && zona) L.push('Zonificación: ' + zona); if (plazo) L.push('Plazo: ' + plazo);
-      L.push('Nombre: ' + nom, 'WhatsApp: ' + tel);
-      var url = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(L.join('\n'));
-      var datos = {'Tipo': tipo, 'Dirección o barrio': dir, 'Nombre': nom, 'Celular': tel, 'Origen': 'Página de Ariel · Quiero vender'};
-      if (m2) datos['Superficie (m²)'] = m2; if (esLote() && zona) datos['Zonificación'] = zona; if (plazo) datos['Plazo'] = plazo;
-      if (window.rcEnviar) window.rcEnviar('Captación - ' + tipo + ' en ' + dir, datos);
-      var ok = $('rc-c-ok'); ok.style.display = 'block';
-      ok.innerHTML = '¡Listo! Recibimos tu consulta y se abrió WhatsApp con tu pedido. Enviá el mensaje para que te respondamos más rápido. ¿No se abrió? <a target="_blank" rel="noopener">Tocá acá</a>.';
-      ok.querySelector('a').href = url;
-      var w = window.open(url, '_blank'); if (!w) { window.location.href = url; }
     });
   })();
 
