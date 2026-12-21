@@ -1,0 +1,561 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-cond{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#FBF9FC; width:100%}
+#rc-cond *{box-sizing:border-box}
+#rc-cond a{color:var(--violet)}
+#rc-cond button,#rc-cond input{text-transform:none; letter-spacing:normal; font-family:inherit}
+#rc-cond h1,#rc-cond h2,#rc-cond h3,#rc-cond p,#rc-cond dt,#rc-cond dd{letter-spacing:normal; text-transform:none}
+#rc-cond .rcc-hero h1,#rc-cond .rcc-stat b{letter-spacing:-.02em}
+#rc-cond #condiciones{scroll-margin-top:90px}
+#rc-cond .rcc-c{max-width:1000px; margin:0 auto; padding:0 20px}
+#rc-cond .rcc-btn{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 22px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer}
+#rc-cond .rcc-btn:focus-visible,#rc-cond .rcc-tab:focus-visible,#rc-cond summary:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-cond a.rcc-btn.rcc-wa{background:var(--wa); color:#fff}
+#rc-cond a.rcc-btn.rcc-line{background:#fff; color:var(--violet); border-color:var(--violet)}
+#rc-cond .rcc-hero{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:56px 0 48px}
+#rc-cond .rcc-eyebrow{margin:0 0 8px; font-size:.82rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#E4CBEC}
+#rc-cond .rcc-hero h1{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.9rem,5.5vw,3rem); line-height:1.1; letter-spacing:-.02em}
+#rc-cond .rcc-hero p.rcc-lead{margin:0 0 22px; max-width:640px; color:#F1E6F6; font-size:1.05rem}
+#rc-cond .rcc-acts{display:flex; gap:10px; flex-wrap:wrap}
+#rc-cond .rcc-hero a.rcc-btn.rcc-line{background:transparent; color:#fff; border-color:rgba(255,255,255,.6)}
+#rc-cond .rcc-sec{padding:36px 0 40px}
+#rc-cond .rcc-tabs{display:inline-flex; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px; margin-bottom:22px; gap:2px}
+#rc-cond .rcc-tab{appearance:none; border:0; background:transparent; font:inherit; font-weight:700; color:var(--muted); padding:10px 20px; border-radius:999px; cursor:pointer}
+#rc-cond .rcc-tab[aria-selected="true"]{background:var(--violet); color:#fff}
+#rc-cond .rcc-panel[hidden]{display:none}
+#rc-cond .rcc-stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:12px}
+#rc-cond .rcc-stat{background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px}
+#rc-cond .rcc-stat b{display:block; font-size:clamp(1.2rem,4.4vw,1.7rem); font-weight:800; letter-spacing:-.02em; color:var(--violet); line-height:1.15}
+#rc-cond .rcc-stat span{display:block; color:var(--muted); font-size:.88rem; margin-top:4px}
+#rc-cond .rcc-rows{margin:0; background:#fff; border:1px solid var(--line); border-radius:22px; padding:6px 24px}
+#rc-cond .rcc-row{display:grid; grid-template-columns:190px minmax(0,1fr); gap:6px 24px; padding:18px 0; border-bottom:1px solid var(--line)}
+#rc-cond .rcc-row:last-child{border-bottom:0}
+#rc-cond .rcc-row dt{font-weight:700}
+#rc-cond .rcc-row dd{margin:0; color:#3A3144}
+#rc-cond .rcc-nota{margin:16px 2px 0; color:var(--muted); font-size:.92rem}
+#rc-cond .rcc-alt{background:var(--tint); padding:48px 0 52px}
+#rc-cond .rcc-faqhead{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px; margin-bottom:28px}
+#rc-cond .rcc-faqhead h2{margin:0; font-family:inherit; font-weight:800; font-size:clamp(1.5rem,4vw,2rem); color:var(--deep); line-height:1.15}
+#rc-cond .rcc-faqhead p{margin:8px 0 0; max-width:560px; color:var(--muted)}
+#rc-cond .faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px; align-items:start}
+#rc-cond .faq-grupo{margin:28px 0 12px; font-family:inherit; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+#rc-cond .faq-col>.faq-grupo:first-child{margin-top:0}
+#rc-cond .qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-cond .qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-cond .qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-cond .qa summary::-webkit-details-marker{display:none}
+#rc-cond .qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-cond .qa[open] summary::after{content:'–'}
+#rc-cond .qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-cond .qa-r p{margin:0 0 10px}
+#rc-cond .qa-r p:last-child{margin-bottom:0}
+#rc-cond .rcc-cta{margin-top:0; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px; display:flex; gap:14px 24px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+#rc-cond .rcc-cta h2{margin:0 0 4px; font-family:inherit; font-size:1.25rem; color:var(--deep)}
+#rc-cond .rcc-cta p{margin:0; color:var(--muted)}
+#rc-cond .rcc-ctawrap{padding:0 0 56px; background:var(--tint)}
+/* Nina */
+#rc-cond button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
+#rc-cond .fab{position:fixed; z-index:40; right:max(16px, env(safe-area-inset-right, 0px)); bottom:max(16px, env(safe-area-inset-bottom, 0px)); display:inline-flex; align-items:center; gap:10px; padding:15px 22px; background:var(--violet); color:#fff; border-radius:999px; box-shadow:0 0 0 3px #fff, 0 12px 32px rgba(0,0,0,.28)}
+#rc-cond .fab:hover{background:var(--deep)}
+#rc-cond .fab svg{width:24px; height:24px; flex:none}
+#rc-cond .fab:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+#rc-cond .nina{position:fixed; z-index:41; padding:0; right:max(16px, env(safe-area-inset-right, 0px)); bottom:calc(88px + env(safe-area-inset-bottom, 0px)); width:min(380px, calc(100vw - 32px)); max-height:min(600px, calc(100vh - 130px)); display:flex; flex-direction:column; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:22px; box-shadow:0 24px 60px rgba(30,17,40,.3); font-size:16px}
+#rc-cond .nina[hidden]{display:none}
+#rc-cond .nina-head{display:flex; align-items:center; gap:12px; padding:14px 16px; color:#fff; background:linear-gradient(135deg, var(--deep), var(--violet))}
+#rc-cond .nina-head img{width:40px; height:40px; border-radius:50%; background:#fff; border:2px solid rgba(255,255,255,.85); flex:none}
+#rc-cond .nina-head div{flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25}
+#rc-cond .nina-head strong{font-size:1.05rem; font-weight:800}
+#rc-cond .nina-head span{font-size:.82rem; opacity:.9}
+#rc-cond .nina-x{border:0; background:rgba(255,255,255,.18); color:#fff; width:34px; height:34px; border-radius:50%; font-size:1.3rem; line-height:1; cursor:pointer; padding:0}
+#rc-cond .nina-x:hover{background:rgba(255,255,255,.3)}
+#rc-cond .nina-head,#rc-cond .nina-chips,#rc-cond .nina-form,#rc-cond .nina-wa{flex:none}
+#rc-cond .nina-msgs{flex:1 1 auto; min-height:60px; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; background:#FAF8FC}
+#rc-cond .nm{max-width:88%; padding:11px 14px; border-radius:16px; font-size:.94rem; line-height:1.45; overflow-wrap:anywhere}
+#rc-cond .nm p{margin:0 0 8px}
+#rc-cond .nm p:last-child{margin-bottom:0}
+#rc-cond .nm ul{margin:0 0 8px; padding-left:18px}
+#rc-cond .nm li{margin-bottom:10px}
+#rc-cond .nm a{color:var(--violet); font-weight:700}
+#rc-cond .nm small{color:var(--muted)}
+#rc-cond .nm.bot{align-self:flex-start; background:#fff; border:1px solid var(--line); border-bottom-left-radius:4px}
+#rc-cond .nm.yo{align-self:flex-end; background:var(--violet); color:#fff; border-bottom-right-radius:4px}
+#rc-cond .nm-esc{color:var(--muted); font-style:italic}
+#rc-cond .nina-btn{display:block; margin-top:6px; padding:10px 14px; border-radius:999px; background:var(--wa); color:#fff !important; text-align:center; text-decoration:none; font-weight:700}
+#rc-cond .nina-btn.alt{background:#fff; color:var(--violet) !important; border:1px solid var(--violet); font:inherit; font-weight:700; font-size:.86rem; padding:8px 12px; width:100%; cursor:pointer}
+#rc-cond .nina-lead label{display:block; margin-top:8px; font-size:.82rem; font-weight:700; color:var(--muted)}
+#rc-cond .nina-lead input[type=text],#rc-cond .nina-lead input[type=tel]{display:block; width:100%; margin-top:4px; font:inherit; font-size:1rem; padding:10px 12px; border:1px solid #CFC4D6; border-radius:12px; color:var(--ink); background:#fff}
+#rc-cond .nina-lead .chk{display:flex; gap:8px; align-items:flex-start; font-weight:500; font-size:.8rem; line-height:1.4}
+#rc-cond .nina-lead .chk input{margin-top:3px; flex:none; width:18px; height:18px}
+#rc-cond .nina-lead .lead-err{margin:8px 0 0; color:#B3261E; font-weight:700; font-size:.85rem}
+#rc-cond .nina-lead .lead-go:disabled{opacity:.6; cursor:default}
+#rc-cond .nina-chips{display:flex; gap:8px; overflow-x:auto; padding:10px 14px; border-top:1px solid var(--line); background:#fff; scrollbar-width:thin}
+#rc-cond .nina-chips button{flex:none; padding:8px 14px; border-radius:999px; border:1px solid #CFC4D6; background:#fff; color:var(--violet); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; white-space:nowrap}
+#rc-cond .nina-chips button:hover{background:var(--tint); border-color:var(--violet)}
+#rc-cond .nina-form{display:flex; gap:8px; padding:10px 14px; border-top:1px solid var(--line); background:#fff; margin:0}
+#rc-cond .nina-form input{flex:1; min-width:0; font:inherit; font-size:.95rem; padding:11px 14px; border:1px solid #CFC4D6; border-radius:999px; background:#fff; color:var(--ink)}
+#rc-cond .nina-form input:focus{outline:3px solid rgba(115,47,132,.3); border-color:var(--violet)}
+#rc-cond .nina-form button{flex:none; width:44px; border:0; border-radius:50%; background:var(--violet); color:#fff; font-size:1rem; cursor:pointer; padding:0}
+#rc-cond .nina-wa{display:block; padding:12px 14px; text-align:center; text-decoration:none; font-weight:700; font-size:.92rem; color:var(--wa); border-top:1px solid var(--line); background:#fff}
+#rc-cond .nina-wa:hover{background:var(--tint)}
+#rc-cond .nina-chips button:focus-visible,#rc-cond .nina-form button:focus-visible,#rc-cond .nina-x:focus-visible,#rc-cond .nina-wa:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
+@media (max-width:860px){ #rc-cond .faq{grid-template-columns:1fr} }
+@media (max-width:640px){
+  #rc-cond .rcc-stats{grid-template-columns:1fr}
+  #rc-cond .rcc-row{grid-template-columns:1fr; gap:2px; padding:14px 0}
+  #rc-cond .rcc-rows{padding:4px 18px}
+  #rc-cond .rcc-tabs{border-radius:18px; width:100%}
+  #rc-cond .rcc-tab{flex:1 1 45%; padding:10px 8px; text-align:center}
+  #rc-cond .fab{padding:0; width:56px; height:56px; justify-content:center}
+  #rc-cond .fab-txt{display:none}
+  #rc-cond .nina{left:max(12px, env(safe-area-inset-left, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); width:auto; bottom:calc(84px + env(safe-area-inset-bottom, 0px)); max-height:calc(100vh - 110px)}
+}
+@media (prefers-reduced-motion:reduce){#rc-cond *{scroll-behavior:auto!important; transition:none!important}}
+</style>
+<div id="rc-cond">
+<section class="rcc-hero"><div class="rcc-c">
+  <p class="rcc-eyebrow">Antes de alquilar, comprar o vender</p>
+  <h1>Condiciones de alquiler y de compra</h1>
+  <p class="rcc-lead">Qué se pide, cuánto cuesta entrar y cómo es el proceso. Pueden variar según la propiedad, el local o la operación: te confirmamos las exactas de la que te interese.</p>
+  <div class="rcc-acts"><a class="rcc-btn rcc-wa" href="/propiedades/?op=alquiler">Ver propiedades en alquiler</a><a class="rcc-btn rcc-line" href="/propiedades/?op=venta">Ver propiedades en venta</a></div>
+</div></section>
+<div class="rcc-sec" id="condiciones"><div class="rcc-c">
+    <div class="rcc-tabs" role="tablist" aria-label="Alquilar, comprar o vender">
+      <button class="rcc-tab" role="tab" id="tab-alquiler" aria-controls="panel-alquiler" aria-selected="true" type="button">Alquilar vivienda</button>
+      <button class="rcc-tab" role="tab" id="tab-local" aria-controls="panel-local" aria-selected="false" type="button">Alquilar local</button>
+      <button class="rcc-tab" role="tab" id="tab-comprar" aria-controls="panel-comprar" aria-selected="false" type="button">Comprar</button>
+      <button class="rcc-tab" role="tab" id="tab-vender" aria-controls="panel-vender" aria-selected="false" type="button">Vender</button>
+    </div>
+
+    <div class="rcc-panel" id="panel-alquiler" role="tabpanel" aria-labelledby="tab-alquiler">
+      <div class="rcc-stats">
+        <div class="rcc-stat"><b>2 años</b><span>Duración del contrato</span></div>
+        <div class="rcc-stat"><b>Trimestral</b><span>Actualización según IPC</span></div>
+        <div class="rcc-stat"><b>1 mes</b><span>Depósito en dólares, en efectivo</span></div>
+      </div>
+      <dl class="rcc-rows">
+        <div class="rcc-row"><dt>Garantía</dt><dd>Propietaria de CABA o seguro de caución (FINAER o Garantía Ya). Con seguro, la preaprobación la gestiona el futuro inquilino. Con garantía propietaria, el inquilino abona los pedidos de informes de dominio e inhibición.</dd></div>
+        <div class="rcc-row"><dt>Ingresos</dt><dd>Últimos 3 recibos de sueldo que acrediten tus ingresos, o certificación de ingresos para independientes.</dd></div>
+        <div class="rcc-row"><dt>Depósito</dt><dd>1 mes, equivalente al valor de un mes de alquiler. Se abona siempre en efectivo, en billetes de dólar, al momento de la firma.</dd></div>
+        <div class="rcc-row"><dt>Adelanto</dt><dd>1 mes.</dd></div>
+        <div class="rcc-row"><dt>Mascotas</dt><dd>No se aceptan.</dd></div>
+        <div class="rcc-row"><dt>Honorarios</dt><dd>Consultalos con el equipo.</dd></div>
+      </dl>
+    </div>
+
+    <div class="rcc-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local" hidden>
+      <div class="rcc-stats">
+        <div class="rcc-stat"><b>3 años</b><span>Duración del contrato</span></div>
+        <div class="rcc-stat"><b>Trimestral</b><span>Actualización según IPC</span></div>
+        <div class="rcc-stat"><b>A consultar</b><span>Honorarios, con el equipo</span></div>
+      </div>
+      <dl class="rcc-rows">
+        <div class="rcc-row"><dt>Garantía</dt><dd>Propietaria de CABA o seguro de caución (FINAER o Garantía Ya). Con seguro, la preaprobación la gestiona el futuro inquilino. Con garantía propietaria, el inquilino abona los pedidos de informes de dominio e inhibición.</dd></div>
+        <div class="rcc-row"><dt>Ingresos</dt><dd>Comprobables. Monotributistas, independientes y sociedades (por ej. SRL): certificación de ingresos emitida por contador público.</dd></div>
+        <div class="rcc-row"><dt>Depósito</dt><dd>1 mes, equivalente al valor de un mes de alquiler. Se abona siempre en efectivo, en billetes de dólar, al momento de la firma.</dd></div>
+        <div class="rcc-row"><dt>Adelanto</dt><dd>1 mes de alquiler.</dd></div>
+        <div class="rcc-row"><dt>Honorarios</dt><dd>Consultalos con el equipo.</dd></div>
+        <div class="rcc-row"><dt>IVA</dt><dd>El alquiler es + IVA.</dd></div>
+      </dl>
+    </div>
+
+    <div class="rcc-panel" id="panel-comprar" role="tabpanel" aria-labelledby="tab-comprar" hidden>
+      <div class="rcc-stats">
+        <div class="rcc-stat"><b>A consultar</b><span>Honorarios, con el equipo</span></div>
+        <div class="rcc-stat"><b>Dólares</b><span>Reserva en billetes, en efectivo</span></div>
+        <div class="rcc-stat"><b>60 días</b><span>Para escriturar desde la aceptación</span></div>
+      </div>
+      <dl class="rcc-rows">
+        <div class="rcc-row"><dt>Visita</dt><dd>Se coordina con cita y dura 30 minutos. Podés conocer la propiedad antes de hacer tu oferta.</dd></div>
+        <div class="rcc-row"><dt>Reserva</dt><dd>Se entrega en dólares billetes, en efectivo. La oferta queda sujeta a la aceptación del propietario. Los montos quedan en guarda del corredor y se descuentan del precio.</dd></div>
+        <div class="rcc-row"><dt>Respuesta del propietario</dt><dd>Tiene 7 días hábiles para responder. Si no acepta, la reserva se devuelve de inmediato, sin cargo ni intereses.</dd></div>
+        <div class="rcc-row"><dt>Refuerzo de la reserva</dt><dd>Se acuerda en cada caso. Consultalo con el equipo.</dd></div>
+        <div class="rcc-row"><dt>Escritura</dt><dd>Dentro de los 60 días corridos desde la aceptación de la reserva, ante el escribano que designe el comprador. El lugar de la firma lo define el vendedor, dentro de la jurisdicción de ese escribano.</dd></div>
+        <div class="rcc-row"><dt>Entrega</dt><dd>La propiedad se entrega desocupada, con títulos perfectos, libre de deuda y gravamen, y con impuestos y expensas al día.</dd></div>
+        <div class="rcc-row"><dt>Gastos de escrituración</dt><dd>Se soportan según los usos y costumbres y lo que marca la ley. El impuesto cedular, si corresponde, lo paga el vendedor.</dd></div>
+        <div class="rcc-row"><dt>Honorarios</dt><dd>Consultalos con el equipo.</dd></div>
+        <div class="rcc-row"><dt>Origen de los fondos</dt><dd>El comprador declara el origen lícito de los fondos y presenta la documentación que se le solicite, según la normativa de la UIF para corredores inmobiliarios.</dd></div>
+      </dl>
+    </div>
+
+    <div class="rcc-panel" id="panel-vender" role="tabpanel" aria-labelledby="tab-vender" hidden>
+      <div class="rcc-stats">
+        <div class="rcc-stat"><b>A consultar</b><span>Honorarios, con el equipo</span></div>
+        <div class="rcc-stat"><b>Sin cargo</b><span>Tasación en 24 hs</span></div>
+        <div class="rcc-stat"><b>Exclusiva</b><span>Autorización de venta, 120 días</span></div>
+      </div>
+      <dl class="rcc-rows">
+        <div class="rcc-row"><dt>Tasación</dt><dd>Sin cargo y en 24 hs, con informe profesional firmado por un matriculado. <a href="/#formulario">Pedila acá</a>.</dd></div>
+        <div class="rcc-row"><dt>Autorización de venta</dt><dd>Es exclusiva y rige por 120 días corridos. Durante ese plazo nos ocupamos de exhibir el inmueble, colocar carteles, publicar, recibir la reserva y confeccionar el boleto de compraventa.</dd></div>
+        <div class="rcc-row"><dt>Documentación</dt><dd>Título de propiedad, reglamento de copropiedad y planos, si los hubiere. La venta se hace con títulos perfectos, libre de deuda y gravamen.</dd></div>
+        <div class="rcc-row"><dt>Honorarios</dt><dd>Consultalos con el equipo.</dd></div>
+        <div class="rcc-row"><dt>Impuesto cedular</dt><dd>Si corresponde, lo paga el vendedor.</dd></div>
+      </dl>
+    </div>
+  </div></div>
+<section class="rcc-alt" id="preguntas"><div class="rcc-c">
+  <div class="rcc-faqhead"><div><h2>Preguntas frecuentes</h2><p>Lo que más nos consultan antes de alquilar, comprar, vender o tasar. Si tu duda no está acá, escribinos o preguntale a Nina.</p></div>
+  <a class="rcc-btn rcc-wa" href="https://wa.me/5491162508286?text=Hola%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Escribinos por WhatsApp</a></div>
+<div class="faq">
+        <div class="faq-col">
+<h3 class="faq-grupo">Alquilar</h3>
+        <details class="qa"><summary>¿Qué requisitos piden para alquilar una vivienda?</summary><div class="qa-r"><p>Garantía propietaria de CABA o seguro de caución, comprobante de ingresos, 1 mes de depósito y 1 mes de adelanto. El depósito se abona en efectivo, en billetes de dólar, al momento de la firma.</p><p>Las condiciones pueden variar según la propiedad. Mirá el detalle en <a href="#alquiler">Condiciones de alquiler</a>.</p></div></details>
+        <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución a través de <strong>FINAER</strong> o <strong>Garantía Ya</strong>.</p><p>Si elegís el seguro de caución, la preaprobación la tenés que gestionar vos como futuro inquilino.</p><p>Si la garantía es propietaria, el inquilino abona los pedidos de informes de <strong>dominio</strong> e <strong>inhibición</strong>.</p></div></details>
+        <details class="qa"><summary>¿Cuánto tengo que pagar para ingresar?</summary><div class="qa-r"><p><strong>Vivienda:</strong> 1 mes de adelanto y 1 mes de depósito, equivalente al valor de un mes de alquiler.</p><p><strong>Local comercial:</strong> 1 mes de adelanto y 1 mes de depósito. El alquiler es + IVA.</p><p><strong>Honorarios:</strong> consultalos con el equipo.</p><p><strong>El depósito se abona siempre en efectivo, en billetes de dólar, al momento de la firma.</strong></p><p>Si la garantía es propietaria, también se abonan los pedidos de informes de dominio e inhibición.</p></div></details>
+        <details class="qa"><summary>¿Cuánto dura el contrato y cómo se actualiza?</summary><div class="qa-r"><p><strong>Vivienda:</strong> 2 años. <strong>Local comercial:</strong> 3 años.</p><p>En ambos casos el alquiler se actualiza cada tres meses según el IPC (Índice de Precios al Consumidor).</p></div></details>
+        <details class="qa"><summary>¿Cómo demuestro mis ingresos?</summary><div class="qa-r"><p><strong>Vivienda:</strong> con los últimos 3 recibos de sueldo, que acrediten tus ingresos. Si sos trabajador independiente, con una certificación de ingresos.</p><p><strong>Local comercial:</strong> con ingresos comprobables. Si sos monotributista, independiente o una sociedad (por ejemplo, una SRL), con una certificación de ingresos emitida por contador público.</p></div></details>
+        <details class="qa"><summary>¿Se aceptan mascotas?</summary><div class="qa-r"><p>En las viviendas, no se aceptan mascotas.</p></div></details>
+        <details class="qa"><summary>¿Quién paga las expensas, el ABL y los servicios?</summary><div class="qa-r"><p>El <strong>inquilino</strong> tiene a su cargo el pago de las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios de luz y gas.</p><p>El <strong>propietario</strong> se hace cargo de las expensas extraordinarias y de los gastos que legalmente le correspondan.</p><p>Todas estas condiciones quedan detalladas en el contrato de locación.</p></div></details>
+        <details class="qa"><summary>¿Tienen alquileres temporarios?</summary><div class="qa-r"><p>No, no tenemos alquileres temporarios. Trabajamos con contratos de alquiler de vivienda por 2 años y de local comercial por 3 años.</p></div></details>
+        <details class="qa"><summary>¿Puedo pintar o hacer arreglos en el departamento?</summary><div class="qa-r"><p>Sí, se pueden hacer trabajos de pintura o arreglos, siempre que cuentes <strong>antes con la autorización del propietario</strong>. Cualquier modificación se acuerda antes de realizarla, especialmente si implica cambios en las instalaciones o en las características del inmueble.</p></div></details>
+        </div>
+        <div class="faq-col">
+<h3 class="faq-grupo">Comprar y vender</h3>
+        <details class="qa"><summary>¿Cómo es el proceso de compra?</summary><div class="qa-r"><p><strong>1.</strong> Visitás la propiedad. <strong>2.</strong> Hacés tu oferta con una reserva, en dólares billetes y en efectivo, que queda sujeta a la aceptación del propietario. <strong>3.</strong> El propietario tiene 7 días hábiles para responder. <strong>4.</strong> Si acepta, se acuerda el refuerzo de la reserva. <strong>5.</strong> Se firma la escritura dentro de los 60 días corridos, ante el escribano que designe el comprador.</p><p>La información es orientativa: rige el contrato de reserva. Más detalle en <a href="#comprar">Condiciones de compra</a>.</p></div></details>
+        <details class="qa"><summary>¿Cuánto cobran de honorarios?</summary><div class="qa-r"><p>Los honorarios los consultás con el equipo, así te damos el dato exacto de tu operación, sea que alquiles, compres o vendas.</p></div></details>
+        <details class="qa"><summary>¿Cómo funciona la reserva y qué pasa si el propietario no acepta?</summary><div class="qa-r"><p>La reserva se entrega en <strong>dólares billetes, en efectivo</strong>, y la oferta queda sujeta a la aceptación del propietario. Los montos quedan en guarda del corredor y se descuentan del precio.</p><p>El propietario tiene 7 días hábiles para responder. Si no acepta, la reserva se devuelve de inmediato, sin cargo ni intereses. El refuerzo de la reserva se acuerda en cada caso: consultalo con el equipo.</p></div></details>
+        <details class="qa"><summary>¿Cuánto tarda la escritura y quién elige el escribano?</summary><div class="qa-r"><p>La escritura se firma dentro de los <strong>60 días corridos</strong> desde la aceptación de la reserva, ante el <strong>escribano que designe el comprador</strong>. El lugar de la firma lo define el vendedor, dentro de la jurisdicción de ese escribano.</p><p>Los gastos y honorarios de la escrituración se soportan según los usos y costumbres y lo que marca la ley. El impuesto cedular, si corresponde, lo paga el vendedor.</p></div></details>
+        <details class="qa"><summary>¿Aceptan crédito hipotecario, permuta o financiación?</summary><div class="qa-r"><p>Depende de cada operación. Consultalo con el equipo.</p></div></details>
+        <details class="qa"><summary>¿Cómo hago para vender mi propiedad?</summary><div class="qa-r"><p>El primer paso es la <a href="/#formulario">tasación</a>, sin cargo y en 24 hs. Después se firma una autorización de venta exclusiva (rige por 120 días corridos) y nos ocupamos de la publicación, las visitas, la reserva y el boleto de compraventa. Los honorarios los consultás con el equipo.</p></div></details>
+<h3 class="faq-grupo">Visitas y tasaciones</h3>
+        <details class="qa"><summary>¿Cómo coordino una visita?</summary><div class="qa-r"><p>Elegí la propiedad, el día en el calendario y los horarios en que podés. Cada visita dura 15 minutos (los locales y las propiedades en venta, 30). Se abre WhatsApp con tu pedido ya escrito y el asesor te confirma o te propone otro horario.</p><p>No es una reserva automática. Podés hacerlo desde la ficha de cada propiedad, en <a href="/propiedades/">Propiedades</a>.</p></div></details>
+        <details class="qa"><summary>¿En qué horario atienden?</summary><div class="qa-r"><p>Atendemos de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h. Fuera de ese horario podés dejar tu consulta por WhatsApp y te respondemos apenas retomamos la atención.</p></div></details>
+        <details class="qa"><summary>¿Cuánto cuesta una tasación y cuánto tarda?</summary><div class="qa-r"><p>La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.</p><p>Completá el formulario en <a href="/#formulario">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.</p></div></details>
+        <details class="qa"><summary>¿Qué servicios tienen para propietarios?</summary><div class="qa-r"><p>Análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu unidad al tope del ranking de los portales.</p><p>Más información en <a href="/#agregamos-valor">Agregamos valor a tu inmueble</a>.</p></div></details>
+</div>
+</div>
+</div></section>
+<div class="rcc-ctawrap"><div class="rcc-c"><div class="rcc-cta">
+  <div><h2>¿Querés ver propiedades?</h2><p>Mirá las que tenemos hoy y coordiná la visita desde cada ficha.</p></div>
+  <div class="rcc-acts"><a class="rcc-btn rcc-wa" href="/propiedades/?op=alquiler">Propiedades en alquiler</a><a class="rcc-btn rcc-line" href="/propiedades/?op=venta">Propiedades en venta</a></div>
+</div></div></div>
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="nina" aria-label="Hablar con Nina bot: abrir el chat con la asistente virtual de ROMÁN CIFRE Propiedades">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.2 2.4 4.3 4.8 5.2l1.3-1.3-1.9-1-.8.6a4 4 0 0 1-1.7-1.7l.6-.8-1-1.9L9 9.2z" fill="currentColor" stroke="none"/></svg>
+  <span class="fab-txt">Hablar con Nina bot</span>
+</button>
+<section class="nina" id="nina" role="dialog" aria-label="Chat con Nina, asistente virtual de ROMÁN CIFRE Propiedades" hidden>
+  <header class="nina-head"><img src="https://romancifrepropiedades-sketch.github.io/propiedades-romancifre/condiciones/favicon.png" alt="" width="40" height="40"><div><strong>Nina</strong><span>Asistente virtual de ROMÁN CIFRE</span></div><button type="button" class="nina-x" id="nina-x" aria-label="Cerrar el chat">×</button></header>
+  <div class="nina-msgs" id="nina-msgs" aria-live="polite"></div>
+  <div class="nina-chips" id="nina-chips"></div>
+  <form class="nina-form" id="nina-form" autocomplete="off"><input id="nina-in" type="text" maxlength="200" placeholder="Escribí tu pregunta…" aria-label="Escribí tu pregunta para Nina"><button type="submit" aria-label="Enviar pregunta">➤</button></form>
+  <a class="nina-wa" id="nina-wa" href="https://wa.me/5491162508286?text=Hola%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Hablar por WhatsApp con el equipo</a>
+</section>
+</div>
+<script>
+(function(){
+  var raiz = document.getElementById('rc-cond'); if (!raiz) return;
+  // --- Pestañas de condiciones ---
+  var tabs = [].slice.call(raiz.querySelectorAll('.rcc-tab')), paneles = [].slice.call(raiz.querySelectorAll('.rcc-panel'));
+  var ALIAS = {alquiler:'alquiler', vivienda:'alquiler', local:'local', comprar:'comprar', compra:'comprar', vender:'vender', venta:'vender'};
+  function mostrar(id, foco){
+    tabs.forEach(function(t){ var on = t.id === 'tab-' + id; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on && foco) t.focus(); });
+    paneles.forEach(function(p){ p.hidden = p.id !== 'panel-' + id; });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ mostrar(t.id.slice(4)); try { history.replaceState(null, '', '#' + t.id.slice(4)); } catch (e) {} });
+    t.addEventListener('keydown', function(e){
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : -1; if (n < 0) return;
+      e.preventDefault(); mostrar(tabs[(n + tabs.length) % tabs.length].id.slice(4), true);
+    });
+  });
+  function desdeHash(){
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    if (h === 'preguntas') return;
+    mostrar(ALIAS[h] || 'alquiler');
+    if (ALIAS[h]) { var s = document.getElementById('condiciones'); if (s && s.scrollIntoView) setTimeout(function(){ s.scrollIntoView(); }, 60); }
+  }
+  window.addEventListener('hashchange', desdeHash); desdeHash();
+
+  // --- Nina: asistente virtual con respuestas predefinidas. Funciona en el navegador: no envía ni guarda lo que se escribe. ---
+  (function(){
+    var panel = document.getElementById('nina'), fab = document.getElementById('fab');
+    if (!panel || !fab) return;
+    var msgs = document.getElementById('nina-msgs'), chips = document.getElementById('nina-chips'),
+        form = document.getElementById('nina-form'), inp = document.getElementById('nina-in');
+    var NUM = '5491162508286';
+    var PANEL_URL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec';
+    var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    var HOR = {1:[600,1080], 2:[600,1080], 3:[600,1080], 4:[600,1080], 5:[600,1080], 6:[600,780]};   // minutos desde las 00:00
+    // Sin atención: 24 al 26 de diciembre y 31 de diciembre al 2 de enero (retoman el 28/12 y el 4/1)
+    var CIERRES = [[Date.parse('2026-12-24T00:00:00-03:00'), Date.parse('2026-12-27T00:00:00-03:00')], [Date.parse('2026-12-31T00:00:00-03:00'), Date.parse('2027-01-03T00:00:00-03:00')]];
+    function cerrado(ts){ for (var i = 0; i < CIERRES.length; i++) if (ts >= CIERRES[i][0] && ts < CIERRES[i][1]) return true; return false; }
+    function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b(q|k)\b/g, 'que').replace(/\bkiero\b/g, 'quiero').replace(/\b(xq|pq)\b/g, 'porque'); }
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function waLink(texto){ return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto); }
+
+    // --- Horario de atención (hora de Argentina, sin horario de verano) ---
+    function atendiendo(ts){
+      var d = new Date(ts - 3 * 3600000), h = HOR[d.getUTCDay()];
+      if (!h || cerrado(ts)) return false;
+      var m = d.getUTCHours() * 60 + d.getUTCMinutes();
+      return m >= h[0] && m < h[1];
+    }
+    function proximaApertura(ts){
+      var base = new Date(ts - 3 * 3600000); base.setUTCHours(0, 0, 0, 0);
+      for (var i = 0; i <= 14; i++) {
+        var dia = base.getTime() + i * 86400000, h = HOR[new Date(dia).getUTCDay()];
+        if (!h) continue;
+        var abre = dia + h[0] * 60000 + 3 * 3600000;
+        if (abre <= ts || cerrado(abre)) continue;
+        return abre;
+      }
+      return null;
+    }
+    function cuando(abre, ts){
+      var f = new Date(abre - 3 * 3600000), hoy = new Date(ts - 3 * 3600000);
+      var dif = Math.round((Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), f.getUTCDate()) - Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate())) / 86400000);
+      var hora = pad(f.getUTCHours()) + ':' + pad(f.getUTCMinutes());
+      if (dif === 0) return 'hoy a las ' + hora;
+      if (dif === 1) return 'mañana a las ' + hora;
+      return 'el ' + DIAS[f.getUTCDay()] + ' ' + f.getUTCDate() + '/' + (f.getUTCMonth() + 1) + ' a las ' + hora;
+    }
+    function estado(){
+      var ts = Date.now();
+      if (atendiendo(ts)) return 'Estamos atendiendo ahora.';
+      var a = proximaApertura(ts);
+      return 'Ahora estamos fuera de horario' + (a ? ': retomamos ' + cuando(a, ts) + '.' : '.');
+    }
+
+    // --- Temas y respuestas (mismo contenido que las preguntas frecuentes) ---
+    var TEMAS = [
+      {id:'requisitos', chip:'Requisitos', kw:['requisito|3','requisitos|3','piden|3','papeles|2','documentacion|2','necesito|1','condiciones|2','como alquilar|3','alquilar una vivienda|3','que piden|4','que necesito|4','necesito para alquilar|4','que papeles|4','que llevo|3','que tengo que llevar|4','proceso|3','pasos|3','como es el proceso|4','que se necesita|4','que hace falta|4'],
+       r:[{p:'Para alquilar una <strong>vivienda</strong>: garantía propietaria de CABA o seguro de caución, comprobante de ingresos, 1 mes de depósito y 1 mes de adelanto. El depósito se abona en efectivo, en billetes de dólar, al momento de la firma.'},{p:'Las condiciones pueden variar según la propiedad. Mirá el detalle en <a href="#alquiler">Condiciones de alquiler</a>.'}]},
+      {id:'garantias', chip:'Garantías', kw:['garantia|3','garantias|3','caucion|3','finaer|3','seguro de caucion|3','seguro|1','propietaria|1','inhibicion|3','dominio|2','informe|1','informes|1','fiador|2','garante|3','garantes|3','sin garante|4','sin garantia|4','provincia|2','familiar|2'],
+       r:[{p:'Aceptamos garantía propietaria de CABA, o seguro de caución a través de <strong>FINAER</strong> o <strong>Garantía Ya</strong>.'},{p:'Si elegís el seguro de caución, la preaprobación la gestionás vos como futuro inquilino. Si la garantía es propietaria, el inquilino abona los pedidos de informes de dominio e inhibición.'}]},
+      {id:'costos', chip:'Cuánto pagar para ingresar', kw:['pagar|3','pago|2','ingresar|2','adelanto|3','deposito|3','honorarios|3','comision|3','costo|2','costos|2','efectivo|2','dolares|2','dolar|2','billete|2','billetes|2','firma|1','cuanto necesito|3','gastos|3','gasto|3','que gastos|4','cuanto hay que pagar|4','entrar|2','cobran|2'],
+       r:[{p:'<strong>Vivienda:</strong> 1 mes de adelanto y 1 mes de depósito, equivalente al valor de un mes de alquiler.'},{p:'<strong>Local comercial:</strong> 1 mes de adelanto y 1 mes de depósito. El alquiler es + IVA.'},{p:'<strong>Honorarios:</strong> consultalos con el equipo, así te dan el dato exacto de tu caso.'},{p:'El valor publicado es el del alquiler mensual y a eso se suman las expensas de cada unidad. En los locales, el alquiler es además + IVA.'},{p:'El depósito se abona siempre en efectivo, en billetes de dólar, al momento de la firma. Con garantía propietaria, también se abonan los pedidos de informes de dominio e inhibición.'}]},
+      {id:'contrato', chip:'Contrato y actualización', kw:['contrato|3','duracion|3','dura|2','actualiza|3','actualizacion|3','ipc|3','aumento|3','aumenta|3','ajuste|3','trimestral|3','anos|1'],
+       r:[{p:'<strong>Vivienda:</strong> contrato por 2 años. <strong>Local comercial:</strong> 3 años.'},{p:'En ambos casos el alquiler se actualiza cada tres meses según el IPC (Índice de Precios al Consumidor).'}]},
+      {id:'ingresos', chip:'Cómo demostrar ingresos', kw:['ingresos|3','ingreso|2','recibo|5','recibos|5','sueldo|3','independiente|3','monotributo|3','monotributista|3','certificacion|3','contador|3','dependencia|2','tres veces|3','3 veces|3','sociedad|2','srl|2','autonomo|3','autonoma|3','autonomos|3','en negro|4','informal|3','relacion de dependencia|4','cuanto tengo que ganar|5','ganar|3','gano|3'],
+       r:[{p:'<strong>Vivienda:</strong> con los últimos 3 recibos de sueldo, que acrediten tus ingresos. Si sos trabajador independiente, con una certificación de ingresos.'},{p:'<strong>Local comercial:</strong> con ingresos comprobables. Si sos monotributista, independiente o una sociedad (por ejemplo, una SRL), con una certificación de ingresos emitida por contador público.'}]},
+      {id:'mascotas', chip:'Mascotas', kw:['mascota|3','mascotas|3','perro|3','perros|3','gato|3','gatos|3','animal|2','animales|2'],
+       r:[{p:'En las viviendas no se aceptan mascotas.'}]},
+      {id:'local', chip:'Alquilar un local', kw:['local|3','locales|3','comercial|3','comercio|3','negocio|3','rubro|3','iva|2'],
+       r:[{p:'Para <strong>locales comerciales</strong>: contrato por 3 años, actualización trimestral por IPC, garantía propietaria o seguro de caución, 1 mes de depósito (en efectivo, en billetes de dólar, al firmar) y 1 mes de adelanto.'},{p:'El alquiler es + IVA y los honorarios los consultás con el equipo. Si sos monotributista, independiente o sociedad, se pide certificación de ingresos de contador público. Detalle en <a href="#alquiler">Condiciones de alquiler</a>.'}]},
+      {id:'comprar', chip:'Quiero comprar', kw:['comprar|4','compra|4','quiero comprar|6','como comprar|6','proceso de compra|6','comprar una propiedad|6','compro|4','comprador|4','comprarme|5','compraventa|4','boleto|3'],
+       r:[{p:'Para comprar: <strong>1.</strong> visitás la propiedad; <strong>2.</strong> hacés tu oferta con una reserva, en dólares billetes y en efectivo, sujeta a la aceptación del propietario; <strong>3.</strong> el propietario tiene 7 días hábiles para responder; <strong>4.</strong> si acepta, se acuerda el refuerzo de la reserva; <strong>5.</strong> se firma la escritura dentro de los 60 días corridos, ante el escribano que designe el comprador.'},{p:'Es orientativo: rige el contrato de reserva. Mirá el detalle en <a href="#alquiler">Condiciones de alquiler y de compra</a> y las propiedades en venta en el mapa de <a href="/propiedades/">Propiedades</a>.'},{a:['Consultar por WhatsApp', waLink('Hola, quería consultar por la compra de una propiedad.')]}]},
+      {id:'reserva', chip:null, kw:['reserva|4','reservar|4','sena|4','refuerzo|4','guarda|2','no acepta|4','devuelve|3','devuelven|3'],
+       r:[{p:'La reserva se entrega en <strong>dólares billetes, en efectivo</strong>, y la oferta queda sujeta a la aceptación del propietario. Los montos quedan en guarda del corredor y se descuentan del precio.'},{p:'El propietario tiene 7 días hábiles para responder. Si no acepta, la reserva se devuelve de inmediato, sin cargo ni intereses.'},{p:'El refuerzo de la reserva se acuerda en cada caso. Para el detalle de tu operación, consultá con el equipo.'},{a:['Consultar por WhatsApp', waLink('Hola, quería consultar por la reserva de una propiedad.')]}]},
+      {id:'escritura', chip:null, kw:['escritura|4','escribano|4','escriturar|4','escrituracion|4','gastos de escrituracion|6','sellos|3','cedular|4','posesion|3','60 dias|4'],
+       r:[{p:'La escritura se firma dentro de los <strong>60 días corridos</strong> desde la aceptación de la reserva, ante el <strong>escribano que designe el comprador</strong>. El lugar de la firma lo define el vendedor, dentro de la jurisdicción de ese escribano.'},{p:'Los gastos y honorarios de la escrituración se soportan según los usos y costumbres y lo que marca la ley. El impuesto cedular, si corresponde, lo paga el vendedor.'},{p:'La propiedad se entrega desocupada, con títulos perfectos, libre de deuda y con impuestos y expensas al día.'}]},
+      {id:'financiacion', chip:null, kw:['hipotecario|4','hipoteca|4','credito|4','creditos|4','permuta|4','permutar|4','financiacion|4','financiar|4','financiado|4','cuotas|3'],
+       r:[{p:'Depende de cada operación. Consultalo con el equipo, así te confirman las opciones de la propiedad que te interesa.'},{a:['Consultar por WhatsApp', waLink('Hola, quería consultar por financiación o crédito hipotecario.')]}]},
+      {id:'vender', chip:'Quiero vender', kw:['vender|4','vendo|4','vender mi|5','quiero vender|6','poner en venta|6','autorizacion de venta|6','exclusiva|4','exclusividad|4','vendemos|4'],
+       r:[{p:'Para vender tu propiedad, el primer paso es la <strong>tasación, sin cargo y en 24 hs</strong>, con informe firmado por un matriculado. Pedila en <a href="/#formulario">Tasá tu propiedad</a>.'},{p:'Después se firma una autorización de venta exclusiva (rige por 120 días corridos) y nos ocupamos de la publicación, las visitas, la reserva y el boleto de compraventa. Los honorarios los consultás con el equipo.'}]},
+      {id:'honorarios', chip:null, kw:['honorarios|4','comision|4','comisiones|4','cuanto cobran|5','cobran|3','porcentaje|3'],
+       r:[{p:'Los honorarios los consultás con el equipo, así te dan el dato exacto de tu operación, sea que alquiles, compres o vendas.'},{p:'Escribinos por WhatsApp y te respondemos a la brevedad.'},{a:['Consultar por WhatsApp', waLink('Hola, quería consultar por los honorarios.')]}]},
+      {id:'visitas', chip:'Coordinar una visita', kw:['visita|3','visitas|3','visitar|3','conocer|3','coordinar|3','agendar|3','turno|3','cita|2','recorrer|2','ir a ver|3','quiero ver|3','conocer la propiedad|4','ver la propiedad|4','ver un departamento|4','ver el departamento|4','puedo ir a ver|4'],
+       r:[{p:'Elegí la propiedad, el día en el calendario y los horarios en que podés. Cada visita dura 15 minutos (los locales y las propiedades en venta, 30). Se abre WhatsApp con tu pedido ya escrito y el asesor te confirma o te propone otro horario.'},{p:'No es una reserva automática. Lo hacés desde la ficha de cada propiedad, en <a href="/propiedades/">Propiedades</a>.'}]},
+      {id:'tasacion', chip:'Tasación', kw:['tasacion|3','tasar|3','tasarme|3','valuacion|3','valuar|3','cuanto vale|3','cuanto sale mi|3','vender mi|4','matriculado|3','informe profesional|3','tasan|3','tasaciones|3','vender|3','vendo|3','cuanto puedo pedir|5','cuanto pedir|4','gratis|2','sin cargo|3','cuanto vale mi|4'],
+       r:[{p:'La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.'},{p:'Completá el formulario en <a href="/#formulario">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.'}]},
+      {id:'servicios', chip:'Servicios para propietarios', kw:['servicios|3','servicio|2','propietario|3','propietarios|3','publicar|3','fotografia|3','fotos|2','360|3','tour|3','matterport|3','ricoh|3','publicidad|3','arquitecto|3','escribania|3','big data|3','market|2','puesta en valor|3','mi propiedad|4','mi departamento|3','mi casa|3','mi inmueble|4','mi local|3','alquilar mi|4','publican|3','publicacion|2','como publican|4','tengo una propiedad|4','soy propietario|4','soy propietaria|4'],
+       r:[{p:'Para propietarios: análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu unidad al tope del ranking de los portales.'},{p:'Más en <a href="/#agregamos-valor">Agregamos valor a tu inmueble</a>.'}]},
+      {id:'gastos', chip:null, kw:['abl|4','expensas|3','expensa|2','impuestos|3','impuesto inmobiliario|6','inmobiliario|3','expensas ordinarias|5','expensas extraordinarias|5','ordinarias|3','extraordinarias|3','quien paga las expensas|7','quien paga el abl|7','quien paga la luz|7','quien paga el gas|7','quien paga los impuestos|7','quien paga los servicios|7','luz y gas|5','servicio de luz|5','servicios de luz|5','paga la luz|5','pago de luz|5','a cargo del inquilino|6','a cargo del propietario|6','paga el inquilino|6','paga el propietario|6','paga la inquilina|6','servicios paga|6'],
+       r:[{p:'El inquilino tiene a su cargo el pago de las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios de luz y gas.'},{p:'El propietario se hace cargo de las expensas extraordinarias y de los gastos que legalmente le correspondan.'},{p:'Todas estas condiciones quedan detalladas en el contrato de locación. El monto de las expensas depende de cada propiedad: si querés saber el de una, decime cuál.'}]},
+      {id:'temporario', chip:null, kw:['temporario|5','temporarios|5','temporal|5','temporales|5','temporada|4','por dia|4','por semana|4','por noche|4','corto plazo|5','alquiler temporario|6','alquiler temporal|6','airbnb|4','vacaciones|3'],
+       r:[{p:'No tenemos alquileres temporales. Trabajamos con contratos de alquiler de vivienda por 2 años y de local comercial por 3 años.'}]},
+      {id:'reformas', chip:null, kw:['pintar|4','pintura|4','pintarlo|4','pintarla|4','pintado|3','reforma|4','reformas|4','modificar|3','modificaciones|4','hacer cambios|5','hacer arreglos|5','hacer obras|5','puedo arreglar|4','mejoras|3','obra|2','cambiar la cocina|5','cambiar el piso|5'],
+       r:[{p:'Sí, se pueden hacer trabajos de pintura o arreglos en el departamento, siempre que cuentes antes con la autorización del propietario.'},{p:'Cualquier modificación se acuerda antes de realizarla, especialmente si implica cambios en las instalaciones o en las características del inmueble.'}]},
+      {id:'negociable', chip:null, kw:['negociable|6','negociables|6','negociar|6','negociacion|5','rebaja|5','rebajan|5','descuento|5','mejor precio|6','bajan el precio|7','bajar el precio|7','pueden bajar|6','regatear|6','contraoferta|6','ofertar|5','oferta|3','hacer una oferta|7','hacer una propuesta|7','propuesta|2'],
+       r:[{p:'El valor publicado lo define el propietario de cada propiedad. Si querés hacer una propuesta, escribinos: lo consultamos con el propietario y te confirmamos. En una compra, las ofertas se presentan con una reserva, que queda sujeta a la aceptación del propietario.'},{a:['Consultar por WhatsApp', waLink('Hola, quería consultar si el precio es negociable.')]}]},
+      {id:'derivar', chip:null, kw:['rescindir|5','rescision|5','rescindo|5','romper el contrato|6','estudiantes|4','extranjeros|4','extranjero|4','comision a propietarios|8','honorarios a propietarios|8','cobran a propietarios|8','comision al propietario|8','reparaciones|4','arreglos|3','sublocar|5','subalquilar|5','renovar|4','renovacion|4','prorroga|4'],
+       r:[]},
+      {id:'propiedades', chip:'Propiedades', kw:['propiedades|3','propiedad|2','disponible|3','disponibles|3','departamento|2','departamentos|2','depto|2','deptos|2','alquileres|2','venta|2','en venta|3','a la venta|3','tienen|1','lista|1','precio|2','precios|2','dormitorio|2','dormitorios|2','ambientes|2','que hay|3','oficina|1'],
+       r:[{p:'Mirá todas las propiedades en <a href="/propiedades/?op=alquiler">alquiler</a> y en <a href="/propiedades/?op=venta">venta</a>: podés filtrar por zona, ambientes y precio, y coordinar la visita desde cada ficha.'},{p:'El alquiler publicado es mensual y se le suman las expensas de cada unidad (en los locales, también el IVA); las ventas están en dólares.'}]},
+      {id:'horarios', chip:'Horarios de atención', kw:['horario|3','horarios|3','atienden|3','atencion|3','atender|2','abren|3','abierto|3','cerrado|3','feriado|3','fin de semana|3','sabado|2','domingo|2','que hora|3'],
+       r:function(){ var ts = Date.now(), a = proximaApertura(ts); return [{p:'Atendemos de <strong>lunes a viernes de 10 a 18 h</strong> y <strong>sábados de 10 a 13 h</strong>.'},{p: atendiendo(ts) ? 'Ahora estamos atendiendo: podés escribirnos por WhatsApp.' : 'Ahora estamos fuera de horario' + (a ? ': retomamos ' + cuando(a, ts) + '.' : '.') + ' Podés dejar tu consulta por WhatsApp y te respondemos apenas volvamos.'},{p:'Por las fiestas no hay atención el 24, 25 y 26 de diciembre, ni el 31 de diciembre, 1 y 2 de enero.'}]; }},
+      {id:'sucursales', chip:'Sucursales', kw:['sucursal|3','sucursales|3','direccion|3','donde estan|3','ubicacion|3','belgrano|2','colegiales|3','como llegar|3','mapa|2','oficinas|2','donde queda|4','queda|2','como llego|4','llego|3','inmobiliaria|1'],
+       r:[{p:'<strong>Sucursal Belgrano:</strong> Av. Olazábal 2690.<br><strong>Sucursal Colegiales:</strong> Ciudad de la Paz 1384.'},{p:'Mirá el mapa y cómo llegar en la <a href="/">página de inicio</a>.'}]},
+      {id:'privacidad', chip:'Mis datos', kw:['privacidad|3','datos|2','personales|3','informacion personal|3'],
+       r:[{p:'Usamos tus datos solo para responder tu consulta y coordinar la visita o la tasación. Este chat no guarda lo que escribís: solo le llega a nuestro equipo si vos tocás «Que me contacte el equipo» y aceptás enviar tus datos.'}]},
+      {id:'contacto', chip:'Contacto', kw:['contacto|3','mail|3','correo|3','email|3','instagram|3','telefono|3','celular|2','llamar|3','numero|2'],
+       r:[{p:'Podés escribirnos por WhatsApp, o buscar el contacto de cada asesor en <a href="/equipo/">Equipo</a>. También estamos en <a href="https://www.instagram.com/romancifrepropiedades/" target="_blank" rel="noopener">Instagram</a>.'}]},
+      {id:'humano', chip:null, kw:['persona|3','humano|3','asesora|3','asesor|3','equipo|2','hablar con|3','atienda|2','agente|3','alguien|2','hablar|2'],
+       r:function(){ return [{p:'Claro. ' + estado() + ' Podés escribirnos directamente por WhatsApp:'},{a:['Hablar por WhatsApp', waLink('Hola, quiero hablar con una persona del equipo.')]},{p:'O dejame tus datos y te escribimos nosotros:'},{bt:[['Que me contacte el equipo', pedirContacto]]}]; }},
+      {id:'contactame', chip:null, kw:['contacten|4','contacte|4','contactenme|4','contactame|4','me contacten|5','me llamen|5','llamen|3','llamame|3','que me llamen|5','me escriban|5','escriban|3','dejar mis datos|5','dejo mis datos|5','dejar mi telefono|5','dejar mi numero|5'],
+       r:function(){ return [{p:'Con gusto: dejame tu nombre y celular y le paso tu consulta al equipo, con lo que hablamos.'},{bt:[['Dejar mis datos', mostrarContacto]]}]; }},
+      {id:'saludo', chip:null, kw:['hola|3','buenas|3','buen dia|3','buenos dias|3','buenas tardes|3','buenas noches|3','hey|2'],
+       r:function(){ return [{p:'¡Hola! Soy Nina, la asistente virtual de ROMÁN CIFRE Propiedades. ' + estado() + ' Elegí un tema o escribime tu pregunta.'}]; }},
+      {id:'gracias', chip:null, kw:['gracias|3','genial|2','perfecto|2','excelente|2','buenisimo|2','listo|1'],
+       r:[{p:'¡De nada! Si necesitás algo más, estoy acá. Y si querés hablar con una persona, escribinos por WhatsApp.'}]}
+    ];
+    var PRINCIPALES = ['requisitos','costos','comprar','vender','propiedades','horarios'];
+    function tema(id){ for (var i = 0; i < TEMAS.length; i++) if (TEMAS[i].id === id) return TEMAS[i]; }
+
+    // ¿Difieren en una sola letra (de más, de menos o cambiada)? Sirve para errores de tipeo: "requicitos", "depocito".
+    function distancia1(a, b){
+      if (Math.abs(a.length - b.length) > 1) return false;
+      var i = 0; while (i < a.length && i < b.length && a.charAt(i) === b.charAt(i)) i++;
+      if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+      return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+    }
+    function parecida(a, b){
+      if (distancia1(a, b)) return true;
+      if (a.length !== b.length) return false;
+      var i = 0; while (i < a.length && a.charAt(i) === b.charAt(i)) i++;
+      return i < a.length - 1 && a.charAt(i) === b.charAt(i + 1) && a.charAt(i + 1) === b.charAt(i) && a.slice(i + 2) === b.slice(i + 2);
+    }
+    var NOFUZZY = ['cuantos','cuantas','cuanto','cuales','donde','quien','quienes'];
+    function puntuarLista(tx, lista, minimo){
+      var tokens = tx.split(' '), mejor = null, puntos = 0;
+      lista.forEach(function(tm){
+        var frases = 0, porPalabra = {};
+        tm.kw.forEach(function(k){
+          var pr = k.split('|'), w = +pr[1] || 1, kw = pr[0];
+          if (kw.indexOf(' ') > -1) { if (tx.indexOf(kw) > -1) frases += w + 1; return; }
+          for (var i = 0; i < tokens.length; i++) {
+            var tk = tokens[i];
+            if (tk === kw || (tk.length >= 5 && kw.length >= 5 && (tk.indexOf(kw) === 0 || kw.indexOf(tk) === 0)) || (tk.length >= 6 && kw.length >= 6 && NOFUZZY.indexOf(tk) < 0 && parecida(tk, kw))) {
+              if (!porPalabra[i] || porPalabra[i] < w) porPalabra[i] = w;
+              break;
+            }
+          }
+        });
+        var s = frases; for (var q in porPalabra) s += porPalabra[q];
+        if (s > puntos) { puntos = s; mejor = tm; }
+      });
+      return puntos >= minimo ? mejor : null;
+    }
+
+    // --- Conversación ---
+    var hist = [], enviado = false;   // vive solo en esta pestaña; se envía únicamente si la persona lo pide
+    function bloques(arr){
+      var d = document.createElement('div');
+      arr.forEach(function(b){
+        if (b.p) { var p = document.createElement('p'); p.innerHTML = b.p; d.appendChild(p); }
+        else if (b.ul) { var u = document.createElement('ul'); b.ul.forEach(function(h){ var li = document.createElement('li'); li.innerHTML = h; u.appendChild(li); }); d.appendChild(u); }
+        else if (b.bt) { b.bt.forEach(function(x){ var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'nina-btn alt'; bb.textContent = x[0]; bb.addEventListener('click', x[1]); d.appendChild(bb); }); }
+        else if (b.a) { var a = document.createElement('a'); a.className = 'nina-btn'; a.href = b.a[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = b.a[0]; d.appendChild(a); }
+      });
+      return d;
+    }
+    function textoPlano(el){
+      var c = el.cloneNode(true);
+      [].forEach.call(c.querySelectorAll('p,li,button'), function(e){ e.appendChild(document.createTextNode(' ')); });
+      [].forEach.call(c.querySelectorAll('br'), function(e){ e.parentNode.replaceChild(document.createTextNode(' '), e); });
+      return String(c.textContent).replace(/\s+/g, ' ').trim();
+    }
+    function agregar(clase, contenido){
+      var m = document.createElement('div'); m.className = 'nm ' + clase;
+      if (typeof contenido === 'string') m.textContent = contenido; else m.appendChild(contenido);
+      if (clase.indexOf('nm-esc') < 0 && clase.indexOf('nm-nohist') < 0) hist.push({yo: clase.split(' ')[0] === 'yo', t: textoPlano(m).slice(0, 500)});
+      msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m;
+    }
+    function responderConTema(tm){
+      pintarChips();
+      var r = typeof tm.r === 'function' ? tm.r() : tm.r;
+      return Promise.resolve(r).then(function(arr){ agregar('bot', bloques(arr)); });
+    }
+    var RE_INSULTO = /\b(put[oa]s?|putit[oa]s?|hdp|lpm|ctm|hij[oa] de put\w*|la put\w*|concha\w*|conchetumare|forr[oa]\w*|pelotud\w*|boludo\w*|boluda\w*|idiot\w*|imbecil\w*|estupid\w*|tarad[oa]s?|inutil\w*|basura|mierda|mogolic\w*|retrasad[oa]s?|sorete|pij[ao]s?|verga|garch[ao]s?|trolo\w*)\b/;
+    function respuestaInsulto(){
+      agregar('bot nm-nohist', bloques([{p: 'No puedo responder mensajes con insultos. Si tenés una consulta sobre alquileres, compras, visitas o tasaciones, escribila y te ayudo.'}]));
+    }
+    function sinRespuesta(pregunta){
+      agregar('bot', bloques([
+        {p: 'Eso no lo sé. Te recomiendo consultarlo con nuestro equipo: escribinos por WhatsApp y nos llega tu pregunta.'},
+        {a: ['Preguntar por WhatsApp', waLink('Hola, le pregunté a Nina: "' + pregunta + '" y no tenía la respuesta.')]},
+        {bt: [['Que me contacte el equipo', pedirContacto]]}
+      ]));
+    }
+    function pintarChips(){
+      chips.innerHTML = '';
+      PRINCIPALES.forEach(function(id){
+        var tm = tema(id), b = document.createElement('button'); b.type = 'button'; b.textContent = tm.chip;
+        b.addEventListener('click', function(){ preguntar(tm.chip, tm); });
+        chips.appendChild(b);
+      });
+      var c = document.createElement('button'); c.type = 'button'; c.textContent = 'Que me contacte el equipo'; c.addEventListener('click', pedirContacto); chips.appendChild(c);
+    }
+    function procesar(texto, forzado){
+      if (!forzado && RE_INSULTO.test(norm(texto))) return respuestaInsulto();
+      if (forzado) return responderConTema(forzado);
+      var tx = norm(texto), tm = puntuarLista(tx, TEMAS, 2);
+      // Quien pide condiciones de un local va al tema del local
+      if (tm && /\b(local|locales)\b/.test(tx) && !/\b(sucursal|sucursales)\b/.test(tx) && ['requisitos','costos','contrato','ingresos'].indexOf(tm.id) > -1) tm = tema('local');
+      // Un propietario que quiere vender o tasar no busca propiedades
+      if (tm && tm.id === 'propiedades' && /\b(vender|vendo|vendemos|tasar|tasarme|tasacion|alquilar mi|poner en alquiler|publicar mi)\b/.test(tx)) tm = tema('servicios') || tm;
+      if (tm && tm.id === 'derivar') return sinRespuesta(texto);
+      if (tm) return responderConTema(tm);
+      sinRespuesta(texto);
+    }
+    function preguntar(texto, forzado){
+      agregar(!forzado && RE_INSULTO.test(norm(texto)) ? 'yo nm-nohist' : 'yo', texto);
+      var espera = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
+      var escribiendo = agregar('bot nm-esc', 'Nina está escribiendo…');
+      setTimeout(function(){ escribiendo.remove(); procesar(texto, forzado); }, espera);
+    }
+
+    // --- "Que me contacte el equipo": deja nombre y celular; la conversación llega al panel solo si la persona acepta ---
+    function transcripcion(){ var s = hist.map(function(h){ return (h.yo ? 'Persona: ' : 'Nina: ') + h.t; }).join('\n'); return s.length > 3500 ? '…' + s.slice(-3500) : s; }
+    function preguntasPersona(){ return hist.filter(function(h){ return h.yo; }).map(function(h){ return h.t; }).join(' / ').slice(0, 350); }
+    function enviarPanel(asunto, datos){
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+      return fetch(PANEL_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({asunto: asunto, datos: datos, asesor: 'ariel'}), signal: ctrl ? ctrl.signal : undefined})
+        .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(d){ return {ok: r.ok && d.ok === true}; }); })
+        .catch(function(){ clearTimeout(corte); return {ok: false}; });
+    }
+    function mostrarContacto(){
+      if (enviado) { agregar('bot', bloques([{p: 'Ya le llegó tu consulta a nuestro equipo: te vamos a escribir por WhatsApp.'}])); return; }
+      var d = document.createElement('div'); d.className = 'nina-lead';
+      d.innerHTML = '<p>Dejame tus datos y le paso tu consulta a nuestro equipo con lo que hablamos, así te escribimos directamente.</p>' +
+        '<label>Nombre<input type="text" name="n" autocomplete="name" maxlength="80"></label>' +
+        '<label>Celular (con característica)<input type="tel" name="c" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="11 1234 5678"></label>' +
+        '<label class="chk"><input type="checkbox" name="ok"><span>Acepto que ROMÁN CIFRE Propiedades reciba mis datos y esta conversación para contactarme. Los usamos solo para responder tu consulta.</span></label>' +
+        '<p class="lead-err" role="alert" hidden></p><button type="button" class="nina-btn alt lead-go">Enviar al equipo</button>';
+      agregar('bot nm-nohist', d);
+      var go = d.querySelector('.lead-go'), err = d.querySelector('.lead-err');
+      function falla(tx){ err.textContent = tx; err.hidden = false; msgs.scrollTop = msgs.scrollHeight; }
+      go.addEventListener('click', function(){
+        var n = d.querySelector('[name=n]').value.trim(), c = d.querySelector('[name=c]').value.trim(), ok = d.querySelector('[name=ok]').checked;
+        if (n.length < 2) return falla('Escribí tu nombre.');
+        if (c.replace(/\D/g, '').length < 8) return falla('Revisá el celular: tiene que incluir la característica.');
+        if (!ok) return falla('Para enviarlo tenés que aceptar el uso de tus datos.');
+        err.hidden = true; go.disabled = true; go.textContent = 'Enviando…';
+        var datos = {'Nombre': n, 'Celular': c, 'Conversación': transcripcion(), 'Origen': 'Nina (página de condiciones)', 'Consentimiento': 'Aceptó el uso de sus datos para ser contactado'};
+        enviarPanel('Consulta desde Nina: ' + n, datos).then(function(r){
+          d.innerHTML = '';
+          if (r.ok) {
+            enviado = true;
+            d.appendChild(bloques([{p: '¡Listo, ' + esc(n) + '! Recibimos tu consulta y te escribimos por WhatsApp. ' + esc(estado())}]));
+          } else {
+            var pp = preguntasPersona();
+            d.appendChild(bloques([
+              {p: 'No pude enviarlo desde acá. Mandanos este mensaje por WhatsApp, ya está escrito con tus datos:'},
+              {a: ['Enviar por WhatsApp', waLink('Hola, soy ' + n + ' (' + c + '). Hablé con Nina' + (pp ? ': ' + pp : '') + '. Quiero que me contacten.')]}
+            ]));
+          }
+          msgs.scrollTop = msgs.scrollHeight;
+        });
+      });
+      setTimeout(function(){ var f = d.querySelector('[name=n]'); if (f) f.focus(); }, 60);
+    }
+    function pedirContacto(){ agregar('yo nm-nohist', 'Quiero que el equipo me contacte'); setTimeout(mostrarContacto, 250); }
+
+    // --- Apertura y cierre ---
+    var iniciado = false;
+    function abrir(){
+      panel.hidden = false; fab.setAttribute('aria-expanded', 'true');
+      if (!iniciado) {
+        iniciado = true; pintarChips();
+        agregar('bot', bloques([{p: '¡Hola! Soy <strong>Nina</strong>, la asistente virtual de ROMÁN CIFRE Propiedades. ' + esc(estado()) + ' Elegí un tema o escribime tu pregunta.'}, {p: '<small>Soy un asistente virtual: la información es orientativa y el equipo confirma los detalles.</small>'}]));
+      }
+      setTimeout(function(){ inp.focus(); }, 50);
+    }
+    function cerrar(){ panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+    fab.addEventListener('click', function(){ if (panel.hidden) abrir(); else cerrar(); });
+    document.getElementById('nina-x').addEventListener('click', cerrar);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) cerrar(); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var txt = inp.value.trim(); if (!txt) return;
+      inp.value = ''; preguntar(txt, null);
+    });
+    // Al tocar un enlace de las pestañas dentro del chat, se cierra para ver la sección.
+    msgs.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a) { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); }
+    });
+  })();
+})();
+</script>
