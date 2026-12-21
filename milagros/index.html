@@ -639,10 +639,13 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom, 0px))}
 }
 
 /* ===== Preguntas frecuentes ===== */
-.faq-grid{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:32px 56px; align-items:start}
-.faq-intro{position:sticky; top:96px}
-.faq-intro .sub{margin:12px 0 22px}
-@media (max-width:860px){ .faq-grid{grid-template-columns:1fr} .faq-intro{position:static} }
+.faq-grid{display:block}
+.faq-intro{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px; margin-bottom:28px}
+.faq-intro h2{margin:0}
+.faq-intro .sub{margin:8px 0 0; max-width:560px}
+.faq-intro .btn{flex:none}
+.faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 28px; align-items:start}
+@media (max-width:860px){ .faq{grid-template-columns:1fr} }
 .faq-grupo{margin:28px 0 12px; font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .faq-grupo:first-child{margin-top:0}
 .qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
@@ -1081,12 +1084,13 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
     <div class="container">
       <div class="faq-grid">
         <div class="faq-intro">
-          <h2>Preguntas frecuentes</h2>
-          <p class="sub">Lo que más nos consultan antes de alquilar o de tasar. Si tu duda no está acá, escribile a Milagros.</p>
+          <div><h2>Preguntas frecuentes</h2>
+          <p class="sub">Lo que más nos consultan antes de alquilar o de tasar. Si tu duda no está acá, escribile a Milagros.</p></div>
           <a class="btn btn-wa" href="https://wa.me/5491121641671?text=Hola%20Milagros%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Preguntarle a Milagros</a>
         </div>
         <div class="faq">
-        <h3 class="faq-grupo">Alquilar</h3>
+        <div class="faq-col">
+<h3 class="faq-grupo">Alquilar</h3>
         <details class="qa" open><summary>¿Qué requisitos piden para alquilar una vivienda?</summary><div class="qa-r"><p>Garantía propietaria de CABA o seguro de caución, comprobante de ingresos, 1 mes de depósito y 1 mes de adelanto. El depósito se abona en efectivo, en billetes de dólar, al momento de la firma.</p><p>Las condiciones pueden variar según la propiedad. Mirá el detalle en <a href="#condiciones">Condiciones de alquiler</a>.</p></div></details>
         <details class="qa"><summary>¿Qué garantías aceptan?</summary><div class="qa-r"><p>Garantía propietaria de CABA, o seguro de caución a través de <strong>FINAER</strong> o <strong>Garantía Ya</strong>.</p><p>Si elegís el seguro de caución, la preaprobación la tenés que gestionar vos como futuro inquilino.</p><p>Si la garantía es propietaria, el inquilino abona los pedidos de informes de <strong>dominio</strong> e <strong>inhibición</strong>.</p></div></details>
         <details class="qa"><summary>¿Cuánto tengo que pagar para ingresar?</summary><div class="qa-r"><p><strong>Vivienda:</strong> 1 mes de adelanto y 1 mes de depósito, equivalente al valor de un mes de alquiler.</p><p><strong>Local comercial:</strong> 1 mes de adelanto y 1 mes de depósito. El alquiler es + IVA.</p><p><strong>Honorarios:</strong> consultalos con Milagros.</p><p><strong>El depósito se abona siempre en efectivo, en billetes de dólar, al momento de la firma.</strong></p><p>Si la garantía es propietaria, también se abonan los pedidos de informes de dominio e inhibición.</p></div></details>
@@ -1096,11 +1100,14 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
         <details class="qa"><summary>¿Quién paga las expensas, el ABL y los servicios?</summary><div class="qa-r"><p>El <strong>inquilino</strong> tiene a su cargo el pago de las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios de luz y gas.</p><p>El <strong>propietario</strong> se hace cargo de las expensas extraordinarias y de los gastos que legalmente le correspondan.</p><p>Todas estas condiciones quedan detalladas en el contrato de locación.</p></div></details>
         <details class="qa"><summary>¿Tienen alquileres temporarios?</summary><div class="qa-r"><p>No, no tenemos alquileres temporarios. Trabajamos con contratos de alquiler de vivienda por 2 años y de local comercial por 3 años.</p></div></details>
         <details class="qa"><summary>¿Puedo pintar o hacer arreglos en el departamento?</summary><div class="qa-r"><p>Sí, se pueden hacer trabajos de pintura o arreglos, siempre que cuentes <strong>antes con la autorización del propietario</strong>. Cualquier modificación se acuerda antes de realizarla, especialmente si implica cambios en las instalaciones o en las características del inmueble.</p></div></details>
-        <h3 class="faq-grupo">Visitas y tasaciones</h3>
+        </div>
+        <div class="faq-col">
+<h3 class="faq-grupo">Visitas y tasaciones</h3>
         <details class="qa"><summary>¿Cómo coordino una visita?</summary><div class="qa-r"><p>Elegí la propiedad, el día en el calendario y los horarios en que podés. Cada visita dura 15 minutos (los locales, 30). Se abre WhatsApp con tu pedido ya escrito y Milagros te confirma o te propone otro horario.</p><p>No es una reserva automática. Podés hacerlo desde <a href="#visita">Coordiná tu visita</a>.</p></div></details>
         <details class="qa"><summary>¿En qué horario atienden?</summary><div class="qa-r"><p>Milagros atiende de lunes a viernes de 10 a 18 h y sábados de 10 a 13 h. Fuera de ese horario podés dejar tu consulta por WhatsApp y te responde apenas retoma la atención.</p></div></details>
         <details class="qa"><summary>¿Cuánto cuesta una tasación y cuánto tarda?</summary><div class="qa-r"><p>La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.</p><p>Completá el formulario en <a href="#tasacion">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.</p></div></details>
         <details class="qa"><summary>¿Qué servicios tienen para propietarios?</summary><div class="qa-r"><p>Análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu unidad al tope del ranking de los portales.</p><p>Más información en <a href="#agregamos-valor">Agregamos valor a tu inmueble</a>.</p></div></details>
+        </div>
         </div>
       </div>
     </div>
