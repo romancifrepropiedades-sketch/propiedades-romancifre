@@ -188,6 +188,15 @@ button{font-family:inherit; font-size:inherit; color:inherit}
 .side textarea{min-height:64px; resize:vertical}
 .consent{display:flex; gap:8px; font-size:.8rem; color:var(--muted); align-items:flex-start; margin:6px 0 12px}
 .consent input{margin-top:3px; accent-color:var(--violet); width:18px; height:18px; flex:none}
+/* Aviso de Navidad y Año Nuevo */
+.toast-aviso{position:fixed; z-index:60; top:calc(76px + env(safe-area-inset-top, 0px)); left:50%; width:min(560px, calc(100vw - 32px)); display:flex; gap:14px; align-items:flex-start; background:var(--amber-bg); color:var(--amber-ink); border:1px solid var(--amber-line); border-radius:16px; padding:16px 48px 16px 18px; box-shadow:0 18px 44px rgba(30,17,40,.25); opacity:0; transform:translate(-50%, -14px); transition:opacity .3s ease, transform .3s ease}
+.toast-aviso.show{opacity:1; transform:translate(-50%, 0)}
+.toast-aviso .ta-ico{flex:none; width:22px; height:22px; margin-top:2px}
+.toast-aviso strong{display:block; font-weight:800; margin-bottom:2px}
+.toast-aviso p{margin:0; font-size:.95rem; line-height:1.5}
+.toast-aviso .ta-x{position:absolute; top:8px; right:8px; width:36px; height:36px; border:0; border-radius:50%; background:transparent; color:inherit; font-size:1.5rem; line-height:1; cursor:pointer}
+.toast-aviso .ta-x:hover{background:rgba(0,0,0,.08)}
+.aviso-nav{background:var(--amber-bg); color:var(--amber-ink); border:1px solid var(--amber-line); border-radius:10px; padding:8px 12px; margin:0 0 10px; font-size:.88rem; line-height:1.45}
 .msg{font-size:.9rem; margin-top:10px; color:var(--err); font-weight:600}
 .msg.ok{color:#0E6B34}
 .side .btn{width:100%; margin-top:8px}
@@ -836,6 +845,7 @@ function formVisita(x){
     h('img', {src:a.foto, alt:'', width:54, height:54, onerror:function(){ this.style.display = 'none'; }}),
     h('div', {}, [h('b', {text:a.nombre}), h('span', {text:a.cargo + ' · ROMÁN CIFRE'})])]));
   box.appendChild(h('h3', {text:'Coordinar una visita', style:'margin:0 0 10px; font-size:1rem'}));
+  if (Date.now() < new Date('2027-01-04T00:00:00-03:00').getTime()) box.appendChild(h('p', {class:'aviso-nav', text:'Aviso por Navidad y Año Nuevo: No hay atención el jueves 24, viernes 25 y sábado 26 de diciembre, ni el jueves 31 de diciembre, viernes 1 y sábado 2 de enero. Retomamos el lunes 28 de diciembre y el lunes 4 de enero.'}));
   var hoy = new Date(); hoy.setDate(hoy.getDate() + 1);
   var min = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
   var nom = h('input', {type:'text', autocomplete:'name', required:true, id:'v-n'}), tel = h('input', {type:'tel', autocomplete:'tel', inputmode:'tel', required:true, id:'v-t', placeholder:'11 5555 5555'});
@@ -857,6 +867,7 @@ function formVisita(x){
     if (!nom.value.trim()) { msg.textContent = 'Escribí tu nombre.'; nom.focus(); return null; }
     if (tel.value.replace(/\D/g, '').length < 8) { msg.textContent = 'Escribí tu celular con código de área.'; tel.focus(); return null; }
     if (!ok.checked) { msg.textContent = 'Para enviar, aceptá el aviso de privacidad.'; ok.focus(); return null; }
+    if (dia.value && ((dia.value >= '2026-12-24' && dia.value <= '2026-12-26') || (dia.value >= '2026-12-31' && dia.value <= '2027-01-02'))) { msg.textContent = 'Ese día no hay atención (24, 25 y 26 de diciembre, 31 de diciembre, 1 y 2 de enero). Elegí otro día.'; dia.focus(); return null; }
     msg.textContent = '';
     var cuando = (dia.value ? dia.value.split('-').reverse().join('/') : 'a coordinar') + (fr.value ? ', ' + fr.value : '');
     var prop = x.tipo + ' · ' + x.dir + (x.barrio ? ' · ' + x.barrio : '') + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + ')';
@@ -909,6 +920,28 @@ function iniciar(){
 }
 window.rcPortal = {items:function(){ return items; }, filtros:function(){ return F; }};
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script>
+<aside class="toast-aviso" id="aviso" role="status" aria-live="polite" hidden>
+  <svg class="ta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+  <div><strong>Aviso por Navidad y Año Nuevo</strong><p>No hay atención el jueves 24, viernes 25 y sábado 26 de diciembre, ni el jueves 31 de diciembre, viernes 1 y sábado 2 de enero. Retomamos el lunes 28 de diciembre y el lunes 4 de enero.</p></div>
+  <button type="button" class="ta-x" aria-label="Cerrar aviso">&times;</button>
+</aside>
+<script>
+(function(){
+  // Aviso de Navidad y Año Nuevo: una vez por visita; deja de salir el lunes 4 de enero de 2027, 10:00 (hora de Argentina).
+  var a = document.getElementById('aviso'); if (!a) return;
+  var visto = false; try { visto = sessionStorage.getItem('rcAvisoNavidad') === '1'; } catch (e) {}
+  if (Date.now() >= new Date('2027-01-04T10:00:00-03:00').getTime() || visto) return;
+  var auto;
+  function cerrar(){ clearTimeout(auto); a.classList.remove('show'); setTimeout(function(){ a.hidden = true; }, 300); try { sessionStorage.setItem('rcAvisoNavidad', '1'); } catch (e) {} }
+  setTimeout(function(){
+    a.hidden = false;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('show'); }); });
+    auto = setTimeout(cerrar, 25000);
+  }, 1200);
+  a.querySelector('.ta-x').addEventListener('click', cerrar);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !a.hidden) cerrar(); });
 })();
 </script>
 </body>
