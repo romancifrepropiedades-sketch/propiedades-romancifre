@@ -5,6 +5,8 @@
  *  1. Recibe los formularios de las páginas (visitas, tasaciones, consultas de Nina) y el portal de propiedades.
  *  2. Los guarda en una planilla de Google (se crea sola) y le manda un mail al asesor al que corresponde.
  *  3. Sirve un panel con usuario y clave: cada asesor ve solo sus pedidos; el administrador ve todos.
+ *  4. Agenda: las páginas leen de acá los horarios ocupados del Google Calendar de cada asesor (sin títulos ni datos),
+ *     y cada visita que piden queda cargada en el calendario del asesor como "a confirmar".
  *
  * Las claves NO están en este código: se guardan con hash en las propiedades del script.
  * Pasos de instalación: ver README.md de esta carpeta.
@@ -29,7 +31,17 @@ var CONFIG = {
   // Pedidos sin asesor (o con un id desconocido) se asignan a este usuario.
   asesorPorDefecto: 'ariel',
   nombreRemitente: 'ROMÁN CIFRE Propiedades',
-  zona: 'America/Argentina/Buenos_Aires'
+  zona: 'America/Argentina/Buenos_Aires',
+  // Calendario de Google de cada asesor (nombre exacto del calendario en la cuenta que publica este script).
+  calendarios: {
+    magali:   'CALENDAR MAGALI',
+    yesica:   'CALENDAR YESICA',
+    milagros: 'CALENDAR MILAGROS',
+    ariel:    'CALENDAR ARIEL'
+  },
+  // true = cada visita pedida en una página se carga en el calendario del asesor como "Visita a confirmar" (amarillo).
+  crearEventosVisita: true,
+  diasAgenda: 45   // cuántos días hacia adelante se leen del calendario
 };
 
 var ESTADOS = ['Nuevo', 'Contactado', 'Visita coordinada', 'Cerrado'];
@@ -126,7 +138,11 @@ function doPost(e) {
     } finally { lock.releaseLock(); }
 
     var mailOk = avisar_(id, asesor, tipo, asunto, datos);
-    return json_({ok: true, id: id, mail: mailOk});
+    var eventos = 0;
+    if (tipo === 'Visita' && CONFIG.crearEventosVisita && d.visitas && d.visitas.length) {
+      eventos = crearEventosVisita_(asesor, nombre, celular, propiedad, d.visitas, id);
+    }
+    return json_({ok: true, id: id, mail: mailOk, eventos: eventos});
   } catch (err) {
     return json_({ok: false, error: String(err && err.message || err)});
   }
@@ -151,8 +167,81 @@ function avisar_(id, asesor, tipo, asunto, datos) {
 }
 function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
+// ===================== AGENDA (Google Calendar de cada asesor) =====================
+function calendario_(asesor) {
+  var nombre = CONFIG.calendarios && CONFIG.calendarios[asesor];
+  if (!nombre) return null;
+  var lista = CalendarApp.getCalendarsByName(nombre);
+  return lista.length ? lista[0] : null;
+}
+function iso_(fecha) { return Utilities.formatDate(fecha, CONFIG.zona, "yyyy-MM-dd'T'HH:mm:ssXXX"); }
+
+// Devuelve SOLO franjas ocupadas {s, e, p} (inicio, fin, y la dirección si el evento la tiene). Nunca títulos ni descripciones.
+function agenda_(asesor) {
+  asesor = texto_(asesor, 40).toLowerCase();
+  if (!CONFIG.asesores[asesor]) return {ok: false, error: 'asesor desconocido'};
+  var clave = 'ag_' + asesor, previo = cache_().get(clave);
+  if (previo) return JSON.parse(previo);
+  var cal = calendario_(asesor);
+  if (!cal) return {ok: false, error: 'calendario no encontrado'};
+  var desde = new Date(), hasta = new Date(desde.getTime() + CONFIG.diasAgenda * 86400000), ocupados = [];
+  cal.getEvents(desde, hasta).forEach(function (ev) {
+    try { if (ev.getMyStatus() === CalendarApp.GuestStatus.NO) return; } catch (x) {}   // rechazado: no ocupa
+    var s, f;
+    if (ev.isAllDayEvent()) {   // evento de día completo: ocupa de 00:00 a 24:00 (las fechas vienen en la zona del script)
+      var tz = Session.getScriptTimeZone();
+      s = Utilities.formatDate(ev.getAllDayStartDate(), tz, 'yyyy-MM-dd') + 'T00:00:00-03:00';
+      f = Utilities.formatDate(ev.getAllDayEndDate(), tz, 'yyyy-MM-dd') + 'T00:00:00-03:00';
+    } else { s = iso_(ev.getStartTime()); f = iso_(ev.getEndTime()); }
+    ocupados.push({s: s, e: f, p: texto_(ev.getLocation(), 200)});
+  });
+  var res = {ok: true, ocupados: ocupados.slice(0, 1500)};
+  try { cache_().put(clave, JSON.stringify(res), 120); } catch (x) {}
+  return res;
+}
+
+// Carga en el calendario del asesor cada horario pedido, como "Visita a confirmar". Devuelve cuántos creó.
+function crearEventosVisita_(asesor, nombre, celular, propiedad, visitas, idPedido) {
+  try {
+    var cal = calendario_(asesor);
+    if (!cal) return 0;
+    var c = cache_(), hora = Number(c.get('ev_hora') || 0);
+    if (hora >= 24) return 0;   // tope por hora: evita que un abuso llene el calendario
+    var ahora = Date.now(), creados = 0, url = ScriptApp.getService().getUrl();
+    visitas.slice(0, 6).forEach(function (v) {
+      var ini = new Date(v && v.inicio), fin = new Date(v && v.fin);
+      if (isNaN(ini) || isNaN(fin) || fin <= ini || fin - ini > 2 * 3600000) return;
+      if (ini.getTime() < ahora - 3600000 || ini.getTime() > ahora + 60 * 86400000) return;
+      var lugar = texto_(v.prop, 200) || propiedad;
+      var ev = cal.createEvent('Visita a confirmar: ' + (lugar || 'propiedad') + ' · ' + (nombre || 'sin nombre'), ini, fin, {
+        location: lugar,
+        description: 'Pedido desde la web (a confirmar con el cliente).\nNombre: ' + nombre + '\nCelular: ' + celular +
+          '\nPedido: ' + idPedido + (url ? '\nPanel: ' + url : '') +
+          '\n\nSi no se concreta este horario, borrá el evento para liberarlo en la página.'
+      });
+      try { ev.setColor(CalendarApp.EventColor.YELLOW); } catch (x) {}
+      creados++;
+    });
+    c.put('ev_hora', String(hora + creados), 3600);
+    c.remove('ag_' + asesor);
+    return creados;
+  } catch (err) { return 0; }
+}
+
+// Para verificar desde el editor: muestra si encuentra el calendario de cada asesor y cuántos eventos tiene.
+function probarCalendarios() {
+  Object.keys(CONFIG.asesores).forEach(function (a) {
+    var cal = calendario_(a);
+    if (!cal) { Logger.log(a + ': NO se encontró el calendario "' + (CONFIG.calendarios[a] || '(sin configurar)') + '"'); return; }
+    var n = cal.getEvents(new Date(), new Date(Date.now() + CONFIG.diasAgenda * 86400000)).length;
+    Logger.log(a + ': OK, calendario "' + cal.getName() + '" con ' + n + ' eventos en los próximos ' + CONFIG.diasAgenda + ' días');
+  });
+}
+
 // ===================== PANEL =====================
-function doGet() {
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.accion === 'agenda') return json_(agenda_(p.asesor));
   return HtmlService.createHtmlOutputFromFile('Panel')
     .setTitle('Panel · ROMÁN CIFRE Propiedades')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1');
