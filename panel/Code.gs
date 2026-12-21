@@ -125,6 +125,7 @@ function doPost(e) {
     var low = asunto.toLowerCase(), tipo = 'Otro';
     if (low.indexOf('visita') > -1) tipo = 'Visita';
     else if (low.indexOf('tasaci') > -1) tipo = 'Tasación';
+    else if (low.indexOf('captaci') > -1) tipo = 'Captación';
     else if (low.indexOf('nina') > -1 || low.indexOf('consulta') > -1) tipo = 'Consulta';
 
     var nombre = datos['Nombre'] || datos['Nombre y apellido'] || '';
