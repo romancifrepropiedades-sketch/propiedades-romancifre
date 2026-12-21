@@ -970,12 +970,12 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 </aside>
 <script>
 (function(){
-  // Aviso de Navidad y Año Nuevo: una vez por visita; deja de salir el lunes 4 de enero de 2027, 10:00 (hora de Argentina).
+  // Aviso de Navidad y Año Nuevo: en cada carga de la página; deja de salir el lunes 4 de enero de 2027, 10:00 (hora de Argentina).
   var a = document.getElementById('aviso'); if (!a) return;
-  var visto = false; try { visto = sessionStorage.getItem('rcAvisoNavidad') === '1'; } catch (e) {}
+  var visto = false; /* el aviso sale en cada carga de la página */
   if (Date.now() >= new Date('2027-01-04T10:00:00-03:00').getTime() || visto) return;
   var auto;
-  function cerrar(){ clearTimeout(auto); a.classList.remove('show'); setTimeout(function(){ a.hidden = true; }, 300); try { sessionStorage.setItem('rcAvisoNavidad', '1'); } catch (e) {} }
+  function cerrar(){ clearTimeout(auto); a.classList.remove('show'); setTimeout(function(){ a.hidden = true; }, 300); }
   setTimeout(function(){
     a.hidden = false;
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ a.classList.add('show'); }); });
