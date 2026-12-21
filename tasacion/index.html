@@ -714,10 +714,22 @@ body{padding:0}
 .embed{padding:4px 2px 8px}
 .embed .tform{margin:0; box-shadow:0 18px 40px rgba(63,22,80,.10)}
 </style>
+<style>
+/* Versión ancha (inicio de romancifre.com.ar): dos columnas para que no quede tan largo */
+@media (min-width:820px){
+  .embed .tform{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 36px; align-items:start; padding:28px 32px}
+  .tform .tcol-b{border-left:1px solid var(--line); padding-left:36px}
+  .tform .tcol-b .tacts{margin-top:4px}
+  #tas-form .fgrid.fgrid-1{grid-template-columns:1fr 1fr; align-items:start}
+  .tform .t-agenda{grid-template-columns:minmax(0,1fr)}
+  .tform .cal-grid button{min-width:0}
+}
+</style>
 </head>
 <body>
 <main class="embed">
 <form class="vcard tform" id="tas-form" novalidate>
+<div class="tcol tcol-a">
           <h3>Tu inmueble</h3>
           <div class="seg" role="radiogroup" aria-label="¿Qué querés hacer?">
             <label class="chip"><input type="radio" name="t-op" value="Vender" checked><span>Vender</span></label>
@@ -820,7 +832,9 @@ body{padding:0}
             </div>
           </div>
 
-          <h3>¿Cuándo podemos ir a tasar?</h3>
+          </div>
+<div class="tcol tcol-b">
+<h3>¿Cuándo podemos ir a tasar?</h3>
           <p class="help">Tocá los días que te quedan cómodos y elegí la franja horaria de cada uno.</p>
           <div class="t-agenda">
             <div class="cal" id="t-cal">
@@ -845,7 +859,8 @@ body{padding:0}
           <div class="tacts"><button class="btn btn-send" type="submit">Enviar solicitud</button><button class="btn btn-wsp" type="button" id="t-wsp">Escribir por WhatsApp</button></div>
           <p class="help" style="margin-top:10px">«Enviar solicitud» le llega por mail a Ariel y a Magali y queda registrada. Si preferís, escribinos por WhatsApp con el pedido ya escrito.</p>
           <noscript><p class="help"><a href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20quiero%20solicitar%20una%20tasaci%C3%B3n" target="_blank" rel="noopener">Solicitar tasación por WhatsApp</a></p></noscript>
-        </form>
+        </div>
+</form>
 </main>
 
 <script>
