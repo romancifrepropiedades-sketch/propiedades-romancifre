@@ -1024,6 +1024,14 @@ body{padding:0}
     document.getElementById('t-tipo').addEventListener('change', aplicarTipo);
     [].forEach.call(form.querySelectorAll('input[name="t-op"]'), function(r){ r.addEventListener('change', aplicarTipo); });
     aplicarTipo();
+    // Tipo de inmueble ya marcado: lo pide el menú del sitio (?tipo=lote al abrir, o un mensaje de la página que lo contiene).
+    var TIPOS = {dep:'Departamento', departamento:'Departamento', casa:'Casa', ph:'PH', lote:'Lote / Terreno', terreno:'Lote / Terreno', galpon:'Galpón / Industria', local:'Local comercial', oficina:'Oficina', edificio:'Edificio / Desarrollo', otro:'Otro'};
+    function elegirTipo(k){
+      var n = TIPOS[String(k || '').toLowerCase()]; if (!n) return;
+      var s = document.getElementById('t-tipo'); s.value = n; aplicarTipo();
+    }
+    try { elegirTipo(new URLSearchParams(location.search).get('tipo')); } catch (e) {}
+    window.addEventListener('message', function(e){ if (e.data && e.data.rcTipo) elegirTipo(e.data.rcTipo); });
 
     var t0 = hoyAR(), ahora = Date.now(), days = [];
     for (var i = 0; i <= DIAS_ADELANTE; i++) {
