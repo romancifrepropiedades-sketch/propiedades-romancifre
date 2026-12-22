@@ -281,6 +281,7 @@
       .then(function(listo){
         enviando = false; btn.disabled = false; btn.textContent = txt;
         form.hidden = true; ok.hidden = false;
+        if (listo && window.rcTrack) { try { rcTrack('generate_lead', {lead_source: propietario ? 'administracion_propietarios' : 'administracion', link_location: location.pathname}); } catch (e) {} }
         if (listo) { ok.innerHTML = '<h3>¡Listo, ' + nombre.replace(/[<>&]/g, '') + '!</h3><p>Recibimos tu consulta. Te escribimos o te llamamos para conocer tu propiedad y explicarte cómo trabajamos.</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, recién completé el formulario de administración de alquileres.') + '" target="_blank" rel="noopener">Escribinos por WhatsApp</a>'; }
         else { ok.innerHTML = '<h3>Casi listo</h3><p>No pudimos enviar el formulario desde acá. Mandanos tu consulta por WhatsApp, ya está escrita con tus datos:</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waTxt(datos)) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>'; }
         ok.scrollIntoView({block:'center', behavior:'smooth'});

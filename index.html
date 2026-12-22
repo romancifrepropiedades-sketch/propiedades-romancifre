@@ -145,6 +145,11 @@ button{font-family:inherit; font-size:inherit; color:inherit}
 .cf .who b{color:var(--deep)}
 .empty{border:1.5px dashed var(--line); border-radius:18px; padding:28px 20px; text-align:center; color:var(--muted)}
 .empty h2{color:var(--ink); font-size:1.1rem; margin-bottom:6px}
+.alerta{max-width:460px; margin:22px auto 0; padding:18px; background:#fff; border:1px solid var(--line); border-radius:16px; text-align:left}
+.alerta h3{color:var(--ink); font-size:1rem; margin:0 0 4px}
+.alerta p.s{font-size:.9rem; margin:0 0 12px}
+.alerta .fld{display:block; margin:0 0 10px}
+.alerta .btn{width:100%}
 .morebtn{display:block; margin:18px auto 0}
 .legal{margin:26px 0 0; font-size:.78rem; color:var(--muted)}
 
@@ -372,6 +377,8 @@ function h(tag, attrs, kids){
   return e;
 }
 function $(id){ return document.getElementById(id); }
+// Ubicación para textos y mensajes: si la propiedad no tiene dirección cargada, no se deja un hueco.
+function donde(x){ return x.dir ? ' en ' + x.dir + (x.barrio ? ', ' + x.barrio : '') : (x.barrio ? ' en ' + x.barrio : ''); }
 function sinTildes(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function fmtN(n){ return Number(n).toLocaleString('es-AR'); }
 function precio(x){ return x.precio ? (x.moneda === 'USD' ? 'USD ' : '$ ') + fmtN(x.precio) : 'Consultar precio'; }
@@ -639,7 +646,7 @@ var LOGO = 'favicon.png';
 function foto(x, grande){
   var w = h('div', {class:'ph'});
   if (x.fotos.length) {
-    var im = h('img', {class:'main', src:urlFoto(x.fotos[0], 'medium'), alt:x.tipo + ' en ' + x.dir, loading:'lazy', decoding:'async', referrerpolicy:'no-referrer'});
+    var im = h('img', {class:'main', src:urlFoto(x.fotos[0], 'medium'), alt:x.tipo + donde(x), loading:'lazy', decoding:'async', referrerpolicy:'no-referrer'});
     im.addEventListener('error', function(){ im.remove(); w.appendChild(sinFoto()); });
     w.appendChild(im);
   } else w.appendChild(sinFoto());
@@ -657,7 +664,7 @@ function caracteristicas(x){
   return f;
 }
 function tarjeta(x){
-  var c = h('article', {class:'card', 'data-id':x.id, tabindex:'0', 'aria-label':x.tipo + ' en ' + x.dir});
+  var c = h('article', {class:'card', 'data-id':x.id, tabindex:'0', 'aria-label':x.tipo + donde(x)});
   var ph = foto(x);
   ph.appendChild(h('span', {class:'tag', text:x.op === 'venta' ? 'Venta' : 'Alquiler'}));
   var fv = h('button', {type:'button', class:'fav', 'aria-pressed':guardado[x.id] ? 'true' : 'false', 'aria-label':'Guardar en favoritos'});
@@ -667,7 +674,7 @@ function tarjeta(x){
   var cb = h('div', {class:'cb'});
   cb.appendChild(h('div', {class:'price'}, [precio(x), x.precio && x.op === 'alquiler' ? h('small', {text:' /mes'}) : null]));
   if (x.expensas) cb.appendChild(h('div', {class:'exp', text:'+ $ ' + fmtN(x.expensas) + ' expensas'}));
-  cb.appendChild(h('div', {class:'dir', text:x.dir}));
+  cb.appendChild(h('div', {class:'dir', text:x.dir || 'Consultá la dirección'}));
   cb.appendChild(h('div', {class:'loc', text:[x.tipo, x.barrio].filter(Boolean).join(' · ')}));
   var ft = caracteristicas(x); if (ft.length) cb.appendChild(h('div', {class:'feat'}, ft.map(function(t){ return h('span', {text:t}); })));
   if (x.disp) cb.appendChild(h('div', {class:'snip', text:x.disp}));
@@ -683,8 +690,51 @@ function tarjeta(x){
 }
 function alternarFav(x){ if (guardado[x.id]) delete guardado[x.id]; else guardado[x.id] = 1; guardarFav(); $('favn').textContent = Object.keys(guardado).length; if (F.fav) render(); }
 function waLink(x){
-  var t = 'Hola ' + x.a.nombre + ', me interesa esta propiedad de la web: ' + x.tipo + ' en ' + x.dir + (x.barrio ? ', ' + x.barrio : '') + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + '). ¿Sigue disponible?';
+  var t = 'Hola ' + x.a.nombre + ', me interesa esta propiedad de la web: ' + x.tipo + donde(x) + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + ')' + (!x.dir && x.link ? '. Aviso: ' + x.link : '') + '. ¿Sigue disponible?';
   return 'https://wa.me/' + x.a.wa + '?text=' + encodeURIComponent(t);
+}
+
+
+/* ===== Aviso cuando haya propiedades (capta al interesado si no hay resultados) ===== */
+function resumenBusqueda(){
+  var p = [];
+  p.push(F.op === 'venta' ? 'Compra' : (F.op === 'alquiler' ? 'Alquiler' : 'Alquiler o compra'));
+  if (F.tipos.length) p.push('Tipo: ' + F.tipos.join(', '));
+  if (F.barrios.length) p.push('Barrio: ' + F.barrios.join(', '));
+  if (F.dorm.length) p.push('Dormitorios: ' + F.dorm.join(', '));
+  if (F.pmin || F.pmax) p.push('Precio: ' + (F.pmin || '0') + ' a ' + (F.pmax || 'sin tope') + (F.moneda ? ' ' + F.moneda : ''));
+  return p.join(' · ');
+}
+function formAlerta(){
+  var nom = h('input', {type:'text', autocomplete:'name', maxlength:'80', id:'al-n'}), tel = h('input', {type:'tel', autocomplete:'tel', inputmode:'tel', maxlength:'30', id:'al-t', placeholder:'11 1234 5678'});
+  var ok = h('input', {type:'checkbox', id:'al-ok'}), hp = h('input', {type:'text', tabindex:'-1', autocomplete:'off', style:'position:absolute;left:-9999px', 'aria-hidden':'true'});
+  var msg = h('p', {class:'msg', role:'status', 'aria-live':'polite'}), t0 = Date.now(), enviando = false;
+  var env = h('button', {type:'submit', class:'btn btn-p btn-s', text:'Avisame cuando haya algo así'});
+  var f = h('form', {class:'alerta', novalidate:true}, [
+    h('h3', {text:'Avisame cuando entre algo así'}),
+    h('p', {class:'s', text:'Dejanos tus datos y un asesor te escribe cuando tengamos una propiedad que encaje con tu búsqueda.'}),
+    h('label', {class:'fld'}, ['Nombre', nom]), h('label', {class:'fld'}, ['Celular (con código de área)', tel]),
+    h('label', {class:'consent'}, [ok, h('span', {}, ['Acepto que usen mis datos para contactarme, según el ', h('a', {href:PRIVACIDAD, target:'_blank', rel:'noopener', text:'aviso de privacidad'}), '.'])]),
+    hp, env, msg]);
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault(); if (enviando || hp.value) return; msg.className = 'msg';
+    if (Date.now() - t0 < 2000) { msg.textContent = 'Revisá los datos y volvé a enviar.'; return; }
+    if (nom.value.trim().length < 2) { msg.textContent = 'Escribí tu nombre.'; nom.focus(); return; }
+    if (tel.value.replace(/\D/g, '').length < 8) { msg.textContent = 'Escribí tu celular con código de área.'; tel.focus(); return; }
+    if (!ok.checked) { msg.textContent = 'Para enviar, aceptá el aviso de privacidad.'; ok.focus(); return; }
+    var datos = {'Nombre': nom.value.trim(), 'Celular': tel.value.trim(), 'Búsqueda': resumenBusqueda(), 'Origen': 'Portal de propiedades · aviso sin resultados', 'Consentimiento': 'Aceptó el aviso de privacidad'};
+    enviando = true; env.disabled = true; env.textContent = 'Enviando…';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null, corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+    fetch(PANEL_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({asunto:'Aviso de propiedades (portal) - ' + datos['Nombre'], datos:datos, asesor:'ariel'}), signal:ctrl ? ctrl.signal : undefined})
+      .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(j){ return r.ok && j.ok === true; }); })
+      .catch(function(){ clearTimeout(corte); return false; })
+      .then(function(listo){
+        enviando = false; env.disabled = false; env.textContent = 'Avisame cuando haya algo así';
+        if (listo) { rcEvt('generate_lead', {lead_source: 'alerta_propiedades'}); f.textContent = ''; f.appendChild(h('h3', {text:'¡Listo, ' + datos['Nombre'] + '!'})); f.appendChild(h('p', {class:'s', text:'Anotamos tu búsqueda. Un asesor te escribe cuando tengamos algo que encaje.'})); }
+        else { msg.className = 'msg err'; msg.textContent = 'No pudimos enviarlo. Escribinos por WhatsApp y lo anotamos.'; }
+      });
+  });
+  return f;
 }
 
 /* ================= Render ================= */
@@ -712,6 +762,7 @@ function render(mas){
       h('div', {style:'margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap'}, [
         h('button', {type:'button', class:'btn btn-p btn-s', text:'Borrar filtros', onclick:function(){ F = vacio(); cambio(true); }}),
         h('a', {class:'btn btn-wa btn-s', href:'https://wa.me/5491162508286?text=' + encodeURIComponent('Hola, estoy buscando una propiedad y no encontré lo que necesito en la web.'), target:'_blank', rel:'noopener', text:'Escribinos por WhatsApp'})])]);
+    if (!F.fav) e.appendChild(formAlerta());
     cont.parentNode.insertBefore(e, cont.nextSibling);
   }
   pintarMapa();
@@ -824,7 +875,7 @@ function abrirDetalle(x, sinHash){
   }
   pintarFoto(); d.appendChild(gal);
   var izq = h('div');
-  izq.appendChild(h('h2', {id:'det-t', text:x.tipo + ' en ' + (x.op === 'venta' ? 'venta' : 'alquiler') + ' · ' + x.dir}));
+  izq.appendChild(h('h2', {id:'det-t', text:x.tipo + ' en ' + (x.op === 'venta' ? 'venta' : 'alquiler') + (x.dir ? ' · ' + x.dir : (x.barrio ? ' · ' + x.barrio : ''))}));
   izq.appendChild(h('p', {class:'loc', text:[x.barrio, 'Ciudad Autónoma de Buenos Aires'].filter(Boolean).join(', ')}));
   izq.appendChild(h('div', {class:'price'}, [precio(x), x.precio && x.op === 'alquiler' ? h('small', {text:' /mes'}) : null]));
   if (x.expensas) izq.appendChild(h('div', {class:'exp', text:'+ $ ' + fmtN(x.expensas) + ' de expensas por mes'}));
@@ -913,11 +964,11 @@ function formVisita(x){
     if (dia.value && !fr.value) { msg.textContent = 'Elegí un horario para ese día, o dejá el día vacío y lo coordinamos.'; fr.focus(); return null; }
     msg.textContent = '';
     var cuando = (dia.value ? dia.value.split('-').reverse().join('/') : 'a coordinar') + (fr.value ? ', ' + fr.value : '');
-    var prop = x.tipo + ' · ' + x.dir + (x.barrio ? ' · ' + x.barrio : '') + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + ')';
+    var prop = x.tipo + (x.dir ? ' · ' + x.dir : '') + (x.barrio ? ' · ' + x.barrio : '') + ' (' + (x.op === 'venta' ? 'venta' : 'alquiler') + ', ' + precio(x) + ')';
     var texto = 'Hola ' + a.nombre + ', quiero coordinar una visita.\nPropiedad: ' + prop + '\n' + (x.link ? 'Aviso: ' + x.link + '\n' : '') + 'Nombre: ' + nom.value.trim() + '\nCelular: ' + tel.value.trim() + '\nDía y horario que me sirven: ' + cuando + (com.value.trim() ? '\nComentario: ' + com.value.trim() : '') + '\nQuedo a la espera de tu confirmación. ¡Gracias!';
     return {texto:texto, url:'https://wa.me/' + a.wa + '?text=' + encodeURIComponent(texto),
       datos:{'Propiedad o local':prop, 'Link del aviso':x.link || '-', 'Nombre':nom.value.trim(), 'Celular':tel.value.trim(), 'Personas':'-', 'Días y horarios':cuando, 'Comentario':com.value.trim() || '-', 'Asesora':a.nombre, 'Origen':'Portal de propiedades', 'Aceptó el aviso de privacidad':'Sí'},
-      visitas:ventanaVisita(dia.value, fr.value, x.dir + (x.barrio ? ' · ' + x.barrio : '')),
+      visitas:ventanaVisita(dia.value, fr.value, (x.dir || x.tipo) + (x.barrio ? ' · ' + x.barrio : '')),
       asunto:'Nueva solicitud de visita (portal) - ' + nom.value.trim()};
   }
   function registrar(d, canal){
