@@ -928,18 +928,18 @@ function formVisita(x){
   var enviado = '';
   form.addEventListener('submit', function(e){
     e.preventDefault(); var d = leer(); if (!d) return;
-    if (!a.script) { window.open(d.url, '_blank', 'noopener'); msg.className = 'msg ok'; msg.textContent = 'Se abrió WhatsApp con tu pedido para ' + a.nombre + '. Envialo para que le llegue.'; return; }
+    if (!a.script) { rcEvt('click_whatsapp', {link_location: 'formulario_portal'}); window.open(d.url, '_blank', 'noopener'); msg.className = 'msg ok'; msg.textContent = 'Se abrió WhatsApp con tu pedido para ' + a.nombre + '. Envialo para que le llegue.'; return; }
     var f = JSON.stringify(d.datos); if (enviado === f) { msg.className = 'msg ok'; msg.textContent = '✓ Esta solicitud ya fue enviada. ' + a.nombre + ' te contacta para confirmarla.'; return; }
     env.disabled = true; env.textContent = 'Enviando…';
     registrar(d, 'Botón Enviar solicitud').then(function(r){
       env.disabled = false; env.textContent = 'Enviar solicitud a ' + a.nombre;
-      if (r.ok) { enviado = f; msg.className = 'msg ok'; msg.textContent = '✓ Solicitud enviada. ' + a.nombre + ' la recibió y te contacta para confirmarla.'; }
+      if (r.ok) { enviado = f; rcEvt('generate_lead', {lead_source: 'visita_portal', asesor: a.id}); msg.className = 'msg ok'; msg.textContent = '✓ Solicitud enviada. ' + a.nombre + ' la recibió y te contacta para confirmarla.'; }
       else { msg.className = 'msg'; msg.textContent = 'No pudimos enviar la solicitud. Escribile a ' + a.nombre + ' por WhatsApp y llega igual.'; }
     });
   });
   wsp.addEventListener('click', function(){
-    var d = leer(); if (!d) return; window.open(d.url, '_blank', 'noopener');
-    var f = JSON.stringify(d.datos); if (a.script && enviado !== f) registrar(d, 'Botón WhatsApp').then(function(r){ if (r.ok) enviado = f; });
+    var d = leer(); if (!d) return; rcEvt('click_whatsapp', {link_location: 'formulario_portal'}); window.open(d.url, '_blank', 'noopener');
+    var f = JSON.stringify(d.datos); if (a.script && enviado !== f) registrar(d, 'Botón WhatsApp').then(function(r){ if (r.ok) { enviado = f; rcEvt('generate_lead', {lead_source: 'visita_portal', asesor: a.id}); } });
   });
   box.appendChild(form);
   if (a.pagina) box.appendChild(h('a', {class:'lk', href:a.pagina, target:'_top', text:'Ver la página de ' + a.nombre + (a.script ? ' con su agenda de horarios' : '') + ' →'}));
@@ -983,6 +983,21 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   }, 1200);
   a.querySelector('.ta-x').addEventListener('click', cerrar);
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !a.hidden) cerrar(); });
+})();
+</script>
+<script>
+/* Eventos de conversión hacia romancifre.com.ar (sin datos personales): clics en WhatsApp, teléfono y mail. */
+(function(){
+  var LOC = 'portal';
+  function e(n, p){ try { parent.postMessage({rcEvt: {n: n, p: p || {}}}, '*'); } catch (x) {} }
+  window.rcEvt = e;
+  document.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!t) return;
+    var h = t.getAttribute('href') || '';
+    if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h)) e('click_whatsapp', {link_location: LOC});
+    else if (/^tel:/.test(h)) e('click_phone', {link_location: LOC});
+    else if (/^mailto:/.test(h)) e('click_email', {link_location: LOC});
+  }, true);
 })();
 </script>
 </body>

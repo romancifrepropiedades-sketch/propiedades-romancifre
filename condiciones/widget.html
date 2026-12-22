@@ -742,7 +742,7 @@
         enviarPanel('Consulta desde Nina: ' + n, datos).then(function(r){
           d.innerHTML = '';
           if (r.ok) {
-            enviado = true;
+            enviado = true; if (window.rcTrack) rcTrack('generate_lead', {lead_source: 'nina'});
             d.appendChild(bloques([{p: '¡Listo, ' + esc(n) + '! Recibimos tu consulta y te escribimos por WhatsApp. ' + esc(estado())}]));
           } else {
             var pp = preguntasPersona();
