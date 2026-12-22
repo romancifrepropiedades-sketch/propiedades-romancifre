@@ -755,6 +755,7 @@ function render(mas){
   $('sub').textContent = items.length ? (visibles.length === 0 ? 'Sin resultados' : sing(visibles.length, 'propiedad', 'propiedades')) : 'Cargando propiedades…';
   $('vermas').hidden = hasta >= visibles.length;
   var ex = cont.parentNode.querySelector('.empty'); if (ex) ex.remove();
+  try { if (document.documentElement.classList.contains('embed')) parent.postMessage({rcEmbed: {vacio: !!(items.length && !visibles.length)}}, '*'); } catch (x) {}
   if (items.length && !visibles.length) {
     var tot = items.filter(function(x){ return pasa(x, {sinFav:true}); }).length;
     var e = h('div', {class:'empty'}, [h('h2', {text:F.fav && !tot ? 'Todavía no guardaste favoritos' : 'No encontramos propiedades con esos filtros'}),
