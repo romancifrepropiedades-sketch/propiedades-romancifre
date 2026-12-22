@@ -1288,10 +1288,25 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
   <button type="button" class="ta-x" aria-label="Cerrar aviso">&times;</button>
 </aside>
 <noscript><p style="margin:0; padding:12px 16px; background:#FFF3D6; color:#5A4210; text-align:center">Aviso por Navidad y Año Nuevo: no hay atención el 24, 25 y 26 de diciembre, ni el 31 de diciembre, 1 y 2 de enero. Retomamos el 28 de diciembre y el 4 de enero.</p></noscript>
-<a class="fab" id="fab-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribirle a Ariel por WhatsApp">
+<button class="fab" id="fab" type="button" aria-expanded="false" aria-controls="nina" aria-label="Hablar con Nina bot: abrir el chat con la asistente virtual de Ariel">
   <svg class="ico-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.2 2.4 4.3 4.8 5.2l1.3-1.3-1.9-1-.8.6a4 4 0 0 1-1.7-1.7l.6-.8-1-1.9L9 9.2z" fill="currentColor" stroke="none"/></svg>
-  <span class="fab-txt">Escribile a Ariel</span>
-</a>
+  <span class="fab-txt">Hablar con Nina bot</span>
+</button>
+
+<section class="nina" id="nina" role="dialog" aria-label="Chat con Nina, asistente virtual de Ariel" hidden>
+  <header class="nina-head">
+    <img src="favicon.png" alt="" width="40" height="40">
+    <div><strong>Nina</strong><span>Asistente virtual de Ariel</span></div>
+    <button type="button" class="nina-x" id="nina-x" aria-label="Cerrar el chat">×</button>
+  </header>
+  <div class="nina-msgs" id="nina-msgs" aria-live="polite"></div>
+  <div class="nina-chips" id="nina-chips"></div>
+  <form class="nina-form" id="nina-form" autocomplete="off">
+    <input id="nina-in" type="text" maxlength="200" placeholder="Escribí tu pregunta…" aria-label="Escribí tu pregunta para Nina">
+    <button type="submit" aria-label="Enviar pregunta">➤</button>
+  </form>
+  <a class="nina-wa" id="nina-wa" href="https://wa.me/5491162508286?text=Hola%20Ariel%2C%20tengo%20una%20consulta" target="_blank" rel="noopener">Hablar por WhatsApp con Ariel</a>
+</section>
 
 
 <script>
@@ -2230,6 +2245,741 @@ button.fab{border:0; font:inherit; font-weight:700; cursor:pointer}
     for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function(){ elegir(this); });
   })();
 
+  // Nina: asistente virtual con respuestas predefinidas. Funciona en el navegador: no envía ni guarda lo que se escribe.
+  (function(){
+    var panel = document.getElementById('nina'), fab = document.getElementById('fab');
+    if (!panel || !fab) return;
+    var msgs = document.getElementById('nina-msgs'), chips = document.getElementById('nina-chips'),
+        form = document.getElementById('nina-form'), inp = document.getElementById('nina-in'),
+        wa = document.getElementById('nina-wa');
+    var NUM = '5491162508286';
+    var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    var HOR = {1:[600,1080], 2:[600,1080], 3:[600,1080], 4:[600,1080], 5:[600,1080], 6:[600,780]};   // minutos desde las 00:00
+    var FERIADO_DESDE = Date.parse('2026-11-07T13:00:00-03:00'), FERIADO_HASTA = Date.parse('2026-11-11T10:00:00-03:00');
+    function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/\b(q|k)\b/g, 'que').replace(/\bkiero\b/g, 'quiero').replace(/\b(xq|pq)\b/g, 'porque'); }
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function waLink(texto){ return 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto); }
+
+    // --- Horario de atención (hora de Argentina, sin horario de verano) ---
+    function atendiendo(ts){
+      var d = new Date(ts - 3 * 3600000), h = HOR[d.getUTCDay()];
+      if (!h || (ts >= FERIADO_DESDE && ts < FERIADO_HASTA)) return false;
+      var m = d.getUTCHours() * 60 + d.getUTCMinutes();
+      return m >= h[0] && m < h[1];
+    }
+    function proximaApertura(ts){
+      var base = new Date(ts - 3 * 3600000); base.setUTCHours(0, 0, 0, 0);
+      for (var i = 0; i <= 14; i++) {
+        var dia = base.getTime() + i * 86400000, h = HOR[new Date(dia).getUTCDay()];
+        if (!h) continue;
+        var abre = dia + h[0] * 60000 + 3 * 3600000;
+        if (abre <= ts || (abre >= FERIADO_DESDE && abre < FERIADO_HASTA)) continue;
+        return abre;
+      }
+      return null;
+    }
+    function cuando(abre, ts){
+      var f = new Date(abre - 3 * 3600000), hoy = new Date(ts - 3 * 3600000);
+      var dif = Math.round((Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), f.getUTCDate()) - Date.UTC(hoy.getUTCFullYear(), hoy.getUTCMonth(), hoy.getUTCDate())) / 86400000);
+      var hora = pad(f.getUTCHours()) + ':' + pad(f.getUTCMinutes());
+      if (dif === 0) return 'hoy a las ' + hora;
+      if (dif === 1) return 'mañana a las ' + hora;
+      return 'el ' + DIAS[f.getUTCDay()] + ' ' + f.getUTCDate() + '/' + (f.getUTCMonth() + 1) + ' a las ' + hora;
+    }
+    function estado(){
+      var ts = Date.now();
+      if (atendiendo(ts)) return 'Ariel está atendiendo ahora.';
+      var a = proximaApertura(ts);
+      return 'Ahora estamos fuera de horario' + (a ? ': Ariel retoma ' + cuando(a, ts) + '.' : '.');
+    }
+
+    // --- Propiedades (las mismas que muestra la página) ---
+    var propiedades = null;
+    // Las propiedades de Ariel (y las de todo el equipo) las lee Equipo, con los datos de Adinco
+    function cargarPropiedades(){ return Promise.resolve([]); }
+    function respPropiedades(){ return Equipo.responder({feats: [], ases: ['ariel']}, {soloBloques: true}); }
+
+    // --- Temas y respuestas (mismo contenido que las preguntas frecuentes) ---
+    var TEMAS = [
+      {id:'requisitos', chip:'Requisitos', kw:['requisito|3','requisitos|3','piden|3','papeles|2','documentacion|2','necesito|1','condiciones|2','como alquilar|3','alquilar una vivienda|3','que piden|4','que necesito|4','necesito para alquilar|4','que papeles|4','que llevo|3','que tengo que llevar|4','proceso|3','pasos|3','como es el proceso|4','que se necesita|4','que hace falta|4'],
+       r:[{p:'Para alquilar una <strong>vivienda</strong>: garantía propietaria de CABA o seguro de caución, comprobante de ingresos, 1 mes de depósito y 1 mes de adelanto. El depósito se abona en efectivo, en billetes de dólar, al momento de la firma.'},{p:'Las condiciones pueden variar según la propiedad. Mirá el detalle en <a href="https://romancifre.com.ar/condiciones/" target="_top">Condiciones de alquiler</a>.'}]},
+      {id:'garantias', chip:'Garantías', kw:['garantia|3','garantias|3','caucion|3','finaer|3','seguro de caucion|3','seguro|1','propietaria|1','inhibicion|3','dominio|2','informe|1','informes|1','fiador|2','garante|3','garantes|3','sin garante|4','sin garantia|4','provincia|2','familiar|2'],
+       r:[{p:'Aceptamos garantía propietaria de CABA, o seguro de caución a través de <strong>FINAER</strong> o <strong>Garantía Ya</strong>.'},{p:'Si elegís el seguro de caución, la preaprobación la gestionás vos como futuro inquilino. Si la garantía es propietaria, el inquilino abona los pedidos de informes de dominio e inhibición.'}]},
+      {id:'costos', chip:'Cuánto pagar para ingresar', kw:['pagar|3','pago|2','ingresar|2','adelanto|3','deposito|3','honorarios|3','comision|3','costo|2','costos|2','efectivo|2','dolares|2','dolar|2','billete|2','billetes|2','firma|1','cuanto necesito|3','gastos|3','gasto|3','que gastos|4','cuanto hay que pagar|4','entrar|2','cobran|2'],
+       r:[{p:'<strong>Vivienda:</strong> 1 mes de adelanto y 1 mes de depósito, equivalente al valor de un mes de alquiler.'},{p:'<strong>Local comercial:</strong> 1 mes de adelanto y 1 mes de depósito. El alquiler es + IVA.'},{p:'<strong>Honorarios:</strong> consultalos con Ariel, así te da el dato exacto de tu caso.'},{p:'El valor publicado es el del alquiler mensual y a eso se suman las expensas de cada unidad. En los locales, el alquiler es además + IVA.'},{p:'El depósito se abona siempre en efectivo, en billetes de dólar, al momento de la firma. Con garantía propietaria, también se abonan los pedidos de informes de dominio e inhibición.'}]},
+      {id:'contrato', chip:'Contrato y actualización', kw:['contrato|3','duracion|3','dura|2','actualiza|3','actualizacion|3','ipc|3','aumento|3','aumenta|3','ajuste|3','trimestral|3','anos|1'],
+       r:[{p:'<strong>Vivienda:</strong> contrato por 2 años. <strong>Local comercial:</strong> 3 años.'},{p:'En ambos casos el alquiler se actualiza cada tres meses según el IPC (Índice de Precios al Consumidor).'}]},
+      {id:'ingresos', chip:'Cómo demostrar ingresos', kw:['ingresos|3','ingreso|2','recibo|5','recibos|5','sueldo|3','independiente|3','monotributo|3','monotributista|3','certificacion|3','contador|3','dependencia|2','tres veces|3','3 veces|3','sociedad|2','srl|2','autonomo|3','autonoma|3','autonomos|3','en negro|4','informal|3','relacion de dependencia|4','cuanto tengo que ganar|5','ganar|3','gano|3'],
+       r:[{p:'<strong>Vivienda:</strong> con los últimos 3 recibos de sueldo, que acrediten tus ingresos. Si sos trabajador independiente, con una certificación de ingresos.'},{p:'<strong>Local comercial:</strong> con ingresos comprobables. Si sos monotributista, independiente o una sociedad (por ejemplo, una SRL), con una certificación de ingresos emitida por contador público.'}]},
+      {id:'mascotas', chip:'Mascotas', kw:['mascota|3','mascotas|3','perro|3','perros|3','gato|3','gatos|3','animal|2','animales|2'],
+       r:[{p:'Depende de cada propiedad: se consulta con el propietario. Consultalo con Ariel.'}]},
+      {id:'local', chip:'Alquilar un local', kw:['local|3','locales|3','comercial|3','comercio|3','negocio|3','rubro|3','iva|2'],
+       r:[{p:'Para <strong>locales comerciales</strong>: contrato por 3 años, actualización trimestral por IPC, garantía propietaria o seguro de caución, 1 mes de depósito (en efectivo, en billetes de dólar, al firmar) y 1 mes de adelanto.'},{p:'El alquiler es + IVA y los honorarios los consultás con Ariel. Si sos monotributista, independiente o sociedad, se pide certificación de ingresos de contador público. Detalle en <a href="https://romancifre.com.ar/condiciones/" target="_top">Condiciones de alquiler</a>.'}]},
+      {id:'visitas', chip:'Coordinar una visita', kw:['visita|3','visitas|3','visitar|3','conocer|3','coordinar|3','agendar|3','turno|3','cita|2','recorrer|2','ir a ver|3','quiero ver|3','conocer la propiedad|4','ver la propiedad|4','ver un departamento|4','ver el departamento|4','puedo ir a ver|4'],
+       r:[{p:'Elegí la propiedad, el día en el calendario y los horarios en que podés. Cada visita dura 15 minutos (los locales, 30). Se abre WhatsApp con tu pedido ya escrito y Ariel te confirma o te propone otro horario.'},{p:'No es una reserva automática. Lo hacés en <a href="#visita">Coordiná tu visita</a>.'}]},
+      {id:'horarios', chip:'Horarios de atención', kw:['horario|3','horarios|3','atienden|3','atencion|3','atender|2','abren|3','abierto|3','cerrado|3','feriado|3','fin de semana|3','sabado|2','domingo|2','que hora|3'],
+       r:function(){ var ts = Date.now(), a = proximaApertura(ts); return [{p:'Ariel atiende de <strong>lunes a viernes de 10 a 18 h</strong> y <strong>sábados de 10 a 13 h</strong>.'},{p: atendiendo(ts) ? 'Ahora está atendiendo: podés escribirle por WhatsApp.' : 'Ahora estamos fuera de horario' + (a ? ': retoma ' + cuando(a, ts) + '.' : '.') + ' Podés dejar tu consulta por WhatsApp y te responde apenas vuelva.'}]; }},
+      {id:'tasacion', chip:'Tasación', kw:['tasacion|3','tasar|3','tasarme|3','valuacion|3','valuar|3','cuanto vale|3','cuanto sale mi|3','vender mi|4','matriculado|3','informe profesional|3','tasan|3','tasaciones|3','vender|3','vendo|3','cuanto puedo pedir|5','cuanto pedir|4','gratis|2','sin cargo|3','cuanto vale mi|4'],
+       r:[{p:'La tasación es <strong>sin cargo</strong> y se hace <strong>en 24 hs</strong>, con un informe profesional firmado por un matriculado.'},{p:'Completá el formulario en <a href="#tasacion">Tasá tu propiedad</a> y elegí cuándo podemos ir a verla.'}]},
+      {id:'servicios', chip:'Servicios para propietarios', kw:['servicios|3','servicio|2','propietario|3','propietarios|3','publicar|3','fotografia|3','fotos|2','360|3','tour|3','matterport|3','ricoh|3','publicidad|3','arquitecto|3','escribania|3','big data|3','market|2','puesta en valor|3','mi propiedad|4','mi departamento|3','mi casa|3','mi inmueble|4','mi local|3','alquilar mi|4','publican|3','publicacion|2','como publican|4','tengo una propiedad|4','soy propietario|4','soy propietaria|4'],
+       r:[{p:'Para propietarios: análisis de mercado con big data, puesta en valor con un arquitecto, tour virtual 360° con tecnología RICOH y MATTERPORT, fotografía inmobiliaria profesional, asesoría integral con convenio con Escribanía y asesoría contable, y publicidad digital para posicionar tu unidad al tope del ranking de los portales.'},{p:'Más en <a href="#agregamos-valor">Agregamos valor a tu inmueble</a>.'}]},
+      {id:'propiedades', chip:'Propiedades disponibles', kw:['propiedades|3','propiedad|2','disponible|3','disponibles|3','departamento|2','departamentos|2','depto|2','deptos|2','alquileres|2','tienen|1','lista|1','precio|2','precios|2','dormitorio|2','dormitorios|2','ambientes|2','que hay|3','oficina|1'],
+       r:respPropiedades},
+      {id:'sucursales', chip:'Sucursales', kw:['sucursal|3','sucursales|3','direccion|3','donde estan|3','ubicacion|3','belgrano|2','colegiales|3','como llegar|3','mapa|2','oficinas|2','donde queda|4','queda|2','como llego|4','llego|3','inmobiliaria|1'],
+       r:[{p:'<strong>Sucursal Belgrano:</strong> Av. Olazábal 2690.<br><strong>Sucursal Colegiales:</strong> Ciudad de la Paz 1384.'},{p:'Mirá el mapa y cómo llegar en <a href="#sucursales">Nuestras sucursales</a>.'}]},
+      {id:'privacidad', chip:'Mis datos', kw:['privacidad|3','datos|2','personales|3','informacion personal|3'],
+       r:[{p:'Usamos tus datos solo para responder tu consulta y coordinar la visita o la tasación. Este chat no guarda lo que escribís: solo le llega a Ariel si vos tocás «Que me contacte Ariel» y aceptás enviar tus datos. Más en el <a href="privacidad.html">aviso de privacidad</a>.'}]},
+      {id:'contacto', chip:'Contacto', kw:['contacto|3','mail|3','correo|3','email|3','instagram|3','telefono|3','celular|2','llamar|3','numero|2'],
+       r:[{p:'Podés escribirle a Ariel por WhatsApp, o por mail a <a href="mailto:ariel@romancifre.com.ar">ariel@romancifre.com.ar</a>. También estamos en <a href="https://www.instagram.com/romancifrepropiedades/" target="_blank" rel="noopener">Instagram</a>.'}]},
+      {id:'humano', chip:null, kw:['persona|3','humano|3','asesora|3','corredor|3','ariel|3','hablar con|3','atienda|2','agente|3','alguien|2','hablar|2'],
+       r:function(){ return [{p:'Claro. ' + estado() + ' Podés escribirle directamente por WhatsApp:'},{a:['Hablar por WhatsApp con Ariel', waLink('Hola Ariel, quiero hablar con vos.')]},{p:'O dejame tus datos y Ariel te escribe él:'},{bt:[['Que me contacte Ariel', pedirContacto]]}]; }},
+      {id:'contactame', chip:null, kw:['contacten|4','contacte|4','contactenme|4','contactame|4','me contacten|5','me llamen|5','llamen|3','llamame|3','que me llamen|5','me escriban|5','escriban|3','dejar mis datos|5','dejo mis datos|5','dejar mi telefono|5','dejar mi numero|5'],
+       r:function(){ return [{p:'Con gusto: dejame tu nombre y celular y le paso tu consulta a Ariel, con lo que hablamos.'},{bt:[['Dejar mis datos', mostrarContacto]]}]; }},
+      {id:'gastos', chip:null, kw:['abl|4','expensas|3','expensa|2','impuestos|3','impuesto inmobiliario|6','inmobiliario|3','expensas ordinarias|5','expensas extraordinarias|5','ordinarias|3','extraordinarias|3','quien paga las expensas|7','quien paga el abl|7','quien paga la luz|7','quien paga el gas|7','quien paga los impuestos|7','quien paga los servicios|7','luz y gas|5','servicio de luz|5','servicios de luz|5','paga la luz|5','pago de luz|5','a cargo del inquilino|6','a cargo del propietario|6','paga el inquilino|6','paga el propietario|6','paga la inquilina|6','servicios paga|6'],
+       r:[{p:'El inquilino tiene a su cargo el pago de las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios de luz y gas.'},{p:'El propietario se hace cargo de las expensas extraordinarias y de los gastos que legalmente le correspondan.'},{p:'Todas estas condiciones quedan detalladas en el contrato de locación. El monto de las expensas depende de cada propiedad: si querés saber el de una, decime cuál.'}]},
+      {id:'temporario', chip:null, kw:['temporario|5','temporarios|5','temporal|5','temporales|5','temporada|4','por dia|4','por semana|4','por noche|4','corto plazo|5','alquiler temporario|6','alquiler temporal|6','airbnb|4','vacaciones|3'],
+       r:[{p:'No tenemos alquileres temporales. Trabajamos con contratos de alquiler de vivienda por 2 años y de local comercial por 3 años.'}]},
+      {id:'reformas', chip:null, kw:['pintar|4','pintura|4','pintarlo|4','pintarla|4','pintado|3','reforma|4','reformas|4','modificar|3','modificaciones|4','hacer cambios|5','hacer arreglos|5','hacer obras|5','puedo arreglar|4','mejoras|3','obra|2','cambiar la cocina|5','cambiar el piso|5'],
+       r:[{p:'Sí, se pueden hacer trabajos de pintura o arreglos en el departamento, siempre que cuentes antes con la autorización del propietario.'},{p:'Cualquier modificación se acuerda antes de realizarla, especialmente si implica cambios en las instalaciones o en las características del inmueble.'}]},
+      {id:'negociable', chip:null, kw:['negociable|6','negociables|6','negociar|6','negociacion|5','rebaja|5','rebajan|5','descuento|5','mejor precio|6','bajan el precio|7','bajar el precio|7','pueden bajar|6','regatear|6','contraoferta|6','ofertar|5','oferta|3','hacer una oferta|7','hacer una propuesta|7','propuesta|2'],
+       r:[{p:'El valor publicado lo define el propietario de cada propiedad. Si querés hacer una propuesta, escribile a Ariel: él lo consulta con el propietario y te confirma.'},{a:['Consultarle a Ariel', waLink('Hola Ariel, quería consultar si el precio es negociable.')]}]},
+      {id:'derivar', chip:null, kw:['rescindir|5','rescision|5','rescindo|5','romper el contrato|6','estudiantes|4','extranjeros|4','extranjero|4','venden|4','comprar|4','compra|3','comision a propietarios|8','honorarios a propietarios|8','cobran a propietarios|8','comision al propietario|8','reparaciones|4','arreglos|3','sublocar|5','subalquilar|5','renovar|4','renovacion|4','prorroga|4'],
+       r:[]},
+      {id:'saludo', chip:null, kw:['hola|3','buenas|3','buen dia|3','buenos dias|3','buenas tardes|3','buenas noches|3','hey|2'],
+       r:function(){ return [{p:'¡Hola! Soy Nina, la asistente virtual de Ariel. ' + estado() + ' Elegí un tema o escribime tu pregunta.'}]; }},
+      {id:'gracias', chip:null, kw:['gracias|3','genial|2','perfecto|2','excelente|2','buenisimo|2','listo|1'],
+       r:[{p:'¡De nada! Si necesitás algo más, estoy acá. Y si querés hablar con Ariel, escribile por WhatsApp.'}]}
+    ];
+    var PRINCIPALES = ['requisitos','garantias','costos','visitas','propiedades','tasacion','horarios'];
+    function tema(id){ for (var i = 0; i < TEMAS.length; i++) if (TEMAS[i].id === id) return TEMAS[i]; }
+
+    // ¿Difieren en una sola letra (de más, de menos o cambiada)? Sirve para errores de tipeo: "requicitos", "depocito".
+    function distancia1(a, b){
+      if (Math.abs(a.length - b.length) > 1) return false;
+      var i = 0; while (i < a.length && i < b.length && a.charAt(i) === b.charAt(i)) i++;
+      if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1);
+      return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+    }
+    // Además de una letra de más, de menos o cambiada, acepta dos letras seguidas intercambiadas ("ambinetes").
+    function parecida(a, b){
+      if (distancia1(a, b)) return true;
+      if (a.length !== b.length) return false;
+      var i = 0; while (i < a.length && a.charAt(i) === b.charAt(i)) i++;
+      return i < a.length - 1 && a.charAt(i) === b.charAt(i + 1) && a.charAt(i + 1) === b.charAt(i) && a.slice(i + 2) === b.slice(i + 2);
+    }
+    // Corrige errores de tipeo en las palabras que se usan para buscar ("domitorios" → "dormitorios").
+    var VOCAB = ['dormitorio','dormitorios','ambiente','ambientes','habitacion','habitaciones','monoambiente','departamento','departamentos','cochera','terraza','ascensor','propiedad','propiedades','amoblado','luminoso','balcon'];
+    var NOFUZZY = ['cuantos','cuantas','cuanto','cuales','donde','quien','quienes'];   // palabras comunes que no se corrigen
+    function corregir(tx){
+      return tx.split(' ').map(function(tk){
+        if (tk.length < 6 || VOCAB.indexOf(tk) > -1 || NOFUZZY.indexOf(tk) > -1) return tk;
+        for (var i = 0; i < VOCAB.length; i++) if (VOCAB[i].length >= 6 && parecida(tk, VOCAB[i])) return VOCAB[i];
+        return tk;
+      }).join(' ');
+    }
+    function puntuarLista(tx, lista, minimo){
+      var tokens = tx.split(' '), mejor = null, puntos = 0;
+      lista.forEach(function(tm){
+        var frases = 0, porPalabra = {};   // cada palabra del mensaje cuenta una sola vez, con su mejor coincidencia
+        tm.kw.forEach(function(k){
+          var pr = k.split('|'), w = +pr[1] || 1, kw = pr[0];
+          if (kw.indexOf(' ') > -1) { if (tx.indexOf(kw) > -1) frases += w + 1; return; }
+          for (var i = 0; i < tokens.length; i++) {
+            var tk = tokens[i];
+            if (tk === kw || (tk.length >= 5 && kw.length >= 5 && (tk.indexOf(kw) === 0 || kw.indexOf(tk) === 0)) || (tk.length >= 6 && kw.length >= 6 && NOFUZZY.indexOf(tk) < 0 && parecida(tk, kw))) {
+              if (!porPalabra[i] || porPalabra[i] < w) porPalabra[i] = w;
+              break;
+            }
+          }
+        });
+        var s = frases; for (var q in porPalabra) s += porPalabra[q];
+        if (s > puntos) { puntos = s; mejor = tm; }
+      });
+      return puntos >= minimo ? mejor : null;
+    }
+    function puntuar(tx){ return puntuarLista(tx, TEMAS, 2); }
+
+    // --- Datos de cada propiedad (salen de propiedades.json) ---
+    var hist = [], enviado = false;   // la conversación vive solo en esta pestaña; se envía únicamente si la persona lo pide
+    var ultima = null;   // última propiedad de la que se habló: sirve para preguntas de seguimiento
+    var STOP = ['avenida','calle','piso','dpto','depto','departamento','local','pasaje'];
+    function etiq(x){ return x.tipo + ' · ' + x.direccion; }
+    function dinero(n){ return '$ ' + Number(n).toLocaleString('es-AR'); }
+    function fmt(v){ if (v === true) return 'Sí'; if (v === false) return 'No'; if (v === null || v === undefined || v === '') return null; return String(v); }
+    function dato(key){ return function(x){ return fmt(x[key]); }; }
+    var ATRIBUTOS = [
+      {id:'precio', label:'Alquiler', chip:'Precio', kw:['precio|3','precios|3','cuesta|3','cuanto sale|4','cuanto cuesta|4','cuanto es|2','valor|2','vale|3','monto|2'],
+       val:function(x){ return x.precio ? dinero(x.precio) + ' por mes, más ' + (x.tipo === 'Local' ? 'IVA y ' : '') + 'expensas' + (x.expensas && typeof x.expensas === 'number' ? ' (expensas: ' + dinero(x.expensas) + ' por mes)' : '') : null; }},
+      {id:'expensas', label:'Expensas', chip:'Expensas', kw:['expensa|3','expensas|3'],
+       val:function(x){ if (!x.expensas) return null; return (typeof x.expensas === 'number' ? dinero(x.expensas) + ' por mes' : String(x.expensas)) + ' (se suman al alquiler)'; }},
+      {id:'superficie', label:'Superficie', chip:'Superficie', kw:['metros|3','m2|3','superficie|3','tamano|3','metraje|3','cuantos metros|4','grande|2'],
+       val:function(x){ if (x.m2) return fmt(x.m2); var m = /(\d+)\s*m²/i.exec(x.detalle || ''); return m ? m[1] + ' m²' : null; }},
+      {id:'ambientes', label:'Ambientes', chip:'Ambientes', kw:['ambientes|3','ambiente|3','dormitorios|3','dormitorio|3','dorm|3','habitaciones|3','habitacion|3','cuartos|3','cuarto|2'],
+       val:function(x){ var a = []; if (x.ambientes) a.push(x.ambientes + ' ambientes'); if (x.dorm) a.push(x.dorm + (x.dorm == 1 ? ' dormitorio' : ' dormitorios')); return a.length ? a.join(', ') : null; }},
+      {id:'banos', label:'Baños', chip:'Baños', kw:['bano|3','banos|3'], val:dato('banos')},
+      {id:'cochera', label:'Cochera', chip:'Cochera', kw:['cochera|3','cocheras|3','garage|3','garaje|3','estacionamiento|3','guardar el auto|4'], val:dato('cochera')},
+      {id:'baulera', label:'Baulera', chip:'Baulera', kw:['baulera|3','bauleras|3','baulero|3'], val:dato('baulera')},
+      {id:'balcon', label:'Balcón, terraza o patio', chip:'Balcón o patio', kw:['balcon|3','terraza|3','patio|3','jardin|3','parrilla|3','quincho|3','espacio exterior|4'], val:dato('balcon')},
+      {id:'piso', label:'Piso', chip:'Piso', kw:['piso|3','planta|2','que piso|4','altura|2'], val:dato('piso')},
+      {id:'ascensor', label:'Ascensor', chip:'Ascensor', kw:['ascensor|3','escalera|2','escaleras|2'], val:dato('ascensor')},
+      {id:'luz', label:'Luminosidad y orientación', chip:'Luminosidad', kw:['luminoso|3','luminosa|3','luz|2','sol|2','orientacion|3','frente|2','contrafrente|3','ventanas|2','ventilacion|2','oscuro|2'], val:dato('luminosidad')},
+      {id:'antiguedad', label:'Antigüedad', chip:'Antigüedad', kw:['antiguedad|3','antiguo|2','estrenar|3','a estrenar|3','construccion|2'], val:dato('antiguedad')},
+      {id:'amoblado', label:'Amoblado y equipamiento', chip:'Amoblado', kw:['amoblado|3','amueblado|3','muebles|3','equipado|3','cocina|2','heladera|3','lavarropas|2','vacio|2'], val:dato('amoblado')},
+      {id:'aire', label:'Aire acondicionado', chip:'Aire acondicionado', kw:['aire|3','acondicionado|3','split|3'], val:dato('aire')},
+      {id:'calefaccion', label:'Calefacción', chip:'Calefacción', kw:['calefaccion|3','calefactor|3','estufa|2','gas|2','radiador|2','losa radiante|4'], val:dato('calefaccion')},
+      {id:'servicios', label:'Servicios', chip:'Servicios', kw:['servicios|3','incluye|2','incluido|3','incluidos|3','agua|2','internet|2','abl|3','impuestos|3'], val:dato('servicios')},
+      {id:'uso', label:'Uso y habilitación', chip:'Uso y habilitación', kw:['rubro|3','rubros|3','habilitacion|3','habilitado|3','actividad|3','gastronomia|3','uso|2','vidriera|3','salida de humo|4','consultorio|3','apto|2'], val:dato('uso')},
+      {id:'mascotas', label:'Mascotas', chip:'Mascotas', kw:['mascota|3','mascotas|3','perro|3','perros|3','gato|3','gatos|3'],
+       val:function(x){ return fmt(x.mascotas); }},
+      {id:'disponibilidad', label:'Disponibilidad', chip:'Disponibilidad', kw:['disponible|3','disponibilidad|3','a partir de cuando|4','desde cuando|4','cuando puedo|3','cuando se puede|3','cuando esta|3','ingreso inmediato|4','libre|2','mudar|3','mudarme|3','entrega|3','ocupada|3','ocupado|3','desocupada|3','alquilada|3','alquilado|3'], val:dato('disponibilidad')},
+      {id:'visita', label:'Coordinar visita', chip:'Coordinar visita', kw:['visita|3','visitar|3','visitas|3','conocer|3','coordinar|3','recorrer|3','ir a ver|4','quiero ver|4','agendar|3'], val:function(){ return null; }}
+    ];
+    function atributo(id){ for (var i = 0; i < ATRIBUTOS.length; i++) if (ATRIBUTOS[i].id === id) return ATRIBUTOS[i]; }
+
+    // Reconoce de qué propiedad se habla: por número de puerta, por la calle, o por una pista (local, departamento, cantidad de dormitorios)
+    function palabrasCalle(x){ return norm(x.direccion).split(' ').filter(function(w){ return w.length >= 4 && !/^\d+$/.test(w) && STOP.indexOf(w) < 0; }); }
+    function numeroCasa(x){ var m = norm(x.direccion).match(/\b\d{3,5}\b/); return m ? m[0] : ''; }
+    function refinar(tx, tokens, c){
+      var f = c, t;
+      if (tokens.indexOf('local') > -1 || tokens.indexOf('locales') > -1) { t = f.filter(function(x){ return x.tipo === 'Local'; }); if (t.length) f = t; }
+      else if (/\b(departamento|departamentos|depto|deptos|dpto|depa|depas)\b/.test(tx)) { t = f.filter(function(x){ return x.tipo === 'Departamento'; }); if (t.length) f = t; }
+      var m = /\b(\d) (dorm|dormitorio|dormitorios)\b/.exec(tx);
+      if (m) { t = f.filter(function(x){ return x.dorm == +m[1]; }); if (t.length) f = t; }
+      return f;
+    }
+    function detectarProp(tx, l){
+      var tokens = tx.split(' ');
+      var numeros = tokens.filter(function(w){ return /^\d{3,5}$/.test(w); });
+      var porNum = l.filter(function(x){ var n = numeroCasa(x); return n && numeros.indexOf(n) > -1; });
+      if (porNum.length === 1) return {uno: porNum[0]};
+      if (porNum.length > 1) {
+        var porCalleNum = porNum.filter(function(x){ return palabrasCalle(x).some(function(w){ return tokens.indexOf(w) > -1; }); });
+        if (porCalleNum.length === 1) return {uno: porCalleNum[0]};
+        if (porCalleNum.length > 1) return {varias: porCalleNum};
+      }
+      if (numeros.length) return null;   // menciona otra numeración (por ej. una sucursal): no es una de las propiedades
+      var c = l.filter(function(x){ return palabrasCalle(x).some(function(w){ return tokens.some(function(tk){ return tk === w || (tk.length >= 5 && w.length >= 5 && (tk.indexOf(w) === 0 || w.indexOf(tk) === 0)); }); }); });
+      if (c.length > 1) c = refinar(tx, tokens, c);
+      return c.length === 1 ? {uno: c[0]} : (c.length > 1 ? {varias: c} : null);
+    }
+    function porPista(tx, l){
+      var c = refinar(tx, tx.split(' '), l);
+      return c.length === 1 && c.length < l.length ? c[0] : null;
+    }
+    function extraDe(x, tx){
+      var tokens = tx.split(' '), lista = x.extra || [];
+      for (var i = 0; i < lista.length; i++) {
+        var ks = String(lista[i].kw || '').split(',');
+        for (var j = 0; j < ks.length; j++) {
+          var k = norm(ks[j]); if (!k) continue;
+          if (k.indexOf(' ') > -1 ? tx.indexOf(k) > -1 : tokens.indexOf(k) > -1) return lista[i].a;
+        }
+      }
+      return null;
+    }
+    // --- Búsqueda: "busco un 2 ambientes con patio" ---
+    var NUMS = {un:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5};
+    var RE_AMB = /\b(\d|un|uno|dos|tres|cuatro|cinco) (ambiente|ambientes|amb)\b/;
+    var RE_DORM = /\b(\d|un|uno|dos|tres|cuatro) (dorm|dormitorio|dormitorios|habitacion|habitaciones|cuarto|cuartos)\b/;
+    var BUSCABLES = {cochera:'cochera', balcon:'patio, balcón o terraza', ascensor:'ascensor', amoblado:'amoblado', aire:'aire acondicionado', calefaccion:'calefacción'};
+    var KEYS = {cochera:'cochera', balcon:'balcon', ascensor:'ascensor', amoblado:'amoblado', aire:'aire', calefaccion:'calefaccion'};
+    function numero(s){ return /^\d$/.test(s) ? +s : NUMS[s]; }
+    function criterios(texto, tx){
+      var cr = {feats: []}, m;
+      if (/\bmonoambiente/.test(tx)) cr.amb = 1;
+      if ((m = RE_AMB.exec(tx))) cr.amb = numero(m[1]);
+      if ((m = RE_DORM.exec(tx))) cr.dorm = numero(m[1]);
+      if (/\b(local|locales)\b/.test(tx)) cr.tipo = 'Local';
+      else if (/\b(departamento|departamentos|depto|deptos|dpto|depa|depas)\b/.test(tx)) cr.tipo = 'Departamento';
+      m = /(hasta|menos de|maximo|max|presupuesto de|no mas de)\s*\$?\s*([\d.]+)\s*(mil|millon|millones)?/i.exec(String(texto).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''));
+      if (m) { var n = +m[2].replace(/\./g, ''); if (m[3] === 'mil') n *= 1000; else if (m[3]) n *= 1000000; else if (n < 10000) n *= 1000; if (n >= 100000) cr.max = n; }
+      Object.keys(BUSCABLES).forEach(function(id){ if (puntuarLista(tx, [atributo(id)], 2)) cr.feats.push(id); });
+      var verbo = /\b(busco|buscando|busca|necesito|necesitamos|buscamos|quiero|queria|quisiera|quisieramos|tienen|tenes|tenemos|hay|alguno|alguna|disponible|disponibles)\b/.test(tx);
+      cr.fuerte = !!(cr.amb || cr.dorm || cr.max || (verbo && (cr.feats.length || cr.tipo)));
+      return cr.fuerte ? cr : null;
+    }
+    function describir(cr){
+      var d = [];
+      if (cr.amb) d.push(cr.amb === 1 ? 'monoambiente' : cr.amb + ' ambientes');
+      if (cr.dorm) d.push(cr.dorm + (cr.dorm === 1 ? ' dormitorio' : ' dormitorios'));
+      if (cr.tipo) d.push(cr.tipo === 'Local' ? 'local' : 'departamento');
+      cr.feats.forEach(function(f){ d.push('con ' + BUSCABLES[f]); });
+      if (cr.max) d.push('hasta ' + dinero(cr.max) + ' por mes');
+      return d.join(', ');
+    }
+    function coincide(x, cr){
+      if (cr.tipo && x.tipo !== cr.tipo) return false;
+      if ((cr.amb || cr.dorm) && x.tipo === 'Local') return false;
+      if (cr.dorm && x.dorm != cr.dorm) return false;
+      if (cr.amb) {
+        if (x.ambientes) { if (+x.ambientes !== cr.amb) return false; }
+        else if (x.dorm === undefined || x.dorm !== Math.max(cr.amb - 1, 0)) return false;   // 2 ambientes = 1 dormitorio
+      }
+      if (cr.max && x.precio && x.precio > cr.max) return false;
+      for (var i = 0; i < cr.feats.length; i++) { var v = x[KEYS[cr.feats[i]]]; if (v === false || /^no\b/i.test(String(v))) return false; }
+      return true;
+    }
+    function conocidos(x, cr){ return cr.feats.filter(function(f){ var v = x[KEYS[f]]; return v !== undefined && v !== null && v !== ''; }).length; }
+    function respBusqueda(lista, cr, texto){
+      var res = lista.filter(function(x){ return coincide(x, cr); });
+      res.sort(function(a, b){ return conocidos(b, cr) - conocidos(a, cr); });
+      var desc = describir(cr), faltan = false, bloquesR;
+      var consulta = {a: ['Dejarle mi búsqueda a Ariel', waLink('Hola Ariel, estoy buscando: ' + texto)]};
+      function botones(l){ return {bt: l.map(function(x){ return [x.direccion + ' (' + x.tipo.toLowerCase() + ')', function(){ agregar('yo', 'Quiero saber de ' + x.direccion); respProp(x, null, 'Quiero saber de ' + x.direccion); }]; })}; }
+      if (!res.length) {
+        bloquesR = [{p: 'Hoy no tengo una propiedad que cumpla con lo que buscás (' + esc(desc) + '). Son las que tengo disponibles:'}, botones(lista), {p: 'Si querés, dejale tu búsqueda a Ariel y te avisa cuando entre algo así.'}, consulta];
+      } else {
+        var lineas = res.map(function(x){
+          var det = [x.detalle || x.m2, x.precio ? dinero(x.precio) + ' por mes' + (x.tipo === 'Local' ? ' + IVA' : '') + ' + expensas' : ''].filter(Boolean).join(' · ');
+          var fs = cr.feats.map(function(f){ var v = x[KEYS[f]]; if (v === undefined || v === null || v === '') { faltan = true; return esc(BUSCABLES[f]) + ': a confirmar'; } return esc(BUSCABLES[f]) + ': ' + esc(fmt(v)); });
+          return '<strong>' + esc(etiq(x)) + '</strong><br>' + esc(det) + (fs.length ? '<br>' + fs.join('<br>') : '');
+        });
+        bloquesR = [{p: 'Con lo que buscás (' + esc(desc) + ') tengo ' + (res.length === 1 ? '1 opción' : res.length + ' opciones') + ':'}, {ul: lineas}];
+        if (faltan) bloquesR.push({p: 'De algunas todavía no tengo cargado ese dato: Ariel te lo confirma.'});
+        bloquesR.push({p: 'Tocá una para ver más:'}, botones(res), consulta);
+      }
+      agregar('bot', bloques(bloquesR)); ultima = null; pintarChips();
+    }
+    // --- "Que me contacte Ariel": deja nombre y celular, y la conversación llega a Ariel (solo si la persona acepta) ---
+    function transcripcion(){ var s = hist.map(function(h){ return (h.yo ? 'Persona: ' : 'Nina: ') + h.t; }).join('\n'); return s.length > 3500 ? '…' + s.slice(-3500) : s; }
+    function preguntasPersona(){ return hist.filter(function(h){ return h.yo; }).map(function(h){ return h.t; }).join(' / ').slice(0, 350); }
+    function mostrarContacto(){
+      if (enviado) { agregar('bot', bloques([{p: 'Ya le llegó tu consulta a Ariel: te va a escribir por WhatsApp.'}])); return; }
+      var d = document.createElement('div'); d.className = 'nina-lead';
+      d.innerHTML = '<p>Dejame tus datos y le paso tu consulta a Ariel con lo que hablamos, así te escribe directamente.</p>' +
+        '<label>Nombre<input type="text" name="n" autocomplete="name" maxlength="80"></label>' +
+        '<label>Celular (con característica)<input type="tel" name="c" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="11 1234 5678"></label>' +
+        '<label class="chk"><input type="checkbox" name="ok"><span>Acepto que Ariel reciba mis datos y esta conversación para contactarme. <a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></span></label>' +
+        '<p class="lead-err" role="alert" hidden></p><button type="button" class="nina-btn alt lead-go">Enviar a Ariel</button>';
+      agregar('bot nm-nohist', d);
+      var go = d.querySelector('.lead-go'), err = d.querySelector('.lead-err');
+      function falla(tx){ err.textContent = tx; err.hidden = false; msgs.scrollTop = msgs.scrollHeight; }
+      go.addEventListener('click', function(){
+        var n = d.querySelector('[name=n]').value.trim(), c = d.querySelector('[name=c]').value.trim(), ok = d.querySelector('[name=ok]').checked;
+        if (n.length < 2) return falla('Escribí tu nombre.');
+        if (c.replace(/\D/g, '').length < 8) return falla('Revisá el celular: tiene que incluir la característica.');
+        if (!ok) return falla('Para enviarlo tenés que aceptar el uso de tus datos.');
+        err.hidden = true; go.disabled = true; go.textContent = 'Enviando…';
+        var datos = {'Nombre': n, 'Celular': c, 'Propiedad consultada': ultima ? etiq(ultima) + (ultima.link ? ' ' + ultima.link : '') : '', 'Conversación': transcripcion(), 'Origen': 'Nina (chat de la página)', 'Consentimiento': 'Aceptó el aviso de privacidad'};
+        var envio = window.rcEnviar ? window.rcEnviar('Consulta desde Nina: ' + n, datos) : Promise.resolve({ok: false, sinServicio: true});
+        envio.then(function(r){
+          d.innerHTML = '';
+          if (r.ok) {
+            enviado = true;
+            d.appendChild(bloques([{p: '¡Listo, ' + esc(n) + '! Ariel recibió tu consulta y te escribe por WhatsApp. ' + esc(estado())}]));
+          } else {
+            var pp = preguntasPersona();
+            d.appendChild(bloques([
+              {p: r.sinServicio ? 'Para que Ariel te contacte, mandale este mensaje por WhatsApp (ya está escrito con tus datos):' : 'No pude enviarlo desde acá. Mandáselo a Ariel por WhatsApp, ya está escrito con tus datos:'},
+              {a: ['Enviar a Ariel por WhatsApp', waLink('Hola Ariel, soy ' + n + ' (' + c + '). Hablé con Nina' + (ultima ? ' sobre ' + etiq(ultima) : '') + (pp ? ': ' + pp : '') + '. Quiero que me contacten.')]}
+            ]));
+          }
+          msgs.scrollTop = msgs.scrollHeight;
+        });
+      });
+      setTimeout(function(){ var f = d.querySelector('[name=n]'); if (f) f.focus(); }, 60);
+    }
+    function pedirContacto(){ agregar('yo nm-nohist', 'Quiero que Ariel me contacte'); setTimeout(mostrarContacto, 250); }
+    function titulo(x){ return '<strong>' + esc(etiq(x)) + '</strong>'; }
+    function resumenProp(x){
+      var det = [x.barrio, x.detalle || x.m2].filter(Boolean).join(' · ');
+      var res = [{p: titulo(x) + (det ? '<br>' + esc(det) : '')}];
+      var lineas = [];
+      ['precio','expensas','banos','piso','cochera','baulera','balcon','ascensor','luz','antiguedad','amoblado','aire','calefaccion','servicios','uso','mascotas','disponibilidad'].forEach(function(id){
+        var a = atributo(id), v = a.val(x); if (v) lineas.push('<strong>' + esc(a.label) + ':</strong> ' + esc(v));
+      });
+      if (lineas.length) res.push({ul: lineas});
+      if (x.link) res.push({p: '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">Ver publicación completa</a>'});
+      res.push({p: 'Preguntame lo que quieras de esta propiedad, o coordiná una visita.'});
+      return res;
+    }
+    // Otros datos que se mencionan en la misma pregunta (por ejemplo "cochera o baulera").
+    function otrosAtributos(tx, a){
+      return ATRIBUTOS.filter(function(o){ return o.id !== a.id && o.id !== 'visita' && o.id !== 'precio' && puntuarLista(tx, [o], 3); }).slice(0, 3);
+    }
+    function respProp(x, a, pregunta){
+      var tx = norm(pregunta), res;
+      var extra = extraDe(x, tx);
+      if (extra) res = [{p: titulo(x) + '<br>' + esc(extra)}];
+      else if (a && a.id === 'visita') res = [{p: 'Para visitar <strong>' + esc(etiq(x)) + '</strong>, escribile a Ariel con la propiedad ya indicada, o pedí tu horario desde <a href="#visita">Coordiná tu visita</a>.'}, {a: ['Pedir visita por WhatsApp', waLink('Hola Ariel, quiero coordinar una visita. Propiedad: ' + etiq(x) + (x.link ? ' ' + x.link : ''))]}];
+      else if (a) {
+        var juntos = [a].concat(otrosAtributos(corregir(norm(pregunta)), a));
+        var filasD = juntos.map(function(at){ return {at: at, v: at.val(x)}; });
+        var conDato = filasD.filter(function(f){ return f.v; }), sinDato = filasD.filter(function(f){ return !f.v; });
+        var general = (juntos.some(function(at){ return at.id === 'expensas' || at.id === 'servicios'; }) && sinDato.length) ? [{p: 'En general, el inquilino paga las expensas ordinarias, el ABL, el impuesto inmobiliario y la luz y el gas; el propietario se hace cargo de las expensas extraordinarias.'}] : [];
+        if (!sinDato.length) res = [{p: titulo(x) + '<br>' + conDato.map(function(f){ return esc(f.at.label) + ': ' + esc(f.v); }).join('<br>')}];
+        else res = general.concat(
+          conDato.length ? [{p: titulo(x) + '<br>' + conDato.map(function(f){ return esc(f.at.label) + ': ' + esc(f.v); }).join('<br>')}] : [],
+          [{p: (conDato.length ? 'Lo demás' : 'De <strong>' + esc(etiq(x)) + '</strong>') + ' (' + sinDato.map(function(f){ return esc(f.at.label.toLowerCase()); }).join(', ') + ') no lo tengo cargado. Ariel te lo confirma:'},
+           {a: ['Consultarle a Ariel', waLink('Hola Ariel, le pregunté a Nina por ' + etiq(x) + ': "' + pregunta + '" y no tenía el dato.')]}]);
+      } else res = resumenProp(x);
+      agregar('bot', bloques(res)); ultima = x; pintarChipsProp(x);
+    }
+    function preguntarCual(cands, a, pregunta){
+      agregar('bot', bloques([{p: '¿De cuál propiedad?'}, {bt: cands.map(function(x){ return [x.direccion + ' (' + x.tipo.toLowerCase() + ')', function(){ agregar('yo', x.direccion); respProp(x, a, pregunta); }]; })}]));
+    }
+
+    // --- Interfaz ---
+    function bloques(arr){
+      var d = document.createElement('div');
+      arr.forEach(function(b){
+        if (b.p) { var p = document.createElement('p'); p.innerHTML = b.p; d.appendChild(p); }
+        else if (b.ul) { var u = document.createElement('ul'); b.ul.forEach(function(h){ var li = document.createElement('li'); li.innerHTML = h; u.appendChild(li); }); d.appendChild(u); }
+        else if (b.bt) { b.bt.forEach(function(x){ var bb = document.createElement('button'); bb.type = 'button'; bb.className = 'nina-btn alt'; bb.textContent = x[0]; bb.addEventListener('click', x[1]); d.appendChild(bb); }); }
+        else if (b.a) { var a = document.createElement('a'); a.className = 'nina-btn'; a.href = b.a[1]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = b.a[0]; d.appendChild(a); }
+      });
+      return d;
+    }
+    function textoPlano(el){
+      var c = el.cloneNode(true);
+      [].forEach.call(c.querySelectorAll('p,li,button'), function(e){ e.appendChild(document.createTextNode(' ')); });
+      [].forEach.call(c.querySelectorAll('br'), function(e){ e.parentNode.replaceChild(document.createTextNode(' '), e); });
+      return String(c.textContent).replace(/\s+/g, ' ').trim();
+    }
+    function agregar(clase, contenido){
+      var m = document.createElement('div'); m.className = 'nm ' + clase;
+      if (typeof contenido === 'string') m.textContent = contenido; else m.appendChild(contenido);
+      if (clase.indexOf('nm-esc') < 0 && clase.indexOf('nm-nohist') < 0) hist.push({yo: clase.split(' ')[0] === 'yo', t: textoPlano(m).slice(0, 500)});
+      msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m;
+    }
+    function responderConTema(tm){
+      ultima = null; if (tm.id !== 'propiedades') pintarChips();
+      var r = typeof tm.r === 'function' ? tm.r() : tm.r;
+      return Promise.resolve(r).then(function(arr){ agregar('bot', bloques(arr)); });
+    }
+    // Insultos y malas palabras: Nina no los contesta ni los comenta; responde una sola línea neutra y vuelve al tema.
+    var RE_INSULTO = /\b(put[oa]s?|putit[oa]s?|hdp|lpm|ctm|hij[oa] de put\w*|la put\w*|concha\w*|conchetumare|forr[oa]\w*|pelotud\w*|boludo\w*|boluda\w*|idiot\w*|imbecil\w*|estupid\w*|tarad[oa]s?|inutil\w*|basura|mierda|mogolic\w*|retrasad[oa]s?|sorete|pij[ao]s?|verga|garch[ao]s?|trolo\w*)\b/;
+    function esInsulto(texto){ return RE_INSULTO.test(norm(texto)); }
+    function respuestaInsulto(){
+      agregar('bot nm-nohist', bloques([{p: 'No puedo responder mensajes con insultos. Si tenés una consulta sobre alquileres, visitas o tasaciones, escribila y te ayudo.'}]));
+    }
+    function sinRespuesta(pregunta){
+      agregar('bot', bloques([
+        {p: 'Eso no lo sé. Te recomiendo consultarlo con Ariel: escribile por WhatsApp y le llega tu pregunta.'},
+        {a: ['Preguntarle a Ariel', waLink('Hola Ariel, le pregunté a Nina: "' + pregunta + '" y no tenía la respuesta.')]},
+        {bt: [['Que me contacte Ariel', pedirContacto]]}
+      ]));
+    }
+    function pintarChips(){
+      chips.innerHTML = '';
+      PRINCIPALES.forEach(function(id){
+        var tm = tema(id), b = document.createElement('button'); b.type = 'button'; b.textContent = tm.chip;
+        b.addEventListener('click', function(){ preguntar(tm.chip, tm); });
+        chips.appendChild(b);
+      });
+      var c = document.createElement('button'); c.type = 'button'; c.textContent = 'Que me contacte Ariel'; c.addEventListener('click', pedirContacto); chips.appendChild(c);
+    }
+    function pintarChipsProp(x){
+      chips.innerHTML = '';
+      function chip(txt, fn){ var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.addEventListener('click', fn); chips.appendChild(b); }
+      ATRIBUTOS.forEach(function(a){ if (a.id !== 'precio' && a.id !== 'visita' && a.val(x)) chip(a.chip, function(){ preguntar(a.chip + ' de ' + x.direccion, null, {prop: x, attr: a}); }); });
+      chip('Coordinar visita', function(){ preguntar('Quiero visitar ' + x.direccion, null, {prop: x, attr: atributo('visita')}); });
+      chip('Que me contacte Ariel', pedirContacto);
+      chip('Otra propiedad', function(){ ultima = null; pintarChips(); preguntar('Ver otras propiedades', tema('propiedades')); });
+      chip('Volver a los temas', function(){ ultima = null; pintarChips(); });
+    }
+    /* ===== Propiedades de todo el equipo: Nina las lee y recomienda algo parecido (mismo origen de datos que el portal) ===== */
+    var Equipo = (function(){
+      var BASE = 'https://romancifrepropiedades-sketch.github.io/';
+      var PORTAL = 'https://romancifre.com.ar/propiedades/';
+      var ASES = [
+        {id:'magali', nombre:'Magali', wa:'5491140827284', json:BASE + 'magali-romancifre/propiedades.json', pagina:'https://romancifre.com.ar/magali/'},
+        {id:'yesica', nombre:'Yesica', wa:'5491121641641', json:BASE + 'yesica-romancifre/propiedades.json', pagina:'https://romancifre.com.ar/yesica/'},
+        {id:'ariel', nombre:'Ariel', wa:'5491162508286', json:BASE + 'propiedades-romancifre/data/ariel.json', pagina:'https://romancifre.com.ar/ariel/'},
+        {id:'milagros', nombre:'Milagros', wa:'5491121641671', json:BASE + 'propiedades-romancifre/milagros/propiedades.json', pagina:'https://romancifre.com.ar/milagros/'}
+      ];
+      var ZONAS = {belgrano:'n', colegiales:'n', nunez:'n', palermo:'n', saavedra:'n', 'villa urquiza':'n', 'villa crespo':'n', recoleta:'n', retiro:'c', monserrat:'c', 'san nicolas':'c', microcentro:'c', centro:'c', 'puerto madero':'c', 'san telmo':'c', 'parque patricios':'s', flores:'o', caballito:'o', 'la plata':'lp', 'san isidro':'zn', 'san martin':'zn', escobar:'zn', tigre:'zn', nordelta:'zn', 'vicente lopez':'zn', olivos:'zn'};
+      var GRUPOS = [['Departamento', 'PH', 'Casa'], ['Local', 'Oficina'], ['Galpón', 'Depósito']];
+      var FEATS = {
+        cochera: {txt:'cochera', re:/\b(cochera|cocheras|garage|garaje)\b/}, balcon: {txt:'balcón', re:/\bbalcon\b/}, terraza: {txt:'terraza', re:/\bterraza\b/},
+        patio: {txt:'patio o jardín', re:/\b(patio|jardin)\b/}, ascensor: {txt:'ascensor', re:/\bascensor\b/}, pileta: {txt:'pileta', re:/\b(pileta|piscina)\b/},
+        parrilla: {txt:'parrilla', re:/\b(parrilla|quincho)\b/}, aire: {txt:'aire acondicionado', re:/\b(aire acondicionado|split)\b/}, seguridad: {txt:'seguridad', re:/\b(seguridad|vigilancia)\b/},
+        gimnasio: {txt:'gimnasio', re:/\b(gimnasio|gym)\b/}, sum: {txt:'SUM', re:/\bsum\b/}, lavadero: {txt:'lavadero', re:/\blavadero\b/}
+      };
+      var items = null, cargando = null;
+      function sn(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+      function e(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function num(n){ return Number(n).toLocaleString('es-AR'); }
+      function pj(url){ return fetch(url + (url.indexOf('?') < 0 ? '?t=' + Math.floor(Date.now() / 600000) : ''), {cache: 'no-cache'}).then(function(r){ if (!r.ok) throw 0; return r.json(); }); }
+      function normalizar(x, a, enr){
+        var ee = enr[((x.link || '').match(/--(\d+)$/) || [])[1]] || {};
+        if (ee.activo === false) return null;
+        x = Object.assign({}, ee, x);
+        var det = String(x.detalle || '');
+        var dorm = typeof x.dorm === 'number' ? x.dorm : (/monoamb/i.test(det) ? 0 : null);
+        var amb = x.ambientes != null && !isNaN(Number(x.ambientes)) ? Number(x.ambientes) : (dorm !== null ? (dorm === 0 ? 1 : dorm + 1) : null);
+        if (/^(Local|Oficina|Cochera|Terreno|Galpón|Depósito|Edificio)$/.test(x.tipo || '')) { amb = null; dorm = null; }
+        var car = (x.caracteristicas || []).map(sn);
+        var coch = typeof x.cocheras === 'number' ? x.cocheras : (x.cochera && !/^no\b/i.test(String(x.cochera)) ? 1 : 0);
+        return {op: x.operacion || 'alquiler', tipo: x.tipo || 'Propiedad', dir: x.dir_oculta ? '' : (x.direccion || ''), barrio: x.barrio || '', precio: x.precio || 0,
+          moneda: x.moneda || (x.operacion === 'venta' ? 'USD' : 'ARS'), amb: amb, dorm: dorm, link: x.link || '', car: car, coch: coch,
+          txt: sn([x.descripcion, x.titulo, det, x.balcon, x.ascensor, x.aire, x.patio].join(' ')), a: a};
+      }
+      function cargar(){
+        if (items) return Promise.resolve(items);
+        if (cargando) return cargando;
+        cargando = pj(BASE + 'propiedades-romancifre/adinco.json').catch(function(){ return {}; }).then(function(j){
+          var enr = (j && j.avisos) || {};
+          return Promise.all(ASES.map(function(a){
+            return pj(a.json).then(function(l){ return l.map(function(x){ return normalizar(x, a, enr); }).filter(Boolean); }).catch(function(){ return []; });
+          }));
+        }).then(function(ls){ items = [].concat.apply([], ls); return items; });
+        return cargando;
+      }
+      function zona(b){ b = sn(b); for (var k in ZONAS) if (b.indexOf(k) > -1) return ZONAS[k]; return null; }
+      function mismoBarrio(a, b){ a = sn(a); b = sn(b); return !!a && !!b && (a === b || a.indexOf(b) > -1 || b.indexOf(a) > -1); }
+      function compat(a, b){ if (a === b) return 2; for (var i = 0; i < GRUPOS.length; i++) if (GRUPOS[i].indexOf(a) > -1 && GRUPOS[i].indexOf(b) > -1) return 1; return 0; }
+      function tiene(x, f){
+        if (f === 'cochera') return x.tipo === 'Cochera' || x.coch > 0 || x.car.indexOf('cochera') > -1 || FEATS.cochera.re.test(x.txt) ? true : null;
+        if (x.car.indexOf(f) > -1 || FEATS[f].re.test(x.txt)) return true;
+        return null;   // no figura: a confirmar con el asesor
+      }
+      // Entiende "busco un 2 ambientes en Belgrano con cochera hasta 120 mil dólares"
+      function parsear(texto, hayTema){
+        var tx = ' ' + sn(texto) + ' ', cr = {feats: [], ases: []}, m;
+        if (/\b(vender|vendo|vendemos|tasar|tasarme|tasacion|alquilar mi|poner en alquiler|dar en alquiler|publicar mi)\b/.test(tx)) return null;   // un propietario, no una búsqueda
+        if (/\b(alquilar|alquilo|alquiler|alquileres|alquilan|rentar)\b/.test(tx)) cr.op = 'alquiler';
+        else if (/\b(comprar|compro|comprarme|compra|venta|inversion|invertir)\b/.test(tx)) cr.op = 'venta';
+        if (/\b(monoambiente|monoambientes)\b/.test(tx)) { cr.amb = 1; cr.tipo = 'Departamento'; }
+        if (!cr.tipo) {
+          if (/\b(departamento|departamentos|depto|deptos|dpto|dptos|depa|depas)\b/.test(tx)) cr.tipo = 'Departamento';
+          else if (/\b(casa|casas|chalet)\b/.test(tx)) cr.tipo = 'Casa';
+          else if (/\bph\b/.test(tx)) cr.tipo = 'PH';
+          else if (/\b(local|locales)\b/.test(tx)) cr.tipo = 'Local';
+          else if (/\b(oficina|oficinas|consultorio|consultorios)\b/.test(tx)) cr.tipo = 'Oficina';
+          else if (/\b(terreno|terrenos|lote|lotes)\b/.test(tx)) cr.tipo = 'Terreno';
+          else if (/\b(cochera|cocheras|garage|garaje)\b/.test(tx) && !cr.amb && !/\b(\d|un|uno|dos|tres|cuatro) (dorm|dormitorio|dormitorios|ambiente|ambientes|amb)\b/.test(tx) && !/\b(con|y|incluya|incluye|que tenga) (una |1 )?(cochera|garage|garaje)\b/.test(tx)) cr.tipo = 'Cochera';
+          else if (/\b(galpon|galpones|deposito|depositos)\b/.test(tx)) cr.tipo = 'Galpón';
+          else if (/\b(edificio|edificios)\b/.test(tx)) cr.tipo = 'Edificio';
+        }
+        var NU = {un:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5};
+        if ((m = /\b(\d|un|uno|dos|tres|cuatro|cinco) (ambiente|ambientes|amb)\b/.exec(tx))) cr.amb = /^\d$/.test(m[1]) ? +m[1] : NU[m[1]];
+        if ((m = /\b(\d|un|uno|dos|tres|cuatro) (dorm|dormitorio|dormitorios|habitacion|habitaciones|cuarto|cuartos)\b/.exec(tx))) cr.dorm = /^\d$/.test(m[1]) ? +m[1] : NU[m[1]];
+        if ((m = /\b(hasta|menos de|maximo|max|presupuesto de|presupuesto|no mas de)\s*(?:de\s*)?(?:usd|u s|us|u d|dolares)?\s*\$?\s*([\d. ]+?)\s*(mil|k|millon|millones)?\b/.exec(tx)) && /\d/.test(m[2])) {
+          var n = +m[2].replace(/[. ]/g, ''); if (m[3] === 'mil' || m[3] === 'k') n *= 1000; else if (m[3]) n *= 1000000; else if (n < 10000) n *= 1000;
+          if (n >= 1000) { cr.max = n; cr.usd = /\b(dolar|dolares|usd|u s|us|u d|d)\b/.test(tx) || (cr.op === 'venta' && n < 1500000) || (!cr.op && n < 1000000 && /\b(comprar|compro|venta)\b/.test(tx)); }
+        }
+        if ((cr.amb || cr.dorm) && !cr.tipo) cr.tipo = 'Departamento';   // ambientes o dormitorios: vivienda (casa y PH se ofrecen como parecidos)
+        // Barrio: los que hay en cartera y los de alrededor
+        var barrios = {}; (items || []).forEach(function(x){ if (x.barrio) barrios[sn(x.barrio)] = x.barrio; });
+        var BONITO = {nunez:'Núñez'};
+        Object.keys(ZONAS).forEach(function(k){ if (!barrios[k]) barrios[k] = BONITO[k] || k.replace(/(^| )(\w)/g, function(_, a, b){ return a + b.toUpperCase(); }); });
+        var mejor = null;
+        Object.keys(barrios).forEach(function(k){
+          var partes = k.split(' / ').join(' ').split(' '), hit = tx.indexOf(' ' + k + ' ') > -1 || (k.indexOf('centro') > -1 && /\b(microcentro|centro)\b/.test(tx));
+          if (hit && (!mejor || k.length > mejor.length)) mejor = k;
+        });
+        if (mejor) cr.barrio = barrios[mejor];
+        Object.keys(FEATS).forEach(function(f){ if (FEATS[f].re.test(tx) && !(f === 'cochera' && cr.tipo === 'Cochera')) cr.feats.push(f); });
+        ASES.forEach(function(a){ if (tx.indexOf(' ' + sn(a.nombre) + ' ') > -1) cr.ases.push(a.id); });
+        var verbo = /\b(busco|buscando|busca|buscamos|necesito|necesitamos|quiero|queria|quisiera|quisieramos|tienen|tenes|tenemos|hay|alguno|alguna|algun|disponible|disponibles|recomiendan|recomendas|ofrecen|interesa)\b/.test(tx);
+        cr.verbo = verbo;
+        var algo = cr.tipo || cr.amb || cr.dorm || cr.max;
+        cr.fuerte = !!((algo && (verbo || cr.amb || cr.dorm || cr.max || !hayTema)) || ((cr.barrio || cr.feats.length) && verbo && !hayTema) ||
+          (cr.ases.length && /\b(propiedad|propiedades|tiene|tienen|disponible|disponibles|cartera|lista|ofrece|ofrecen)\b/.test(tx)));
+        return cr.fuerte ? cr : null;
+      }
+      function describir(cr){
+        var d = [];
+        if (cr.tipo) d.push((cr.tipo === 'Terreno' ? 'lote o terreno' : cr.tipo === 'Galpón' ? 'galpón' : cr.tipo.toLowerCase()) + (cr.op === 'alquiler' ? ' en alquiler' : cr.op === 'venta' ? ' en venta' : ''));
+        else if (cr.op) d.push(cr.op === 'alquiler' ? 'alquiler' : 'compra');
+        if (cr.amb) d.push(cr.amb === 1 ? 'monoambiente' : cr.amb + ' ambientes');
+        if (cr.dorm) d.push(cr.dorm + (cr.dorm === 1 ? ' dormitorio' : ' dormitorios'));
+        if (cr.barrio) d.push('en ' + cr.barrio);
+        cr.feats.forEach(function(f){ d.push('con ' + FEATS[f].txt); });
+        if (cr.max) d.push('hasta ' + (cr.usd ? 'U$D ' : '$ ') + num(cr.max) + (cr.usd || cr.op !== 'alquiler' ? '' : ' por mes'));
+        return d.join(', ');
+      }
+      // Devuelve la puntuación de parecido y si cumple todo lo pedido
+      function evaluar(x, cr){
+        var p = 0, exacto = true;
+        if (cr.ases.length && cr.ases.indexOf(x.a.id) < 0) return null;
+        if (cr.op && x.op !== cr.op) return null;
+        if (cr.tipo) { var c = compat(cr.tipo, x.tipo); if (!c) return null; p += c === 2 ? 3 : 1.5; if (c < 2) exacto = false; }
+        if (cr.barrio) { if (mismoBarrio(x.barrio, cr.barrio)) p += 2; else { exacto = false; var z1 = zona(x.barrio), z2 = zona(cr.barrio); if (z1 && z1 === z2) p += 1; } }
+        if (cr.amb) { if (x.amb) { var da = Math.abs(x.amb - cr.amb); if (da === 0) p += 2; else { exacto = false; if (da === 1) p += 1; } } else exacto = false; }
+        if (cr.dorm) { if (x.dorm !== null && x.dorm !== undefined) { var dd = Math.abs(x.dorm - cr.dorm); if (dd === 0) p += 2; else { exacto = false; if (dd === 1) p += 1; } } else exacto = false; }
+        if (cr.max && x.precio) {
+          if ((x.moneda === 'USD') === !!cr.usd) { if (x.precio <= cr.max) p += 1.5; else { exacto = false; if (x.precio <= cr.max * 1.25) p += 0.75; } }
+        }
+        cr.feats.forEach(function(f){ var t = tiene(x, f); if (t) p += 1; else { exacto = false; if (t === null) p += 0.3; } });
+        return {p: p, exacto: exacto};
+      }
+      function buscar(lista, cr){
+        var ex = [], sim = [];
+        var vistos = {};
+        lista.forEach(function(x){ var k = [x.a.id, x.tipo, x.dir, x.barrio, x.precio, x.op].join('|'); if (vistos[k]) return; vistos[k] = 1; var r = evaluar(x, cr); if (!r) return; (r.exacto ? ex : sim).push({x: x, p: r.p}); });
+        var mas = function(a, b){ return b.p - a.p; };
+        ex.sort(mas); sim.sort(mas);
+        var cerca = sim.filter(function(o){ return o.p >= 2; });
+        if (cr.barrio) { var zc = cerca.filter(function(o){ return mismoBarrio(o.x.barrio, cr.barrio) || (zona(o.x.barrio) && zona(o.x.barrio) === zona(cr.barrio)); }); if (zc.length) cerca = zc; }   // si hay algo en la misma zona, no mostrar lo lejano
+        return {exactos: ex.map(function(o){ return o.x; }), similares: cerca.map(function(o){ return o.x; })};
+      }
+      function precioTxt(x){
+        if (!x.precio) return 'Consultar precio';
+        return (x.moneda === 'USD' ? 'U$D ' : '$ ') + num(x.precio) + (x.op === 'alquiler' ? ' por mes' : '');
+      }
+      function linea(x){
+        var t = [x.tipo, x.dir || x.barrio].filter(Boolean).join(' · ') + (x.dir && x.barrio ? ' (' + x.barrio + ')' : '');
+        var d = [x.op === 'alquiler' ? 'En alquiler' : 'En venta', x.amb ? (x.amb === 1 ? 'Monoambiente' : x.amb + ' ambientes') : '', precioTxt(x)].filter(Boolean).join(' · ');
+        return '<strong>' + e(t) + '</strong><br>' + e(d) + '<br>Lo atiende ' + e(x.a.nombre) + (x.link ? ' · <a href="' + e(x.link) + '" target="_blank" rel="noopener">Ver aviso</a>' : '');
+      }
+      function waAses(a, texto){ return 'https://wa.me/' + a.wa + '?text=' + encodeURIComponent(texto); }
+      function portal(cr){
+        var p = []; if (cr.op) p.push('op=' + cr.op); if (cr.tipo) p.push('tipos=' + encodeURIComponent(cr.tipo)); if (cr.barrio) p.push('barrios=' + encodeURIComponent(cr.barrio));
+        if (cr.ases.length === 1) p.push('ases=' + cr.ases[0]);
+        return PORTAL + (p.length ? '?' + p.join('&') : '');
+      }
+      function botonesAses(lista, desc){
+        var vistos = {}, b = [];
+        lista.forEach(function(x){
+          if (vistos[x.a.id]) return; vistos[x.a.id] = 1;
+          var cuales = lista.filter(function(y){ return y.a === x.a; }).map(function(y){ return y.tipo.toLowerCase() + (y.barrio ? ' en ' + y.barrio : ''); }).slice(0, 2).join(' y ');
+          b.push({a: ['Hablar con ' + x.a.nombre + ' por WhatsApp', waAses(x.a, 'Hola ' + x.a.nombre + ', estoy buscando ' + (desc || 'una propiedad') + ' y vi en la web ' + cuales + '. ¿Me podés ayudar?')]});
+        });
+        return b;
+      }
+      // host: {bloques, agregar, extra: [bloques finales opcionales]}
+      function responder(cr, host){
+        return cargar().then(function(lista){
+          var desc = describir(cr), r = buscar(lista, cr), bl = [];
+          var soloAses = cr.ases.length && !cr.tipo && !cr.barrio && !cr.amb && !cr.dorm && !cr.max && !cr.feats.length && !cr.op;
+          if (!lista.length) { bl.push({p: 'Ahora no puedo ver las propiedades del equipo. Mirá todas en el <a href="' + PORTAL + '" target="_blank" rel="noopener">portal de propiedades</a> o escribinos y te asesoramos.'}); }
+          else if (soloAses) {
+            var propias = r.exactos.concat(r.similares);
+            if (!propias.length) bl.push({p: 'Hoy ' + e(ASES.filter(function(a){ return a.id === cr.ases[0]; })[0].nombre) + ' no tiene propiedades publicadas en la web. Escribile y te cuenta qué le va a entrar.'}, {a: ['Escribirle por WhatsApp', waAses(ASES.filter(function(a){ return a.id === cr.ases[0]; })[0], 'Hola, quería consultarte por propiedades disponibles.')]});
+            else { bl.push({p: 'Estas son las propiedades de ' + e(propias[0].a.nombre) + ' publicadas hoy' + (propias.length > 6 ? ' (te muestro 6 de ' + propias.length + ')' : '') + ':'}, {ul: propias.slice(0, 6).map(linea)}, {a: ['Ver todas en el portal', portal(cr)]}); bl = bl.concat(botonesAses(propias.slice(0, 1), '')); }
+          }
+          else if (r.exactos.length) {
+            var ex = r.exactos.slice(0, 4);
+            bl.push({p: 'Con lo que buscás (' + e(desc) + ') tenemos ' + (r.exactos.length === 1 ? '1 opción' : r.exactos.length + ' opciones') + (r.exactos.length > 4 ? ' (te muestro 4)' : '') + ':'}, {ul: ex.map(linea)});
+            var sinDato = cr.feats.some(function(f){ return ex.some(function(x){ return tiene(x, f) === null; }); });
+            if (sinDato) bl.push({p: 'De alguna todavía no tengo cargado todo lo que pedís: el asesor te lo confirma.'});
+            bl.push({p: 'Para verla o coordinar una visita, hablá con ' + (function(){ var n = []; ex.forEach(function(x){ if (n.indexOf(x.a.nombre) < 0) n.push(x.a.nombre); }); return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' o ' + n[n.length - 1] + ' (según la propiedad)'; })() + ':'});
+            bl = bl.concat(botonesAses(ex, desc));
+            if (r.exactos.length > 4) bl.push({a: ['Ver todas en el portal', portal(cr)]});
+          } else if (r.similares.length) {
+            var sm = r.similares.slice(0, 3);
+            bl.push({p: 'Exactamente eso (' + e(desc) + ') no tenemos hoy, pero te puede interesar' + (sm.length === 1 ? ' esta opción parecida' : ' alguna de estas, que se parecen') + ':'}, {ul: sm.map(linea)});
+            bl.push({p: 'Para verla o coordinar una visita, hablá con ' + (function(){ var n = []; sm.forEach(function(x){ if (n.indexOf(x.a.nombre) < 0) n.push(x.a.nombre); }); return n.length === 1 ? n[0] : n.slice(0, -1).join(', ') + ' o ' + n[n.length - 1] + ' (según la propiedad)'; })() + '. También le podés dejar tu búsqueda para que te avise cuando entre algo igual:'});
+            bl = bl.concat(botonesAses(sm, desc));
+          } else {
+            var quien = cr.op === 'alquiler' ? ['magali', 'milagros'] : cr.op === 'venta' ? ['yesica', 'ariel'] : ['ariel'];
+            var aq = ASES.filter(function(a){ return quien.indexOf(a.id) > -1; });
+            bl.push({p: 'Hoy no tenemos una propiedad que se parezca a lo que buscás (' + e(desc) + '). Mirá lo que hay en el <a href="' + portal({op: cr.op, ases: []}) + '" target="_blank" rel="noopener">portal de propiedades</a>, o dejale tu búsqueda a ' + aq.map(function(a){ return e(a.nombre); }).join(' o ') + ' y te avisa cuando entre algo así:'});
+            aq.forEach(function(a){ bl.push({a: ['Dejarle mi búsqueda a ' + a.nombre, waAses(a, 'Hola ' + a.nombre + ', estoy buscando ' + desc + '. ¿Me avisás si te entra algo así?')]}); });
+          }
+          (host.extra || []).forEach(function(b){ bl.push(b); });
+          if (host.soloBloques) return bl;
+          host.agregar('bot', host.bloques(bl));
+        });
+      }
+      function plural(k, n){
+        k = k.toLowerCase(); if (n === 1) return k;
+        var i = k.indexOf(' '), t = i < 0 ? k : k.slice(0, i), r = i < 0 ? '' : k.slice(i);
+        t = t === 'galpón' ? 'galpones' : t === 'local' ? 'locales' : t + 's'; return t + r;
+      }
+      // Resumen para "¿qué propiedades tienen?": cantidad por asesor y por tipo
+      function resumen(host){
+        return cargar().then(function(lista){
+          if (!lista.length) return false;
+          var bl = [{p: 'Hoy el equipo tiene ' + lista.length + ' propiedades publicadas:'}], ul = [];
+          ASES.forEach(function(a){
+            var l = lista.filter(function(x){ return x.a === a; }); if (!l.length) return;
+            var t = {}; l.forEach(function(x){ var k = x.tipo + (x.op === 'alquiler' ? ' en alquiler' : ' en venta'); t[k] = (t[k] || 0) + 1; });
+            ul.push('<strong>' + e(a.nombre) + '</strong> (' + l.length + '): ' + Object.keys(t).map(function(k){ return t[k] + ' ' + e(plural(k, t[k])); }).join(', ') + ' · <a href="' + PORTAL + '?ases=' + a.id + '" target="_blank" rel="noopener">Ver</a>');
+          });
+          bl.push({ul: ul}, {p: 'Contame qué buscás (tipo, zona, ambientes, presupuesto) y te recomiendo la que mejor te quede y con quién hablar.'});
+          host.agregar('bot', host.bloques(bl));
+          return true;
+        });
+      }
+      return {cargar: cargar, parsear: parsear, responder: responder, resumen: resumen, buscar: buscar};
+    })();
+
+    function hostEquipo(){ return {bloques: bloques, agregar: agregar, extra: [{bt: [['Que me contacte Ariel', pedirContacto]]}]}; }
+    function procesar(texto, forzado, directo){
+      if (!forzado && !directo && esInsulto(texto)) return respuestaInsulto();
+      if (directo && directo.prop) return respProp(directo.prop, directo.attr, texto);
+      if (forzado) return responderConTema(forzado);
+      return cargarPropiedades().then(function(l){
+        var lista = l || [], tx = corregir(norm(texto)), tokens = tx.split(' ');
+        var a = puntuarLista(tx.replace(RE_AMB, ' ').replace(RE_DORM, ' ').replace(/\bmonoambiente\w*/g, ' ').replace(/\s+/g, ' ').trim(), ATRIBUTOS, 2), tm = puntuar(tx);
+        var cr = lista.length ? criterios(texto, tx) : null, deUna = /\b(el de|la de|ese|esa|este|esta)\b/.test(tx);
+        var det = lista.length ? detectarProp(tx, lista) : null;
+        if (det && det.uno && (a || !tm)) return respProp(det.uno, a, texto);
+        if (det && det.varias && (a || !tm)) return preguntarCual(det.varias, a, texto);
+        // Un propietario que quiere vender, tasar o poner su propiedad en alquiler no busca propiedades: va directo al tema.
+        if (tm && /\b(vender|vendo|vendemos|tasar|tasarme|tasacion|tasaciones|alquilar mi|poner en alquiler|dar en alquiler|publicar mi)\b/.test(tx) && ['tasacion', 'servicios', 'vender'].indexOf(tm.id) > -1) return responderConTema(tm);
+        if (tm && /\b(local|locales)\b/.test(tx) && !/\b(sucursal|sucursales)\b/.test(tx) && ['requisitos','costos','contrato','ingresos'].indexOf(tm.id) > -1) tm = tema('local');   // pide condiciones de un local
+        // Búsqueda en todo el equipo: si lo pedido no está entre las propiedades de Ariel (otro tipo, zona o asesora), Nina recomienda algo parecido y con quién hablar
+        var ce = (!deUna && !(det && det.uno)) ? Equipo.parsear(texto, !!tm && tm.id !== 'propiedades' && tm.id !== 'derivar') : null;
+        if (ce && ce.ases.join() !== 'ariel' && !(ultima && !ce.tipo && !ce.barrio && !ce.amb && !ce.dorm && !ce.max && !ce.ases.length) && !(cr && lista.some(function(x){ return coincide(x, cr); }))) {
+          ultima = null; pintarChips(); return Equipo.responder(ce, hostEquipo());
+        }
+        var hayLocal = lista.some(function(x){ return x.tipo === 'Local'; });
+        if (cr && !deUna && !(det && det.uno)) { respBusqueda(lista, cr, texto); if (tm && tm.id === 'local') return responderConTema(tm); return; }
+        if (a && a.id === 'disponibilidad' && lista.length && /\b(cuando|partir|desde|fecha|inmediato|inmediata|ingresar|entrar|mudar|mudarme|ocupada|ocupado|ocupadas|libre|libres|desocupada|desocupado|alquilada|alquilado|alquiladas)\b/.test(tx) && !(ultima && tokens.length <= 8 && !/\b(estan|disponibles|todas|todos|propiedades|departamentos)\b/.test(tx))) {
+          var pistaD = porPista(tx, lista);
+          if (pistaD) return respProp(pistaD, a, texto);
+          agregar('bot', bloques([{p: 'Esta es la disponibilidad de cada propiedad:'}, {ul: lista.map(function(x){ return '<strong>' + esc(etiq(x)) + '</strong><br>' + esc(a.val(x) || 'A confirmar con Ariel'); })}, {p: 'Los departamentos para ingreso inmediato se pueden visitar y alquilar ya. Si te interesa una, tocala para ver más:'}, {bt: lista.map(function(x){ return [x.direccion + ' (' + x.tipo.toLowerCase() + ')', function(){ agregar('yo', 'Quiero saber de ' + x.direccion); respProp(x, null, 'Quiero saber de ' + x.direccion); }]; })}]));
+          ultima = null; pintarChips(); return;
+        }
+        if (a && lista.length) {
+          var pista = porPista(tx, lista);
+          if (pista) return respProp(pista, a, texto);
+          var esPolitica = /\b(quien|cargo|inquilino|propietario|ordinarias|extraordinarias|incluidas|incluido|incluye|incluyen)\b/.test(tx);
+          if (ultima && tokens.length <= 8 && !(tm && (tm.id === 'propiedades' || (tm.id === 'gastos' && esPolitica)))) return respProp(ultima, a, texto);
+        }
+        if (tm && tm.id === 'local' && hayLocal) respBusqueda(lista, {feats: [], tipo: 'Local', fuerte: true}, texto);   // primero el local disponible, después las condiciones
+        if (tm && tm.id === 'derivar') return sinRespuesta(texto);   // tema que todavía no se le enseñó: lo contesta Ariel
+        if (tm) return responderConTema(tm);
+        if (a && lista.length) return preguntarCual(lista, a, texto);
+        sinRespuesta(texto);
+      });
+    }
+    function preguntar(texto, forzado, directo){
+      agregar(!forzado && !directo && esInsulto(texto) ? 'yo nm-nohist' : 'yo', texto);
+      var espera = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 350;
+      var escribiendo = agregar('bot nm-esc', 'Nina está escribiendo…');
+      setTimeout(function(){
+        escribiendo.remove();
+        procesar(texto, forzado, directo);
+      }, espera);
+    }
+    var iniciado = false;
+    function abrir(){
+      panel.hidden = false; fab.setAttribute('aria-expanded', 'true');
+      if (!iniciado) {
+        iniciado = true; pintarChips();
+        agregar('bot', bloques([{p: '¡Hola! Soy <strong>Nina</strong>, la asistente virtual de Ariel. ' + esc(estado()) + ' Elegí un tema o escribime tu pregunta.'}, {p: '<small>Soy un asistente virtual: la información es orientativa y Ariel confirma los detalles.</small>'}]));
+      }
+      setTimeout(function(){ inp.focus(); }, 50);
+    }
+    function cerrar(){ panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+    fab.addEventListener('click', function(){ if (panel.hidden) abrir(); else cerrar(); });
+    // Lo usa el mapa: abre el chat ya posicionado en una propiedad.
+    window.ninaProp = function(direccion){
+      cargarPropiedades().then(function(l){
+        var x = (l || []).filter(function(y){ return y.direccion === direccion; })[0];
+        if (panel.hidden) abrir();
+        if (x) preguntar('Quiero saber de ' + x.direccion, null, {prop: x, attr: null});
+      });
+    };
+    document.getElementById('nina-x').addEventListener('click', cerrar);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden) cerrar(); });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var txt = inp.value.trim(); if (!txt) return;
+      inp.value = ''; preguntar(txt, null);
+    });
+    // Al tocar un enlace interno dentro del chat, se cierra para ver la sección.
+    msgs.addEventListener('click', function(e){
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a) { panel.hidden = true; fab.setAttribute('aria-expanded', 'false'); }
+    });
+  })();
 </script>
 </body>
 </html>
