@@ -249,6 +249,13 @@
   var form = root.querySelector('#ra-form'); if (!form) return;
   var PANEL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec', WA = '5491162508286', t0 = Date.now();
   var err = form.querySelector('.ra-err'), ok = root.querySelector('.ra-ok'), enviando = false;
+  // Consulta de propietarios (enlace del pie del sitio: ?consulta=propietarios#contacto): deja el mensaje escrito y lleva al formulario.
+  var propietario = /(?:^|[?&])consulta=propietarios?(?:&|$)/.test(location.search);
+  if (propietario) {
+    var msg0 = form.elements.mensaje; if (msg0 && !msg0.value) msg0.value = 'Soy propietario y quiero que alquilen mi propiedad.';
+    var ir = function(){ var c = document.getElementById('contacto'); if (c && c.scrollIntoView) c.scrollIntoView(); };
+    if (document.readyState === 'complete') setTimeout(ir, 100); else window.addEventListener('load', function(){ setTimeout(ir, 300); });
+  }
   function falla(t){ err.textContent = t; err.hidden = false; err.scrollIntoView({block:'nearest'}); }
   function v(n){ var e = form.elements[n]; return e ? String(e.value || '').trim() : ''; }
   function waTxt(d){ return 'Hola, quiero que administren mi propiedad en alquiler. Soy ' + d['Nombre'] + ' (' + d['Celular'] + '). Propiedad: ' + d['Propiedad'] + ' en ' + d['Zona'] + '. ' + (d['Situación'] ? 'Situación: ' + d['Situación'] + '. ' : '') + (d['Mensaje'] || ''); }
@@ -265,7 +272,7 @@
     if (!v('zona')) return falla('Elegí la zona de la propiedad.');
     if (!form.elements.ok.checked) return falla('Para enviarlo tenés que aceptar el uso de tus datos.');
     var datos = {'Nombre': nombre, 'Celular': cel, 'Email': mail, 'Propiedad': v('tipo') + ' en ' + v('zona'), 'Zona': v('zona'), 'Situación': v('situacion'), 'Mensaje': v('mensaje'),
-      'Origen': 'Landing Administración de alquileres', 'Consentimiento': 'Aceptó el aviso de privacidad'};
+      'Origen': propietario ? 'Landing Administración de alquileres · consulta de propietarios (pie del sitio)' : 'Landing Administración de alquileres', 'Consentimiento': 'Aceptó el aviso de privacidad'};
     var btn = form.querySelector('button[type=submit]'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Enviando…'; enviando = true;
     var ctrl = ('AbortController' in window) ? new AbortController() : null, corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
     fetch(PANEL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({asunto: 'Captación: administración de alquileres · ' + nombre, datos: datos, asesor: 'ariel'}), signal: ctrl ? ctrl.signal : undefined})
@@ -274,7 +281,6 @@
       .then(function(listo){
         enviando = false; btn.disabled = false; btn.textContent = txt;
         form.hidden = true; ok.hidden = false;
-        if (window.rcTrack) rcTrack('generate_lead', {lead_source: 'administracion_alquileres'});
         if (listo) { ok.innerHTML = '<h3>¡Listo, ' + nombre.replace(/[<>&]/g, '') + '!</h3><p>Recibimos tu consulta. Te escribimos o te llamamos para conocer tu propiedad y explicarte cómo trabajamos.</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, recién completé el formulario de administración de alquileres.') + '" target="_blank" rel="noopener">Escribinos por WhatsApp</a>'; }
         else { ok.innerHTML = '<h3>Casi listo</h3><p>No pudimos enviar el formulario desde acá. Mandanos tu consulta por WhatsApp, ya está escrita con tus datos:</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waTxt(datos)) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>'; }
         ok.scrollIntoView({block:'center', behavior:'smooth'});
