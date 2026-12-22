@@ -261,7 +261,11 @@ body.panelopen .fabmap{display:none!important}
 @keyframes rcBrillo{from{opacity:.35}to{opacity:1}}
 @media (max-width:480px){.toast-aviso.fiesta{padding:26px 44px 16px 14px; gap:10px}.toast-aviso.fiesta .ta-ico{width:38px; height:38px}.toast-aviso.fiesta strong{font-size:1.2rem}}
 @media (prefers-reduced-motion:reduce){.toast-aviso.fiesta::before,.toast-aviso.fiesta .fx i,.toast-aviso.fiesta .ta-ico .luz{animation:none!important}.toast-aviso.fiesta .fx{display:none}}
+/* Modo incrustado (?embed=1): sin cabecera ni aviso, para mostrar el listado dentro de otras páginas */
+html.embed{--head:0px}
+html.embed header.top,html.embed #aviso{display:none!important}
 </style>
+<script>if(/[?&]embed=1(&|$)/.test(location.search))document.documentElement.classList.add('embed');</script>
 </head>
 <body>
 <header class="top">
