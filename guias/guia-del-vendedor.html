@@ -1,0 +1,242 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-gd{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#fff; width:100%}
+#rc-gd *{box-sizing:border-box}
+#rc-gd a{color:var(--violet)}
+#rc-gd button,#rc-gd input,#rc-gd select,#rc-gd textarea{text-transform:none; letter-spacing:normal; font-family:inherit; font-size:1rem}
+#rc-gd h1,#rc-gd h2,#rc-gd h3,#rc-gd p,#rc-gd ul,#rc-gd ol{letter-spacing:normal; text-transform:none}
+#rc-gd ul,#rc-gd ol{list-style:none; margin:0; padding:0}
+#rc-gd section[id]{scroll-margin-top:90px}
+#rc-gd .ra-c{max-width:1100px; margin:0 auto; padding:0 20px}
+#rc-gd .ra-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:11px 24px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer; line-height:1.2; text-align:center}
+#rc-gd .ra-btn:focus-visible,#rc-gd summary:focus-visible,#rc-gd input:focus-visible,#rc-gd select:focus-visible,#rc-gd textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-gd a.ra-btn.ra-prim{background:#fff; color:var(--deep)}
+#rc-gd a.ra-btn.ra-prim:hover{background:#F1E6F6}
+#rc-gd a.ra-btn.ra-wa,#rc-gd button.ra-btn.ra-wa{background:var(--wa); color:#fff}
+#rc-gd a.ra-btn.ra-wa:hover{background:#0E6A34}
+#rc-gd a.ra-btn.ra-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.65)}
+#rc-gd a.ra-btn.ra-ghost:hover{background:rgba(255,255,255,.12)}
+#rc-gd button.ra-btn.ra-violet,#rc-gd a.ra-btn.ra-violet{background:var(--violet); color:#fff}
+#rc-gd button.ra-btn.ra-violet:hover{background:var(--deep)}
+#rc-gd a.ra-btn.ra-white{background:#fff; color:var(--deep)}
+#rc-gd .ra-ico{width:28px; height:28px; flex:none}
+/* Hero */
+#rc-gd .ra-hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:64px 0 60px}
+#rc-gd .ra-hero::before{content:''; position:absolute; right:-120px; top:-140px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+#rc-gd .ra-hero .ra-c{position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:36px; align-items:center}
+#rc-gd .ra-eyebrow{margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E4CBEC}
+#rc-gd .ra-hero h1{margin:0 0 16px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.08; letter-spacing:-.02em}
+#rc-gd .ra-lead{margin:0 0 26px; max-width:600px; color:#F1E6F6; font-size:1.08rem}
+#rc-gd .ra-acts{display:flex; gap:12px; flex-wrap:wrap}
+#rc-gd .ra-trust{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:#E4CBEC; font-size:.9rem; font-weight:600}
+#rc-gd .ra-trust span::before{content:'✓'; margin-right:7px; color:#fff; font-weight:800}
+#rc-gd .ra-ficha{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:24px; padding:26px; backdrop-filter:blur(2px)}
+#rc-gd .ra-ficha h2{margin:0 0 14px; font-family:inherit; font-size:1.1rem; font-weight:800; color:#fff}
+#rc-gd .ra-ficha li{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.18); color:#F6EEFA; font-size:.96rem}
+#rc-gd .ra-ficha li:first-child{border-top:0}
+#rc-gd .ra-ficha li::before{content:'✓'; flex:none; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+/* Secciones */
+#rc-gd .ra-sec{padding:64px 0}
+#rc-gd .ra-tint{background:var(--tint)}
+#rc-gd .ra-head{max-width:700px; margin:0 0 32px}
+#rc-gd .ra-head .ra-eyebrow{color:var(--violet)}
+#rc-gd .ra-head h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; color:var(--deep); letter-spacing:-.015em}
+#rc-gd .ra-head p{margin:0; color:var(--muted); font-size:1.02rem}
+#rc-gd .ra-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-card{background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px}
+#rc-gd .ra-card .ra-ico{color:var(--violet); background:var(--tint); width:52px; height:52px; padding:13px; border-radius:16px; margin-bottom:14px}
+#rc-gd .ra-card h3,#rc-gd .ra-sv h3,#rc-gd .ra-zona h3{margin:0 0 6px; font-family:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); line-height:1.25}
+#rc-gd .ra-card p,#rc-gd .ra-sv p,#rc-gd .ra-zona p{margin:0; color:var(--muted); font-size:.96rem}
+#rc-gd .ra-serv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-sv{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px; display:flex; flex-direction:column}
+#rc-gd .ra-sv .ra-ico{color:var(--violet); margin-bottom:12px}
+#rc-gd .ra-n{position:absolute; right:20px; top:18px; font-weight:800; font-size:1.5rem; color:#E7DFEC; letter-spacing:-.02em}
+#rc-gd .ra-sv-cta{background:linear-gradient(135deg,var(--deep),var(--violet)); border:0; justify-content:center; align-items:flex-start}
+#rc-gd .ra-sv-cta h3{color:#fff; font-size:1.25rem}
+#rc-gd .ra-sv-cta p{color:#F1E6F6; margin-bottom:18px}
+#rc-gd .ra-pasos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:p}
+#rc-gd .ra-pasos li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-pn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; margin-bottom:12px}
+#rc-gd .ra-pasos h3{margin:0 0 4px; font-family:inherit; font-size:1.05rem; font-weight:800}
+#rc-gd .ra-pasos p{margin:0; color:var(--muted); font-size:.95rem}
+#rc-gd .ra-zonas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-zona{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-zona .ra-ico{color:var(--violet); margin-bottom:10px}
+#rc-gd .ra-zona h3{font-size:1rem}
+#rc-gd .ra-links{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px}
+#rc-gd .ra-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--violet); background:#fff; font-weight:700; text-decoration:none}
+/* FAQ */
+#rc-gd .ra-faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:start}
+#rc-gd .ra-qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-gd .ra-qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-gd .ra-qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-gd .ra-qa summary::-webkit-details-marker{display:none}
+#rc-gd .ra-qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-gd .ra-qa[open] summary::after{content:'–'}
+#rc-gd .ra-qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-gd .ra-qa-r p{margin:0}
+/* Contacto */
+#rc-gd .ra-contact{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0}
+#rc-gd .ra-contact .ra-c{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:start}
+#rc-gd .ra-contact h2{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; letter-spacing:-.015em}
+#rc-gd .ra-contact .ra-side p{margin:0 0 20px; color:#F1E6F6; font-size:1.03rem}
+#rc-gd .ra-contact .ra-side ul{margin:0 0 24px}
+#rc-gd .ra-contact .ra-side li{display:flex; gap:10px; padding:5px 0; color:#F6EEFA}
+#rc-gd .ra-contact .ra-side li::before{content:'✓'; font-weight:800}
+#rc-gd .ra-form{background:#fff; color:var(--ink); border-radius:24px; padding:28px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-gd .ra-form h3{margin:0 0 4px; font-family:inherit; font-size:1.25rem; font-weight:800; color:var(--deep)}
+#rc-gd .ra-form .ra-sub{margin:0 0 18px; color:var(--muted); font-size:.95rem}
+#rc-gd .ra-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+#rc-gd .ra-f{margin-bottom:14px}
+#rc-gd .ra-f label{display:block; margin-bottom:5px; font-weight:700; font-size:.92rem}
+#rc-gd .ra-f label small{font-weight:500; color:var(--muted)}
+#rc-gd .ra-f input[type=text],#rc-gd .ra-f input[type=tel],#rc-gd .ra-f input[type=email],#rc-gd .ra-f select,#rc-gd .ra-f textarea{width:100%; min-height:48px; padding:11px 14px; border:1.5px solid #D5CBDC; border-radius:14px; background:#fff; color:var(--ink)}
+#rc-gd .ra-f textarea{min-height:92px; resize:vertical}
+#rc-gd .ra-f input:focus,#rc-gd .ra-f select:focus,#rc-gd .ra-f textarea:focus{border-color:var(--violet)}
+#rc-gd .ra-chk{display:flex; gap:10px; align-items:flex-start; margin:4px 0 16px; font-size:.9rem; color:#3A3144}
+#rc-gd .ra-chk input{width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--violet)}
+#rc-gd .ra-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+#rc-gd .ra-err{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#8A1C1C; font-weight:600; font-size:.92rem}
+#rc-gd .ra-ok{padding:6px 0}
+#rc-gd .ra-ok h3{margin:0 0 8px}
+#rc-gd .ra-ok p{margin:0 0 14px; color:#3A3144}
+#rc-gd .ra-form .ra-btn{width:100%}
+#rc-gd .ra-form .ra-o{display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem}
+#rc-gd [hidden]{display:none !important}
+@media (max-width:980px){
+  #rc-gd .ra-serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-gd .ra-pasos,#rc-gd .ra-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-gd .ra-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  #rc-gd .ra-hero .ra-c,#rc-gd .ra-contact .ra-c{grid-template-columns:1fr}
+  #rc-gd .ra-hero{padding:44px 0 44px}
+  #rc-gd .ra-sec,#rc-gd .ra-contact{padding:44px 0}
+  #rc-gd .ra-faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rc-gd .ra-serv,#rc-gd .ra-pasos,#rc-gd .ra-zonas,#rc-gd .ra-grid3,#rc-gd .ra-row{grid-template-columns:1fr}
+  #rc-gd .ra-acts .ra-btn{width:100%}
+  #rc-gd .ra-form{padding:22px 18px}
+}
+
+#rc-gd .ra-banda{background:#fff; border:1px solid var(--line); border-radius:26px; padding:30px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:start}
+#rc-gd .ra-banda h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.18; color:var(--deep); letter-spacing:-.015em}
+#rc-gd .ra-banda>div>p{margin:0 0 18px; color:var(--muted)}
+#rc-gd .ra-chips{display:flex; flex-wrap:wrap; gap:8px}
+#rc-gd .ra-chips span{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem}
+#rc-gd .ra-mini{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+#rc-gd .ra-mini li{background:var(--tint); border-radius:18px; padding:16px 18px}
+#rc-gd .ra-mini b{display:block; margin-bottom:4px; color:var(--deep); font-size:.98rem}
+#rc-gd .ra-mini span{color:#4A4155; font-size:.92rem}
+#rc-gd .ra-grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-grid3x{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-nota{margin:20px 0 0; padding:16px 20px; border-left:4px solid var(--violet); background:#fff; border-radius:0 16px 16px 0; color:#3A3144}
+#rc-gd .ra-pasos6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-pasos6 li,#rc-gd .ra-pasos5 li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-pasos5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+#rc-gd .ra-pasos6 h3,#rc-gd .ra-pasos5 h3{margin:0 0 4px; font-family:inherit; font-size:1.02rem; font-weight:800}
+#rc-gd .ra-pasos6 p,#rc-gd .ra-pasos5 p{margin:0; color:var(--muted); font-size:.93rem}
+#rc-gd .ra-link{display:block; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; color:var(--ink); height:100%}
+#rc-gd .ra-link:hover{border-color:var(--violet); box-shadow:0 10px 24px rgba(115,47,132,.1)}
+#rc-gd .ra-link b{display:block; color:var(--violet); font-size:1.02rem; margin-bottom:4px}
+#rc-gd .ra-link span{color:var(--muted); font-size:.92rem}
+#rc-gd .ra-ifcard{background:#fff; border-radius:26px; padding:8px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-gd .ra-ifcard iframe{width:100%; border:0; display:block; height:1500px; background:transparent; border-radius:20px}
+#rc-gd .ra-contact .ra-c{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+@media (max-width:1100px){#rc-gd .ra-pasos5{grid-template-columns:repeat(3,minmax(0,1fr))}#rc-gd .ra-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#rc-gd .ra-banda{grid-template-columns:1fr; padding:22px}#rc-gd .ra-contact .ra-c{grid-template-columns:1fr}#rc-gd .ra-grid3x,#rc-gd .ra-pasos6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#rc-gd .ra-mini,#rc-gd .ra-grid4,#rc-gd .ra-grid2,#rc-gd .ra-grid3x,#rc-gd .ra-pasos6,#rc-gd .ra-pasos5{grid-template-columns:1fr}}
+
+#rc-gd{width:100vw; position:relative; left:50%; margin-left:-50vw}
+html{overflow-x:clip}
+#rc-gd .rg-hero-img{margin:0; border-radius:24px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,.28); background:#fff}
+#rc-gd .rg-hero-img img{display:block; width:100%; height:100%; max-height:340px; object-fit:cover}
+#rc-gd .rg-upd{display:inline-block; margin:0 0 16px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#F6EEFA; font-size:.82rem; font-weight:700}
+#rc-gd .rg-toc{background:#fff; border-bottom:1px solid var(--line)}
+#rc-gd .rg-toc .ra-c{display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; padding-bottom:14px}
+#rc-gd .rg-toc a{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem; text-decoration:none}
+#rc-gd .rg-toc a:hover{background:var(--violet); color:#fff}
+#rc-gd .rg-intro{max-width:780px}
+#rc-gd .rg-intro p{margin:0 0 14px; color:#3A3144; font-size:1.04rem}
+#rc-gd .rg-docs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-gd .rg-docs h3{margin:0 0 12px; font-family:inherit; font-size:1.1rem; font-weight:800; color:var(--deep)}
+#rc-gd .rg-docs ul{margin:0; padding:0; list-style:none}
+#rc-gd .rg-docs li{position:relative; padding:8px 0 8px 28px; border-top:1px solid var(--line); color:#3A3144; font-size:.96rem}
+#rc-gd .rg-docs li:first-child{border-top:0}
+#rc-gd .rg-docs li::before{content:'✓'; position:absolute; left:0; top:9px; width:20px; height:20px; border-radius:50%; background:var(--tint); color:var(--violet); font-weight:800; font-size:.75rem; display:flex; align-items:center; justify-content:center}
+#rc-gd .rg-gastos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+#rc-gd .rg-gastos li{background:#fff; border:1px solid var(--line); border-left:4px solid var(--violet); border-radius:16px; padding:18px 20px}
+#rc-gd .rg-gastos b{display:block; margin-bottom:4px; color:var(--deep); font-size:1.02rem}
+#rc-gd .rg-gastos span{color:#4A4155; font-size:.95rem}
+#rc-gd .rg-err{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+#rc-gd .rg-err li{position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px 18px 58px}
+#rc-gd .rg-err li::before{content:'!'; position:absolute; left:18px; top:18px; width:28px; height:28px; border-radius:50%; background:#FCEBEA; color:#B3261E; font-weight:800; display:flex; align-items:center; justify-content:center}
+#rc-gd .rg-err b{display:block; margin-bottom:3px; color:var(--ink)}
+#rc-gd .rg-err span{color:#4A4155; font-size:.94rem}
+#rc-gd .rg-src{font-size:.88rem; color:var(--muted)}
+#rc-gd .rg-src ul{margin:8px 0 0; padding-left:18px}
+#rc-gd .rg-src a{color:var(--violet); font-weight:600}
+#rc-gd .rg-disc{margin:20px 0 0; font-size:.86rem; color:var(--muted)}
+#rc-gd .rg-cta{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:56px 0; text-align:center}
+#rc-gd .rg-cta h2{margin:0 0 10px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.5rem,3.6vw,2.1rem); line-height:1.15}
+#rc-gd .rg-cta p{max-width:640px; margin:0 auto 24px; color:#F1E6F6; font-size:1.03rem}
+#rc-gd .rg-cta .ra-acts{justify-content:center}
+@media (max-width:820px){#rc-gd .rg-docs,#rc-gd .rg-gastos,#rc-gd .rg-err{grid-template-columns:1fr}#rc-gd .rg-hero-img img{max-height:240px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo sé cuánto vale mi propiedad?", "acceptedAnswer": {"@type": "Answer", "text": "Con una tasación profesional que compare propiedades similares en tu zona y analice el estado y las características del inmueble. En Román Cifre la tasación es sin cargo y recibís un informe detallado."}}, {"@type": "Question", "name": "¿Tengo que pagar impuestos por vender?", "acceptedAnswer": {"@type": "Answer", "text": "Desde el 1° de enero de 2026, las personas humanas están exentas de Ganancias por la venta de inmuebles alcanzados por el art. 99 de la ley (Ley 27.802 y Decreto 406/2026). El ITI fue derogado en 2024. Se mantiene el impuesto de sellos de la Ciudad, que suele repartirse con el comprador, y pueden existir casos especiales: confirmalo con tu escribano o contador."}}, {"@type": "Question", "name": "¿Puedo vender si tengo una hipoteca?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La hipoteca se cancela con parte del precio al escriturar. El escribano coordina con el banco la cancelación."}}, {"@type": "Question", "name": "¿Puedo vender si el inmueble es parte de una sucesión?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, una vez dictada e inscripta la declaratoria de herederos y con la conformidad de todos los herederos."}}, {"@type": "Question", "name": "¿Cuánto tarda en venderse una propiedad?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del precio, la zona y la demanda. No prometemos plazos: en la tasación te damos una estimación realista y un plan para acortarlos."}}, {"@type": "Question", "name": "¿Puedo vender con inquilino?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El contrato vigente continúa con el nuevo propietario, o se acuerda su finalización según lo pactado."}}, {"@type": "Question", "name": "¿Quién paga al escribano?", "acceptedAnswer": {"@type": "Answer", "text": "En general, el comprador, que suele elegir al escribano. Se acuerda en el boleto."}}, {"@type": "Question", "name": "¿Cuánto cuesta la tasación?", "acceptedAnswer": {"@type": "Answer", "text": "Nada. La tasación es sin cargo y sin compromiso de venta."}}]}</script>
+<div id="rc-gd">
+<section class="ra-hero" aria-labelledby="rg-h1"><div class="ra-c">
+  <div>
+    <p class="rg-upd">Actualizada: Diciembre de 2026</p>
+    <p class="ra-eyebrow">Guía del vendedor</p>
+    <h1 id="rg-h1">Cómo vender tu propiedad al mejor precio y con seguridad</h1>
+    <p class="ra-lead">Vender un inmueble suele ser la operación más importante de tu vida patrimonial. Esta guía te explica cómo es el proceso en Argentina, qué documentación reunir, qué gastos e impuestos tener en cuenta y qué errores evitar.</p>
+    <div class="ra-acts"><a class="ra-btn ra-prim" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20vender%20mi%20propiedad%20y%20pedir%20una%20tasaci%C3%B3n%20sin%20cargo." target="_blank" rel="noopener">Hablar con un asesor</a><a class="ra-btn ra-ghost" href="https://romancifre.com.ar/#formulario">Pedir tasación sin cargo</a></div>
+  </div>
+  <figure class="rg-hero-img"><img src="https://romancifre.com.ar/wp-content/uploads/2021/02/guia-del-vendedor-1024x410.jpg" alt="Living de una propiedad en venta" width="768" height="483" loading="eager"></figure>
+</div></section>
+
+<nav class="rg-toc" aria-label="Contenido de la guía"><div class="ra-c"><a href="#introduccion">Introducción</a><a href="#paso-a-paso">Paso a paso</a><a href="#documentacion">Documentación</a><a href="#gastos">Gastos e impuestos</a><a href="#errores">Errores frecuentes</a><a href="#preguntas">Preguntas frecuentes</a></div></nav>
+
+<section class="ra-sec" id="introduccion" aria-labelledby="rg-hi"><div class="ra-c"><div class="rg-intro"><p class="ra-eyebrow" style="color:var(--violet)">Introducción</p><h2 id="rg-hi" style="margin:0 0 14px;font-family:inherit;font-weight:800;font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.15;color:var(--deep)">Vender bien empieza por el precio y por los papeles</h2><p>Una venta exitosa combina tres cosas: un precio alineado con el mercado, documentación en orden y una buena difusión. Publicar por encima del valor real suele alargar los tiempos y desgastar la propiedad. Por eso, en Román Cifre empezamos con una tasación profesional, sin cargo, que te explica el precio con un informe claro.</p><p>Una vez definido el precio, nos ocupamos de la fotografía y los tours 360°, de la publicación en los principales portales y de que un asesor atienda las consultas de los interesados de manera inmediata, para que vos solo tengas que decidir.</p></div></div></section>
+
+<section class="ra-sec ra-tint" id="paso-a-paso" aria-labelledby="rg-hp"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Proceso explicado</p><h2 id="rg-hp">El proceso, paso a paso</h2></div>
+  <ol class="ra-grid3x"><li class="ra-card"><span class="ra-pn">1</span><h3>Definí tu objetivo y tus plazos</h3><p>¿Necesitás vender rápido o podés esperar la mejor oferta? ¿Ya tenés otra propiedad en vista? Con esto definimos una estrategia realista.</p></li><li class="ra-card"><span class="ra-pn">2</span><h3>Tasación profesional</h3><p>Analizamos el mercado de la zona, las características del inmueble y las operaciones recientes para fijar el precio de publicación y un rango razonable de negociación.</p></li><li class="ra-card"><span class="ra-pn">3</span><h3>Ordená la documentación y la situación legal</h3><p>Verificá el título, deudas, hipotecas, sucesiones y el estado civil. Cuanto antes se detecte un obstáculo, más rápido se resuelve.</p></li><li class="ra-card"><span class="ra-pn">4</span><h3>Preparación y fotos</h3><p>Un inmueble ordenado, luminoso y bien fotografiado, con tour 360° y plano, genera más consultas calificadas.</p></li><li class="ra-card"><span class="ra-pn">5</span><h3>Publicación y difusión</h3><p>Publicamos en los principales portales y canales, con avisos bien posicionados, y atendemos a los interesados.</p></li><li class="ra-card"><span class="ra-pn">6</span><h3>Visitas y ofertas</h3><p>Coordinamos visitas, filtramos interesados y evaluamos cada oferta con vos: precio, forma de pago, plazos y condiciones.</p></li><li class="ra-card"><span class="ra-pn">7</span><h3>Reserva y boleto de compraventa</h3><p>Al aceptar una oferta se firma la reserva y luego el boleto, donde se fijan el precio, la seña, la fecha de escritura y quién paga cada gasto.</p></li><li class="ra-card"><span class="ra-pn">8</span><h3>Escritura y cobro</h3><p>Se firma la escritura ante el escribano, se cobra el saldo y se entrega la posesión. Recomendamos entregar las llaves una vez cobrado todo lo acordado.</p></li><li class="ra-card"><span class="ra-pn">9</span><h3>Cierre administrativo</h3><p>Das de baja servicios, avisás a la administración del consorcio y rendís las expensas o tasas pendientes a la fecha de entrega.</p></li></ol>
+</div></section>
+
+<section class="ra-sec" id="documentacion" aria-labelledby="rg-hd"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Documentación</p><h2 id="rg-hd">Documentación necesaria</h2><p>Tenerla lista desde el inicio acelera la operación y da confianza a los compradores.</p></div>
+  <div class="rg-docs"><div class="ra-card rg-docs-c"><h3>Tus datos y estado civil</h3><ul><li>DNI y CUIL o CUIT.</li><li>Estado civil. Si la vivienda es el hogar familiar, se necesita el asentimiento del cónyuge o conviviente.</li><li>Partida de matrimonio, divorcio o defunción, si corresponde.</li><li>Si es una sucesión: declaratoria de herederos y su inscripción.</li></ul></div><div class="ra-card rg-docs-c"><h3>Documentación del inmueble</h3><ul><li>Título de propiedad (escritura) y certificado de dominio que solicita el escribano.</li><li>Informe de inhibiciones sobre tu persona.</li><li>Libre deuda de ABL, servicios y expensas.</li><li>Planos y, en edificios, reglamento de copropiedad.</li><li>Cancelación de hipoteca o de embargos, si existen.</li></ul></div></div>
+</div></section>
+
+<section class="ra-sec ra-tint" id="gastos" aria-labelledby="rg-hg"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Gastos e impuestos</p><h2 id="rg-hg">Gastos, impuestos y aspectos importantes</h2><p>Esto es lo que normalmente tenés que tener en cuenta al vender en la Ciudad de Buenos Aires. Las normas se actualizan: indicamos la fuente de cada dato.</p></div>
+  <ul class="rg-gastos"><li><b>Honorarios de la inmobiliaria</b><span>Se pactan al encomendar la venta y deben constar por escrito. En la Ciudad, solo los corredores matriculados pueden exigir comisión.</span></li><li><b>Impuesto a las Ganancias por la venta</b><span>Desde el 1° de enero de 2026, las personas humanas y sucesiones indivisas que venden inmuebles alcanzados por el régimen del art. 99 de la ley están exentas de Ganancias (Ley 27.802, art. 192, reglamentada por el Decreto 406/2026). Para casos particulares, como ventas por empresas o vendedores habituales, consultá a tu contador.</span></li><li><b>Impuesto a la Transferencia de Inmuebles (ITI)</b><span>Ya no existe: fue derogado por la Ley 27.743 (julio de 2024).</span></li><li><b>Impuesto de sellos (CABA)</b><span>La alícuota general es del 2,7% hasta $226.100.000 y del 3,5% por encima de ese monto en 2026 (para 2027 el tope sube a $291.000.000). Suele dividirse entre ambas partes según el boleto.</span></li><li><b>Certificados y cancelaciones</b><span>Los certificados de dominio, inhibiciones y libre deuda, y la cancelación de hipotecas o embargos si existen, suelen estar a cargo del vendedor.</span></li><li><b>Honorarios del escribano</b><span>En general los abona el comprador, que suele elegir al escribano. Se pactan en el boleto.</span></li></ul>
+  <p class="ra-nota"><strong>Moneda de la operación.</strong> Definí en el boleto la moneda, la cotización y la forma de pago. Si hay pagos en efectivo, el escribano debe dejar constancia del origen de los fondos.</p><p class="ra-nota"><strong>Antes de cobrar.</strong> No entregues la posesión hasta haber recibido todo lo pactado y firmado la escritura.</p>
+</div></section>
+
+<section class="ra-sec" id="errores" aria-labelledby="rg-he"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Errores frecuentes</p><h2 id="rg-he">Errores frecuentes al vender</h2><p>Los errores más comunes que vemos en el mercado.</p></div>
+  <ul class="rg-err"><li><b>Publicar a un precio que el mercado no valida</b><span>Una propiedad sobrevaluada se estanca, pierde atractivo y termina vendiéndose por debajo de lo que habría conseguido con un precio ajustado desde el inicio.</span></li><li><b>Dejar la documentación para último momento</b><span>Un embargo, una hipoteca o una sucesión sin inscribir pueden demorar meses la escritura.</span></li><li><b>Olvidar el asentimiento conyugal</b><span>Si es la vivienda familiar, la falta de asentimiento puede invalidar la venta.</span></li><li><b>Fotos y presentación descuidadas</b><span>La primera impresión se forma en el aviso. Fotos oscuras o sin orden reducen las consultas.</span></li><li><b>Entregar la posesión antes de cobrar</b><span>La entrega de llaves debe llegar con la escritura firmada y el saldo cobrado.</span></li><li><b>Aceptar pagos sin respaldo</b><span>Cobros en efectivo o por vías poco claras traen problemas fiscales y de prueba.</span></li><li><b>Firmar boletos sin revisar cláusulas</b><span>Plazos, penalidades y reparto de gastos deben estar claros y por escrito.</span></li><li><b>Ocultar vicios o deudas</b><span>Informar el estado real del inmueble evita reclamos posteriores.</span></li></ul>
+</div></section>
+
+<section class="ra-sec ra-tint" id="preguntas" aria-labelledby="rg-hf"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Preguntas frecuentes</p><h2 id="rg-hf">Preguntas frecuentes</h2></div>
+  <div class="ra-faq"><div><details class="ra-qa"><summary>¿Cómo sé cuánto vale mi propiedad?</summary><div class="ra-qa-r"><p>Con una tasación profesional que compare propiedades similares en tu zona y analice el estado y las características del inmueble. En Román Cifre la tasación es sin cargo y recibís un informe detallado.</p></div></details><details class="ra-qa"><summary>¿Tengo que pagar impuestos por vender?</summary><div class="ra-qa-r"><p>Desde el 1° de enero de 2026, las personas humanas están exentas de Ganancias por la venta de inmuebles alcanzados por el art. 99 de la ley (Ley 27.802 y Decreto 406/2026). El ITI fue derogado en 2024. Se mantiene el impuesto de sellos de la Ciudad, que suele repartirse con el comprador, y pueden existir casos especiales: confirmalo con tu escribano o contador.</p></div></details><details class="ra-qa"><summary>¿Puedo vender si tengo una hipoteca?</summary><div class="ra-qa-r"><p>Sí. La hipoteca se cancela con parte del precio al escriturar. El escribano coordina con el banco la cancelación.</p></div></details><details class="ra-qa"><summary>¿Puedo vender si el inmueble es parte de una sucesión?</summary><div class="ra-qa-r"><p>Sí, una vez dictada e inscripta la declaratoria de herederos y con la conformidad de todos los herederos.</p></div></details></div><div><details class="ra-qa"><summary>¿Cuánto tarda en venderse una propiedad?</summary><div class="ra-qa-r"><p>Depende del precio, la zona y la demanda. No prometemos plazos: en la tasación te damos una estimación realista y un plan para acortarlos.</p></div></details><details class="ra-qa"><summary>¿Puedo vender con inquilino?</summary><div class="ra-qa-r"><p>Sí. El contrato vigente continúa con el nuevo propietario, o se acuerda su finalización según lo pactado.</p></div></details><details class="ra-qa"><summary>¿Quién paga al escribano?</summary><div class="ra-qa-r"><p>En general, el comprador, que suele elegir al escribano. Se acuerda en el boleto.</p></div></details><details class="ra-qa"><summary>¿Cuánto cuesta la tasación?</summary><div class="ra-qa-r"><p>Nada. La tasación es sin cargo y sin compromiso de venta.</p></div></details></div></div>
+</div></section>
+
+<section class="rg-cta" id="contacto" aria-labelledby="rg-hc"><div class="ra-c">
+  <h2 id="rg-hc">Empecemos por la tasación de tu propiedad</h2><p>Pedí una tasación sin cargo y un asesor te explica el precio y el plan de venta.</p>
+  <div class="ra-acts"><a class="ra-btn ra-wa" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20vender%20mi%20propiedad%20y%20pedir%20una%20tasaci%C3%B3n%20sin%20cargo." target="_blank" rel="noopener"><svg class="ra-ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.1 2.7 4.5 4.8 4.8l1.3-1.2-1.8-1-.8.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.8-1-1.8z"/></svg> Hablar con un asesor por WhatsApp</a><a class="ra-btn ra-ghost" href="https://romancifre.com.ar/#formulario">Pedir tasación sin cargo</a></div>
+</div></section>
+
+<section class="ra-sec" aria-labelledby="rg-hr"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Seguí leyendo</p><h2 id="rg-hr">Más información útil</h2></div>
+  <ul class="ra-grid4"><li><a class="ra-link" href="https://romancifre.com.ar/2021/02/02/guia-del-comprador/"><b>Guía del comprador</b><span>Si vas a comprar tu próxima propiedad.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/vender-terrenos-y-lotes/"><b>Vender un terreno o lote</b><span>Potencial constructivo y desarrolladores.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/vender-locales-comerciales/"><b>Vender un local o una oficina</b><span>Inmuebles comerciales.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/condiciones/#vender"><b>Condiciones de venta</b><span>Cómo trabajamos con vendedores.</span></a></li></ul>
+  <div class="rg-src" style="margin-top:32px"><strong>Fuentes oficiales consultadas (a diciembre de 2026):</strong><ul><li><a href="https://www.argentina.gob.ar/normativa/nacional/norma-423680/texto" target="_blank" rel="noopener">Ley 27.802, art. 192 (Argentina.gob.ar)</a></li><li><a href="https://www.argentina.gob.ar/normativa/nacional/decreto-406-2026-426274/texto" target="_blank" rel="noopener">Decreto 406/2026: exenciones en Ganancias (Argentina.gob.ar)</a></li><li><a href="https://www.argentina.gob.ar/noticias/derogacion-del-iti" target="_blank" rel="noopener">Derogación del ITI, Ley 27.743 (ARCA / Argentina.gob.ar)</a></li><li><a href="https://www.colegio-escribanos.org.ar/noticias/2026_01_05_Cuadro-Magnitudes-Instituto-Derecho-Tributario.pdf" target="_blank" rel="noopener">Sellos CABA y magnitudes 2026 (Colegio de Escribanos de la CABA)</a></li><li><a href="https://www.colegio-escribanos.org.ar/noticias/2026_12_17-Informe_Codigo_Fiscal_y_Ley_Impositiva_2027_CABA.pdf" target="_blank" rel="noopener">Código Fiscal y Ley Impositiva 2027 CABA (Colegio de Escribanos)</a></li></ul>
+  <p class="rg-disc">Esta guía es informativa y orientativa: no reemplaza el asesoramiento legal, notarial o impositivo para tu caso. Las normas, alícuotas y topes cambian: confirmalos con tu escribano o contador antes de decidir.</p></div>
+</div></section>
+</div>

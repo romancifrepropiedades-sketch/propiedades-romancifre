@@ -1,0 +1,242 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-gd{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#fff; width:100%}
+#rc-gd *{box-sizing:border-box}
+#rc-gd a{color:var(--violet)}
+#rc-gd button,#rc-gd input,#rc-gd select,#rc-gd textarea{text-transform:none; letter-spacing:normal; font-family:inherit; font-size:1rem}
+#rc-gd h1,#rc-gd h2,#rc-gd h3,#rc-gd p,#rc-gd ul,#rc-gd ol{letter-spacing:normal; text-transform:none}
+#rc-gd ul,#rc-gd ol{list-style:none; margin:0; padding:0}
+#rc-gd section[id]{scroll-margin-top:90px}
+#rc-gd .ra-c{max-width:1100px; margin:0 auto; padding:0 20px}
+#rc-gd .ra-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:11px 24px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer; line-height:1.2; text-align:center}
+#rc-gd .ra-btn:focus-visible,#rc-gd summary:focus-visible,#rc-gd input:focus-visible,#rc-gd select:focus-visible,#rc-gd textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-gd a.ra-btn.ra-prim{background:#fff; color:var(--deep)}
+#rc-gd a.ra-btn.ra-prim:hover{background:#F1E6F6}
+#rc-gd a.ra-btn.ra-wa,#rc-gd button.ra-btn.ra-wa{background:var(--wa); color:#fff}
+#rc-gd a.ra-btn.ra-wa:hover{background:#0E6A34}
+#rc-gd a.ra-btn.ra-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.65)}
+#rc-gd a.ra-btn.ra-ghost:hover{background:rgba(255,255,255,.12)}
+#rc-gd button.ra-btn.ra-violet,#rc-gd a.ra-btn.ra-violet{background:var(--violet); color:#fff}
+#rc-gd button.ra-btn.ra-violet:hover{background:var(--deep)}
+#rc-gd a.ra-btn.ra-white{background:#fff; color:var(--deep)}
+#rc-gd .ra-ico{width:28px; height:28px; flex:none}
+/* Hero */
+#rc-gd .ra-hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:64px 0 60px}
+#rc-gd .ra-hero::before{content:''; position:absolute; right:-120px; top:-140px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+#rc-gd .ra-hero .ra-c{position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:36px; align-items:center}
+#rc-gd .ra-eyebrow{margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E4CBEC}
+#rc-gd .ra-hero h1{margin:0 0 16px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.08; letter-spacing:-.02em}
+#rc-gd .ra-lead{margin:0 0 26px; max-width:600px; color:#F1E6F6; font-size:1.08rem}
+#rc-gd .ra-acts{display:flex; gap:12px; flex-wrap:wrap}
+#rc-gd .ra-trust{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:#E4CBEC; font-size:.9rem; font-weight:600}
+#rc-gd .ra-trust span::before{content:'✓'; margin-right:7px; color:#fff; font-weight:800}
+#rc-gd .ra-ficha{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:24px; padding:26px; backdrop-filter:blur(2px)}
+#rc-gd .ra-ficha h2{margin:0 0 14px; font-family:inherit; font-size:1.1rem; font-weight:800; color:#fff}
+#rc-gd .ra-ficha li{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.18); color:#F6EEFA; font-size:.96rem}
+#rc-gd .ra-ficha li:first-child{border-top:0}
+#rc-gd .ra-ficha li::before{content:'✓'; flex:none; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+/* Secciones */
+#rc-gd .ra-sec{padding:64px 0}
+#rc-gd .ra-tint{background:var(--tint)}
+#rc-gd .ra-head{max-width:700px; margin:0 0 32px}
+#rc-gd .ra-head .ra-eyebrow{color:var(--violet)}
+#rc-gd .ra-head h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; color:var(--deep); letter-spacing:-.015em}
+#rc-gd .ra-head p{margin:0; color:var(--muted); font-size:1.02rem}
+#rc-gd .ra-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-card{background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px}
+#rc-gd .ra-card .ra-ico{color:var(--violet); background:var(--tint); width:52px; height:52px; padding:13px; border-radius:16px; margin-bottom:14px}
+#rc-gd .ra-card h3,#rc-gd .ra-sv h3,#rc-gd .ra-zona h3{margin:0 0 6px; font-family:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); line-height:1.25}
+#rc-gd .ra-card p,#rc-gd .ra-sv p,#rc-gd .ra-zona p{margin:0; color:var(--muted); font-size:.96rem}
+#rc-gd .ra-serv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-sv{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px; display:flex; flex-direction:column}
+#rc-gd .ra-sv .ra-ico{color:var(--violet); margin-bottom:12px}
+#rc-gd .ra-n{position:absolute; right:20px; top:18px; font-weight:800; font-size:1.5rem; color:#E7DFEC; letter-spacing:-.02em}
+#rc-gd .ra-sv-cta{background:linear-gradient(135deg,var(--deep),var(--violet)); border:0; justify-content:center; align-items:flex-start}
+#rc-gd .ra-sv-cta h3{color:#fff; font-size:1.25rem}
+#rc-gd .ra-sv-cta p{color:#F1E6F6; margin-bottom:18px}
+#rc-gd .ra-pasos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:p}
+#rc-gd .ra-pasos li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-pn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; margin-bottom:12px}
+#rc-gd .ra-pasos h3{margin:0 0 4px; font-family:inherit; font-size:1.05rem; font-weight:800}
+#rc-gd .ra-pasos p{margin:0; color:var(--muted); font-size:.95rem}
+#rc-gd .ra-zonas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-zona{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-zona .ra-ico{color:var(--violet); margin-bottom:10px}
+#rc-gd .ra-zona h3{font-size:1rem}
+#rc-gd .ra-links{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px}
+#rc-gd .ra-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--violet); background:#fff; font-weight:700; text-decoration:none}
+/* FAQ */
+#rc-gd .ra-faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:start}
+#rc-gd .ra-qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-gd .ra-qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-gd .ra-qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-gd .ra-qa summary::-webkit-details-marker{display:none}
+#rc-gd .ra-qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-gd .ra-qa[open] summary::after{content:'–'}
+#rc-gd .ra-qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-gd .ra-qa-r p{margin:0}
+/* Contacto */
+#rc-gd .ra-contact{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0}
+#rc-gd .ra-contact .ra-c{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:start}
+#rc-gd .ra-contact h2{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; letter-spacing:-.015em}
+#rc-gd .ra-contact .ra-side p{margin:0 0 20px; color:#F1E6F6; font-size:1.03rem}
+#rc-gd .ra-contact .ra-side ul{margin:0 0 24px}
+#rc-gd .ra-contact .ra-side li{display:flex; gap:10px; padding:5px 0; color:#F6EEFA}
+#rc-gd .ra-contact .ra-side li::before{content:'✓'; font-weight:800}
+#rc-gd .ra-form{background:#fff; color:var(--ink); border-radius:24px; padding:28px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-gd .ra-form h3{margin:0 0 4px; font-family:inherit; font-size:1.25rem; font-weight:800; color:var(--deep)}
+#rc-gd .ra-form .ra-sub{margin:0 0 18px; color:var(--muted); font-size:.95rem}
+#rc-gd .ra-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+#rc-gd .ra-f{margin-bottom:14px}
+#rc-gd .ra-f label{display:block; margin-bottom:5px; font-weight:700; font-size:.92rem}
+#rc-gd .ra-f label small{font-weight:500; color:var(--muted)}
+#rc-gd .ra-f input[type=text],#rc-gd .ra-f input[type=tel],#rc-gd .ra-f input[type=email],#rc-gd .ra-f select,#rc-gd .ra-f textarea{width:100%; min-height:48px; padding:11px 14px; border:1.5px solid #D5CBDC; border-radius:14px; background:#fff; color:var(--ink)}
+#rc-gd .ra-f textarea{min-height:92px; resize:vertical}
+#rc-gd .ra-f input:focus,#rc-gd .ra-f select:focus,#rc-gd .ra-f textarea:focus{border-color:var(--violet)}
+#rc-gd .ra-chk{display:flex; gap:10px; align-items:flex-start; margin:4px 0 16px; font-size:.9rem; color:#3A3144}
+#rc-gd .ra-chk input{width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--violet)}
+#rc-gd .ra-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+#rc-gd .ra-err{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#8A1C1C; font-weight:600; font-size:.92rem}
+#rc-gd .ra-ok{padding:6px 0}
+#rc-gd .ra-ok h3{margin:0 0 8px}
+#rc-gd .ra-ok p{margin:0 0 14px; color:#3A3144}
+#rc-gd .ra-form .ra-btn{width:100%}
+#rc-gd .ra-form .ra-o{display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem}
+#rc-gd [hidden]{display:none !important}
+@media (max-width:980px){
+  #rc-gd .ra-serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-gd .ra-pasos,#rc-gd .ra-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-gd .ra-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  #rc-gd .ra-hero .ra-c,#rc-gd .ra-contact .ra-c{grid-template-columns:1fr}
+  #rc-gd .ra-hero{padding:44px 0 44px}
+  #rc-gd .ra-sec,#rc-gd .ra-contact{padding:44px 0}
+  #rc-gd .ra-faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rc-gd .ra-serv,#rc-gd .ra-pasos,#rc-gd .ra-zonas,#rc-gd .ra-grid3,#rc-gd .ra-row{grid-template-columns:1fr}
+  #rc-gd .ra-acts .ra-btn{width:100%}
+  #rc-gd .ra-form{padding:22px 18px}
+}
+
+#rc-gd .ra-banda{background:#fff; border:1px solid var(--line); border-radius:26px; padding:30px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:start}
+#rc-gd .ra-banda h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.18; color:var(--deep); letter-spacing:-.015em}
+#rc-gd .ra-banda>div>p{margin:0 0 18px; color:var(--muted)}
+#rc-gd .ra-chips{display:flex; flex-wrap:wrap; gap:8px}
+#rc-gd .ra-chips span{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem}
+#rc-gd .ra-mini{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+#rc-gd .ra-mini li{background:var(--tint); border-radius:18px; padding:16px 18px}
+#rc-gd .ra-mini b{display:block; margin-bottom:4px; color:var(--deep); font-size:.98rem}
+#rc-gd .ra-mini span{color:#4A4155; font-size:.92rem}
+#rc-gd .ra-grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-grid3x{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-nota{margin:20px 0 0; padding:16px 20px; border-left:4px solid var(--violet); background:#fff; border-radius:0 16px 16px 0; color:#3A3144}
+#rc-gd .ra-pasos6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-gd .ra-pasos6 li,#rc-gd .ra-pasos5 li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-gd .ra-pasos5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+#rc-gd .ra-pasos6 h3,#rc-gd .ra-pasos5 h3{margin:0 0 4px; font-family:inherit; font-size:1.02rem; font-weight:800}
+#rc-gd .ra-pasos6 p,#rc-gd .ra-pasos5 p{margin:0; color:var(--muted); font-size:.93rem}
+#rc-gd .ra-link{display:block; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; color:var(--ink); height:100%}
+#rc-gd .ra-link:hover{border-color:var(--violet); box-shadow:0 10px 24px rgba(115,47,132,.1)}
+#rc-gd .ra-link b{display:block; color:var(--violet); font-size:1.02rem; margin-bottom:4px}
+#rc-gd .ra-link span{color:var(--muted); font-size:.92rem}
+#rc-gd .ra-ifcard{background:#fff; border-radius:26px; padding:8px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-gd .ra-ifcard iframe{width:100%; border:0; display:block; height:1500px; background:transparent; border-radius:20px}
+#rc-gd .ra-contact .ra-c{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+@media (max-width:1100px){#rc-gd .ra-pasos5{grid-template-columns:repeat(3,minmax(0,1fr))}#rc-gd .ra-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#rc-gd .ra-banda{grid-template-columns:1fr; padding:22px}#rc-gd .ra-contact .ra-c{grid-template-columns:1fr}#rc-gd .ra-grid3x,#rc-gd .ra-pasos6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#rc-gd .ra-mini,#rc-gd .ra-grid4,#rc-gd .ra-grid2,#rc-gd .ra-grid3x,#rc-gd .ra-pasos6,#rc-gd .ra-pasos5{grid-template-columns:1fr}}
+
+#rc-gd{width:100vw; position:relative; left:50%; margin-left:-50vw}
+html{overflow-x:clip}
+#rc-gd .rg-hero-img{margin:0; border-radius:24px; overflow:hidden; box-shadow:0 24px 50px rgba(0,0,0,.28); background:#fff}
+#rc-gd .rg-hero-img img{display:block; width:100%; height:100%; max-height:340px; object-fit:cover}
+#rc-gd .rg-upd{display:inline-block; margin:0 0 16px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#F6EEFA; font-size:.82rem; font-weight:700}
+#rc-gd .rg-toc{background:#fff; border-bottom:1px solid var(--line)}
+#rc-gd .rg-toc .ra-c{display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; padding-bottom:14px}
+#rc-gd .rg-toc a{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem; text-decoration:none}
+#rc-gd .rg-toc a:hover{background:var(--violet); color:#fff}
+#rc-gd .rg-intro{max-width:780px}
+#rc-gd .rg-intro p{margin:0 0 14px; color:#3A3144; font-size:1.04rem}
+#rc-gd .rg-docs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-gd .rg-docs h3{margin:0 0 12px; font-family:inherit; font-size:1.1rem; font-weight:800; color:var(--deep)}
+#rc-gd .rg-docs ul{margin:0; padding:0; list-style:none}
+#rc-gd .rg-docs li{position:relative; padding:8px 0 8px 28px; border-top:1px solid var(--line); color:#3A3144; font-size:.96rem}
+#rc-gd .rg-docs li:first-child{border-top:0}
+#rc-gd .rg-docs li::before{content:'✓'; position:absolute; left:0; top:9px; width:20px; height:20px; border-radius:50%; background:var(--tint); color:var(--violet); font-weight:800; font-size:.75rem; display:flex; align-items:center; justify-content:center}
+#rc-gd .rg-gastos{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+#rc-gd .rg-gastos li{background:#fff; border:1px solid var(--line); border-left:4px solid var(--violet); border-radius:16px; padding:18px 20px}
+#rc-gd .rg-gastos b{display:block; margin-bottom:4px; color:var(--deep); font-size:1.02rem}
+#rc-gd .rg-gastos span{color:#4A4155; font-size:.95rem}
+#rc-gd .rg-err{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+#rc-gd .rg-err li{position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px 20px 18px 58px}
+#rc-gd .rg-err li::before{content:'!'; position:absolute; left:18px; top:18px; width:28px; height:28px; border-radius:50%; background:#FCEBEA; color:#B3261E; font-weight:800; display:flex; align-items:center; justify-content:center}
+#rc-gd .rg-err b{display:block; margin-bottom:3px; color:var(--ink)}
+#rc-gd .rg-err span{color:#4A4155; font-size:.94rem}
+#rc-gd .rg-src{font-size:.88rem; color:var(--muted)}
+#rc-gd .rg-src ul{margin:8px 0 0; padding-left:18px}
+#rc-gd .rg-src a{color:var(--violet); font-weight:600}
+#rc-gd .rg-disc{margin:20px 0 0; font-size:.86rem; color:var(--muted)}
+#rc-gd .rg-cta{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:56px 0; text-align:center}
+#rc-gd .rg-cta h2{margin:0 0 10px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.5rem,3.6vw,2.1rem); line-height:1.15}
+#rc-gd .rg-cta p{max-width:640px; margin:0 auto 24px; color:#F1E6F6; font-size:1.03rem}
+#rc-gd .rg-cta .ra-acts{justify-content:center}
+@media (max-width:820px){#rc-gd .rg-docs,#rc-gd .rg-gastos,#rc-gd .rg-err{grid-template-columns:1fr}#rc-gd .rg-hero-img img{max-height:240px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es obligatorio escriturar con un escribano?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La transmisión del dominio de un inmueble se instrumenta por escritura pública, otorgada ante un escribano."}}, {"@type": "Question", "name": "¿Cuál es la diferencia entre reserva, boleto y escritura?", "acceptedAnswer": {"@type": "Answer", "text": "La reserva es una suma que aparta la propiedad por poco tiempo. El boleto es el contrato en el que se acuerdan las condiciones de la compraventa. La escritura es el acto final en el que se transfiere el dominio."}}, {"@type": "Question", "name": "¿Cuánto tengo que sumar al precio por los gastos?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del precio, de si accedés a la exención por vivienda única y de lo que pacten las partes. Como referencia: el honorario del escribano sugerido es del 2% del valor, el sellado en la CABA es del 2,7% (o exento para vivienda única hasta el tope) y se agregan la comisión de la inmobiliaria y las tasas de registro. Pedí un cálculo para tu caso."}}, {"@type": "Question", "name": "¿Puedo comprar con un crédito hipotecario?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Los bancos evalúan tus ingresos, la relación cuota-ingreso y tasan el inmueble. Conviene consultar la preaprobación antes de ofertar y tener un plan por si financian menos de lo previsto."}}, {"@type": "Question", "name": "¿Qué es la exención de sellos por vivienda única?", "acceptedAnswer": {"@type": "Answer", "text": "Es un beneficio de la Ciudad para quien compra su vivienda única, familiar y de ocupación permanente. Está exenta hasta un tope que se actualiza cada año; por el excedente se paga el impuesto."}}, {"@type": "Question", "name": "¿Cuánto tarda desde la oferta hasta la escritura?", "acceptedAnswer": {"@type": "Answer", "text": "Suele llevar entre varias semanas y un par de meses, según los certificados, el crédito y la agenda de las partes. El plazo se pacta en el boleto."}}, {"@type": "Question", "name": "¿Qué pasa si me arrepiento después de firmar el boleto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de lo que diga el boleto. Si se pactó el pago de una seña, el incumplimiento puede implicar perderla o su devolución duplicada, según lo acordado. Por eso es clave leerlo con atención antes de firmar."}}, {"@type": "Question", "name": "¿Qué deudas heredo si compro?", "acceptedAnswer": {"@type": "Answer", "text": "Las deudas de impuestos, tasas y expensas anteriores se verifican con certificados de libre deuda antes de escriturar, para que queden a cargo del vendedor."}}]}</script>
+<div id="rc-gd">
+<section class="ra-hero" aria-labelledby="rg-h1"><div class="ra-c">
+  <div>
+    <p class="rg-upd">Actualizada: Diciembre de 2026</p>
+    <p class="ra-eyebrow">Guía del comprador</p>
+    <h1 id="rg-h1">Cómo comprar una propiedad en Argentina, paso a paso</h1>
+    <p class="ra-lead">Comprar un inmueble es una de las decisiones más importantes de tu vida. Esta guía te explica cómo es el proceso, qué documentación necesitás, qué gastos vas a tener y qué errores conviene evitar, con la normativa vigente en Argentina.</p>
+    <div class="ra-acts"><a class="ra-btn ra-prim" href="https://wa.me/5491162508286?text=Hola%2C%20estoy%20por%20comprar%20una%20propiedad%20y%20quiero%20hablar%20con%20un%20asesor." target="_blank" rel="noopener">Hablar con un asesor</a><a class="ra-btn ra-ghost" href="https://romancifre.com.ar/propiedades/?op=venta">Ver propiedades en venta</a></div>
+  </div>
+  <figure class="rg-hero-img"><img src="https://romancifre.com.ar/wp-content/uploads/2021/02/guia-del-COMPRADOR-768x483.jpg" alt="Casa en miniatura con llaves" width="768" height="483" loading="eager"></figure>
+</div></section>
+
+<nav class="rg-toc" aria-label="Contenido de la guía"><div class="ra-c"><a href="#introduccion">Introducción</a><a href="#paso-a-paso">Paso a paso</a><a href="#documentacion">Documentación</a><a href="#gastos">Gastos e impuestos</a><a href="#errores">Errores frecuentes</a><a href="#preguntas">Preguntas frecuentes</a></div></nav>
+
+<section class="ra-sec" id="introduccion" aria-labelledby="rg-hi"><div class="ra-c"><div class="rg-intro"><p class="ra-eyebrow" style="color:var(--violet)">Introducción</p><h2 id="rg-hi" style="margin:0 0 14px;font-family:inherit;font-weight:800;font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.15;color:var(--deep)">Antes de empezar: qué conviene tener claro</h2><p>Comprar una propiedad en Argentina es un proceso con varias etapas: elegir qué buscás, financiar la compra, negociar, firmar un boleto y, finalmente, escriturar ante un escribano. La transmisión del dominio de un inmueble se perfecciona por escritura pública, por eso el escribano es una figura central de la operación.</p><p>Con tiempo y buena información, el camino es más simple de lo que parece. Empezá por definir qué necesitás (ubicación, tamaño, presupuesto), cuánto podés destinar y cómo vas a pagar. Con eso claro, la búsqueda es mucho más eficiente.</p></div></div></section>
+
+<section class="ra-sec ra-tint" id="paso-a-paso" aria-labelledby="rg-hp"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Proceso explicado</p><h2 id="rg-hp">El proceso, paso a paso</h2></div>
+  <ol class="ra-grid3x"><li class="ra-card"><span class="ra-pn">1</span><h3>Definí qué buscás y tu presupuesto</h3><p>Pensá en zona, ambientes, antigüedad y estilo de vida. Calculá el precio máximo que podés pagar y sumale los gastos de la operación (ver más abajo). Considerá en qué moneda se fija el precio, porque las partes pueden pactarla.</p></li><li class="ra-card"><span class="ra-pn">2</span><h3>Elegí cómo vas a pagar</h3><p>Con ahorros propios, con un crédito hipotecario o combinando ambos. Si vas a pedir crédito, consultá en los bancos la preaprobación, la relación cuota-ingreso y el porcentaje que financian. La tasación del banco puede ser menor al precio acordado.</p></li><li class="ra-card"><span class="ra-pn">3</span><h3>Buscá y visitá propiedades</h3><p>Visitá con una lista de control: estado, orientación, luz, ruidos, expensas, antigüedad e instalaciones. Pedí que te muestren la documentación básica antes de enamorarte de una propiedad.</p></li><li class="ra-card"><span class="ra-pn">4</span><h3>Revisá la documentación y la situación del inmueble</h3><p>Pedí el título, los planos y el estado de deudas. Tu escribano hará el estudio de títulos y pedirá los certificados oficiales (dominio, inhibiciones). Cuanto antes se revise, menos sorpresas.</p></li><li class="ra-card"><span class="ra-pn">5</span><h3>Hacé la oferta y la reserva</h3><p>Se presenta una oferta por escrito. Si el vendedor la acepta, se entrega una suma de reserva. La reserva te asegura la propiedad por un plazo corto mientras se revisa todo; no reemplaza al boleto.</p></li><li class="ra-card"><span class="ra-pn">6</span><h3>Firmá el boleto de compraventa</h3><p>Es el contrato que fija precio, forma de pago, seña, fecha de escritura, quién paga qué y las consecuencias de un incumplimiento. Conviene que lo revise un profesional antes de firmar. Habitualmente se entrega una seña a cuenta del precio.</p></li><li class="ra-card"><span class="ra-pn">7</span><h3>Escrituración</h3><p>El escribano (que suele elegir el comprador) verifica los certificados, redacta la escritura, se firma y se paga el saldo. Luego la escritura se inscribe en el Registro de la Propiedad Inmueble a tu nombre.</p></li><li class="ra-card"><span class="ra-pn">8</span><h3>Posesión y trámites posteriores</h3><p>Se entregan las llaves y la posesión. Después, cambiá la titularidad de servicios y de las tasas municipales, avisá a la administración del consorcio y contratá un seguro del hogar.</p></li></ol>
+</div></section>
+
+<section class="ra-sec" id="documentacion" aria-labelledby="rg-hd"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Documentación</p><h2 id="rg-hd">Documentación necesaria</h2><p>Se divide en lo que necesitás vos como comprador y lo que debe presentar el vendedor sobre el inmueble.</p></div>
+  <div class="rg-docs"><div class="ra-card rg-docs-c"><h3>Tu documentación como comprador</h3><ul><li>DNI y CUIL o CUIT.</li><li>Estado civil y datos del cónyuge o conviviente, si corresponde.</li><li>Comprobantes que respalden el origen de los fondos, que el escribano puede pedirte por la normativa de prevención de lavado de activos (UIF).</li><li>Si pagás en efectivo, una declaración jurada sobre el origen de los fondos en la escritura, cualquiera sea el monto.</li><li>Si pedís crédito: recibos de sueldo o ingresos, declaraciones impositivas y la documentación que pida el banco.</li></ul></div><div class="ra-card rg-docs-c"><h3>Documentación del inmueble (la aporta el vendedor)</h3><ul><li>Título de propiedad (escritura anterior) y certificado de dominio.</li><li>Informe de inhibiciones del vendedor.</li><li>Libre deuda de ABL, de servicios y de expensas, según corresponda.</li><li>Planos y, en edificios, reglamento de copropiedad.</li><li>Si hubo hipoteca, su cancelación; si hay sucesión, la declaratoria de herederos y la inscripción.</li></ul></div></div>
+</div></section>
+
+<section class="ra-sec ra-tint" id="gastos" aria-labelledby="rg-hg"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Gastos e impuestos</p><h2 id="rg-hg">Gastos y aspectos importantes de la operación</h2><p>Los gastos dependen del precio y de cómo se pacten en el boleto. Estos son los principales en la Ciudad de Buenos Aires. Los montos y alícuotas se actualizan, por eso te indicamos la fuente de cada dato.</p></div>
+  <ul class="rg-gastos"><li><b>Honorarios de la inmobiliaria</b><span>Se pactan libremente. Pedí que te informen el porcentaje y quién lo abona antes de avanzar. En la Ciudad solo pueden cobrar comisión los corredores matriculados.</span></li><li><b>Honorarios del escribano</b><span>El Colegio de Escribanos de la CABA sugiere un honorario general del 2% del valor de la operación (pauta vigente desde noviembre de 2025). Es una pauta orientativa: pedí el presupuesto completo, con impuestos y aportes incluidos.</span></li><li><b>Impuesto de sellos (CABA)</b><span>En 2026 la alícuota para transferencias de inmuebles es del 2,7% hasta $226.100.000 y del 3,5% por encima de ese monto. Para 2027 ese tope sube a $291.000.000. En la práctica suele dividirse entre comprador y vendedor, según lo que diga el boleto.</span></li><li><b>Exención por vivienda única</b><span>Si comprás tu vivienda única, familiar y de ocupación permanente, queda exenta del sellado hasta el tope vigente, y tributás sobre el excedente. El destino debe constar en la escritura.</span></li><li><b>Inscripción y certificados</b><span>Tasas del Registro de la Propiedad Inmueble y certificados oficiales para escriturar. El escribano te informa el detalle.</span></li><li><b>Crédito hipotecario</b><span>La constitución de la hipoteca para comprar vivienda, otorgada por una entidad financiera a una persona humana, está exenta de sellos en la CABA. Pueden sumarse la tasación del banco y los seguros que exija.</span></li></ul>
+  <p class="ra-nota"><strong>Moneda y cotización.</strong> Si el precio está en dólares, el impuesto de sellos se calcula al tipo de cambio oficial del día hábil anterior al hecho imponible, y el boleto debe dejar claro cuál se usa.</p><p class="ra-nota"><strong>Origen de fondos.</strong> El escribano está obligado a aplicar controles de prevención de lavado de activos: tené a mano los comprobantes de dónde provienen tus fondos.</p>
+</div></section>
+
+<section class="ra-sec" id="errores" aria-labelledby="rg-he"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Errores frecuentes</p><h2 id="rg-he">Errores frecuentes al comprar</h2><p>Evitarlos te ahorra tiempo, dinero y disgustos.</p></div>
+  <ul class="rg-err"><li><b>Ofertar sin presupuestar los gastos</b><span>Olvidar sellos, honorarios y certificados puede significar un desfase importante entre lo que juntaste y lo que necesitás.</span></li><li><b>No revisar la documentación a tiempo</b><span>Descubrir un embargo, una deuda o un plano sin regularizar cuando ya firmaste el boleto complica toda la operación.</span></li><li><b>Confundir reserva con boleto</b><span>La reserva no te asegura la compra definitiva. Los derechos y obligaciones se fijan en el boleto.</span></li><li><b>Firmar sin asesoramiento</b><span>Un boleto con cláusulas ambiguas sobre plazos, seña o penalidades es una fuente común de conflictos.</span></li><li><b>Dar por hecho el crédito</b><span>Una preaprobación no es la aprobación final: el banco tasa el inmueble y puede financiar menos de lo esperado.</span></li><li><b>Pagar fuera de circuito</b><span>Pagos en efectivo sin respaldo ni recibo dejan a las dos partes sin prueba y generan problemas al escriturar.</span></li><li><b>No consultar expensas ni el estado del edificio</b><span>Una expensa alta o una obra pendiente en áreas comunes cambia el costo real de vivir ahí.</span></li><li><b>Apurarse por presión</b><span>Si algo no te cierra, pedí tiempo. Una buena operación resiste ser revisada.</span></li></ul>
+</div></section>
+
+<section class="ra-sec ra-tint" id="preguntas" aria-labelledby="rg-hf"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Preguntas frecuentes</p><h2 id="rg-hf">Preguntas frecuentes</h2></div>
+  <div class="ra-faq"><div><details class="ra-qa"><summary>¿Es obligatorio escriturar con un escribano?</summary><div class="ra-qa-r"><p>Sí. La transmisión del dominio de un inmueble se instrumenta por escritura pública, otorgada ante un escribano.</p></div></details><details class="ra-qa"><summary>¿Cuál es la diferencia entre reserva, boleto y escritura?</summary><div class="ra-qa-r"><p>La reserva es una suma que aparta la propiedad por poco tiempo. El boleto es el contrato en el que se acuerdan las condiciones de la compraventa. La escritura es el acto final en el que se transfiere el dominio.</p></div></details><details class="ra-qa"><summary>¿Cuánto tengo que sumar al precio por los gastos?</summary><div class="ra-qa-r"><p>Depende del precio, de si accedés a la exención por vivienda única y de lo que pacten las partes. Como referencia: el honorario del escribano sugerido es del 2% del valor, el sellado en la CABA es del 2,7% (o exento para vivienda única hasta el tope) y se agregan la comisión de la inmobiliaria y las tasas de registro. Pedí un cálculo para tu caso.</p></div></details><details class="ra-qa"><summary>¿Puedo comprar con un crédito hipotecario?</summary><div class="ra-qa-r"><p>Sí. Los bancos evalúan tus ingresos, la relación cuota-ingreso y tasan el inmueble. Conviene consultar la preaprobación antes de ofertar y tener un plan por si financian menos de lo previsto.</p></div></details></div><div><details class="ra-qa"><summary>¿Qué es la exención de sellos por vivienda única?</summary><div class="ra-qa-r"><p>Es un beneficio de la Ciudad para quien compra su vivienda única, familiar y de ocupación permanente. Está exenta hasta un tope que se actualiza cada año; por el excedente se paga el impuesto.</p></div></details><details class="ra-qa"><summary>¿Cuánto tarda desde la oferta hasta la escritura?</summary><div class="ra-qa-r"><p>Suele llevar entre varias semanas y un par de meses, según los certificados, el crédito y la agenda de las partes. El plazo se pacta en el boleto.</p></div></details><details class="ra-qa"><summary>¿Qué pasa si me arrepiento después de firmar el boleto?</summary><div class="ra-qa-r"><p>Depende de lo que diga el boleto. Si se pactó el pago de una seña, el incumplimiento puede implicar perderla o su devolución duplicada, según lo acordado. Por eso es clave leerlo con atención antes de firmar.</p></div></details><details class="ra-qa"><summary>¿Qué deudas heredo si compro?</summary><div class="ra-qa-r"><p>Las deudas de impuestos, tasas y expensas anteriores se verifican con certificados de libre deuda antes de escriturar, para que queden a cargo del vendedor.</p></div></details></div></div>
+</div></section>
+
+<section class="rg-cta" id="contacto" aria-labelledby="rg-hc"><div class="ra-c">
+  <h2 id="rg-hc">Hablá con un asesor antes de dar el próximo paso</h2><p>Te ayudamos a buscar, a evaluar la documentación y a acompañarte hasta la escritura. Escribinos y te contestamos a la brevedad.</p>
+  <div class="ra-acts"><a class="ra-btn ra-wa" href="https://wa.me/5491162508286?text=Hola%2C%20estoy%20por%20comprar%20una%20propiedad%20y%20quiero%20hablar%20con%20un%20asesor." target="_blank" rel="noopener"><svg class="ra-ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.1 2.7 4.5 4.8 4.8l1.3-1.2-1.8-1-.8.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.8-1-1.8z"/></svg> Hablar con un asesor por WhatsApp</a><a class="ra-btn ra-ghost" href="https://romancifre.com.ar/propiedades/?op=venta">Ver propiedades en venta</a></div>
+</div></section>
+
+<section class="ra-sec" aria-labelledby="rg-hr"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Seguí leyendo</p><h2 id="rg-hr">Más información útil</h2></div>
+  <ul class="ra-grid4"><li><a class="ra-link" href="https://romancifre.com.ar/2021/02/01/guia-del-vendedor/"><b>Guía del vendedor</b><span>Si además vas a vender tu propiedad actual.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/condiciones/#comprar"><b>Condiciones de compra</b><span>Cómo trabajamos con compradores.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/propiedades/?op=venta"><b>Propiedades en venta</b><span>Mirá lo que tenemos publicado.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/#formulario"><b>Tasaciones</b><span>Pedí una tasación sin cargo.</span></a></li></ul>
+  <div class="rg-src" style="margin-top:32px"><strong>Fuentes oficiales consultadas (a diciembre de 2026):</strong><ul><li><a href="https://www.colegio-escribanos.org.ar/noticias/2026_01_05_Cuadro-Magnitudes-Instituto-Derecho-Tributario.pdf" target="_blank" rel="noopener">Sellos CABA y magnitudes 2026 (Colegio de Escribanos de la CABA)</a></li><li><a href="https://www.colegio-escribanos.org.ar/noticias/2026_12_17-Informe_Codigo_Fiscal_y_Ley_Impositiva_2027_CABA.pdf" target="_blank" rel="noopener">Código Fiscal y Ley Impositiva 2027 CABA (Colegio de Escribanos)</a></li><li><a href="https://www.colegio-escribanos.org.ar/noticias/2025_10_28_Arancel-Notarial.pdf" target="_blank" rel="noopener">Arancel notarial (Colegio de Escribanos de la CABA)</a></li><li><a href="https://www.colegio-escribanos.org.ar/normas/CABA_LEY_2340.pdf" target="_blank" rel="noopener">Ley 2340 CABA, corredores inmobiliarios</a></li></ul>
+  <p class="rg-disc">Esta guía es informativa y orientativa: no reemplaza el asesoramiento legal, notarial o impositivo para tu caso. Las normas, alícuotas y topes cambian: confirmalos con tu escribano o contador antes de decidir.</p></div>
+</div></section>
+</div>
