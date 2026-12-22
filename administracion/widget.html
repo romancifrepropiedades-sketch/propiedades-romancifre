@@ -1,0 +1,283 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-adm{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#fff; width:100%}
+#rc-adm *{box-sizing:border-box}
+#rc-adm a{color:var(--violet)}
+#rc-adm button,#rc-adm input,#rc-adm select,#rc-adm textarea{text-transform:none; letter-spacing:normal; font-family:inherit; font-size:1rem}
+#rc-adm h1,#rc-adm h2,#rc-adm h3,#rc-adm p,#rc-adm ul,#rc-adm ol{letter-spacing:normal; text-transform:none}
+#rc-adm ul,#rc-adm ol{list-style:none; margin:0; padding:0}
+#rc-adm section[id]{scroll-margin-top:90px}
+#rc-adm .ra-c{max-width:1100px; margin:0 auto; padding:0 20px}
+#rc-adm .ra-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:11px 24px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer; line-height:1.2; text-align:center}
+#rc-adm .ra-btn:focus-visible,#rc-adm summary:focus-visible,#rc-adm input:focus-visible,#rc-adm select:focus-visible,#rc-adm textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-adm a.ra-btn.ra-prim{background:#fff; color:var(--deep)}
+#rc-adm a.ra-btn.ra-prim:hover{background:#F1E6F6}
+#rc-adm a.ra-btn.ra-wa,#rc-adm button.ra-btn.ra-wa{background:var(--wa); color:#fff}
+#rc-adm a.ra-btn.ra-wa:hover{background:#0E6A34}
+#rc-adm a.ra-btn.ra-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.65)}
+#rc-adm a.ra-btn.ra-ghost:hover{background:rgba(255,255,255,.12)}
+#rc-adm button.ra-btn.ra-violet,#rc-adm a.ra-btn.ra-violet{background:var(--violet); color:#fff}
+#rc-adm button.ra-btn.ra-violet:hover{background:var(--deep)}
+#rc-adm a.ra-btn.ra-white{background:#fff; color:var(--deep)}
+#rc-adm .ra-ico{width:28px; height:28px; flex:none}
+/* Hero */
+#rc-adm .ra-hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:64px 0 60px}
+#rc-adm .ra-hero::before{content:''; position:absolute; right:-120px; top:-140px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+#rc-adm .ra-hero .ra-c{position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:36px; align-items:center}
+#rc-adm .ra-eyebrow{margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E4CBEC}
+#rc-adm .ra-hero h1{margin:0 0 16px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.08; letter-spacing:-.02em}
+#rc-adm .ra-lead{margin:0 0 26px; max-width:600px; color:#F1E6F6; font-size:1.08rem}
+#rc-adm .ra-acts{display:flex; gap:12px; flex-wrap:wrap}
+#rc-adm .ra-trust{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:#E4CBEC; font-size:.9rem; font-weight:600}
+#rc-adm .ra-trust span::before{content:'✓'; margin-right:7px; color:#fff; font-weight:800}
+#rc-adm .ra-ficha{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:24px; padding:26px; backdrop-filter:blur(2px)}
+#rc-adm .ra-ficha h2{margin:0 0 14px; font-family:inherit; font-size:1.1rem; font-weight:800; color:#fff}
+#rc-adm .ra-ficha li{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.18); color:#F6EEFA; font-size:.96rem}
+#rc-adm .ra-ficha li:first-child{border-top:0}
+#rc-adm .ra-ficha li::before{content:'✓'; flex:none; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+/* Secciones */
+#rc-adm .ra-sec{padding:64px 0}
+#rc-adm .ra-tint{background:var(--tint)}
+#rc-adm .ra-head{max-width:700px; margin:0 0 32px}
+#rc-adm .ra-head .ra-eyebrow{color:var(--violet)}
+#rc-adm .ra-head h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; color:var(--deep); letter-spacing:-.015em}
+#rc-adm .ra-head p{margin:0; color:var(--muted); font-size:1.02rem}
+#rc-adm .ra-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-adm .ra-card{background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px}
+#rc-adm .ra-card .ra-ico{color:var(--violet); background:var(--tint); width:52px; height:52px; padding:13px; border-radius:16px; margin-bottom:14px}
+#rc-adm .ra-card h3,#rc-adm .ra-sv h3,#rc-adm .ra-zona h3{margin:0 0 6px; font-family:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); line-height:1.25}
+#rc-adm .ra-card p,#rc-adm .ra-sv p,#rc-adm .ra-zona p{margin:0; color:var(--muted); font-size:.96rem}
+#rc-adm .ra-serv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-adm .ra-sv{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px; display:flex; flex-direction:column}
+#rc-adm .ra-sv .ra-ico{color:var(--violet); margin-bottom:12px}
+#rc-adm .ra-n{position:absolute; right:20px; top:18px; font-weight:800; font-size:1.5rem; color:#E7DFEC; letter-spacing:-.02em}
+#rc-adm .ra-sv-cta{background:linear-gradient(135deg,var(--deep),var(--violet)); border:0; justify-content:center; align-items:flex-start}
+#rc-adm .ra-sv-cta h3{color:#fff; font-size:1.25rem}
+#rc-adm .ra-sv-cta p{color:#F1E6F6; margin-bottom:18px}
+#rc-adm .ra-pasos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:p}
+#rc-adm .ra-pasos li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-adm .ra-pn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; margin-bottom:12px}
+#rc-adm .ra-pasos h3{margin:0 0 4px; font-family:inherit; font-size:1.05rem; font-weight:800}
+#rc-adm .ra-pasos p{margin:0; color:var(--muted); font-size:.95rem}
+#rc-adm .ra-zonas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-adm .ra-zona{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-adm .ra-zona .ra-ico{color:var(--violet); margin-bottom:10px}
+#rc-adm .ra-zona h3{font-size:1rem}
+#rc-adm .ra-links{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px}
+#rc-adm .ra-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--violet); background:#fff; font-weight:700; text-decoration:none}
+/* FAQ */
+#rc-adm .ra-faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:start}
+#rc-adm .ra-qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-adm .ra-qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-adm .ra-qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-adm .ra-qa summary::-webkit-details-marker{display:none}
+#rc-adm .ra-qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-adm .ra-qa[open] summary::after{content:'–'}
+#rc-adm .ra-qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-adm .ra-qa-r p{margin:0}
+/* Contacto */
+#rc-adm .ra-contact{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0}
+#rc-adm .ra-contact .ra-c{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:start}
+#rc-adm .ra-contact h2{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; letter-spacing:-.015em}
+#rc-adm .ra-contact .ra-side p{margin:0 0 20px; color:#F1E6F6; font-size:1.03rem}
+#rc-adm .ra-contact .ra-side ul{margin:0 0 24px}
+#rc-adm .ra-contact .ra-side li{display:flex; gap:10px; padding:5px 0; color:#F6EEFA}
+#rc-adm .ra-contact .ra-side li::before{content:'✓'; font-weight:800}
+#rc-adm .ra-form{background:#fff; color:var(--ink); border-radius:24px; padding:28px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-adm .ra-form h3{margin:0 0 4px; font-family:inherit; font-size:1.25rem; font-weight:800; color:var(--deep)}
+#rc-adm .ra-form .ra-sub{margin:0 0 18px; color:var(--muted); font-size:.95rem}
+#rc-adm .ra-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+#rc-adm .ra-f{margin-bottom:14px}
+#rc-adm .ra-f label{display:block; margin-bottom:5px; font-weight:700; font-size:.92rem}
+#rc-adm .ra-f label small{font-weight:500; color:var(--muted)}
+#rc-adm .ra-f input[type=text],#rc-adm .ra-f input[type=tel],#rc-adm .ra-f input[type=email],#rc-adm .ra-f select,#rc-adm .ra-f textarea{width:100%; min-height:48px; padding:11px 14px; border:1.5px solid #D5CBDC; border-radius:14px; background:#fff; color:var(--ink)}
+#rc-adm .ra-f textarea{min-height:92px; resize:vertical}
+#rc-adm .ra-f input:focus,#rc-adm .ra-f select:focus,#rc-adm .ra-f textarea:focus{border-color:var(--violet)}
+#rc-adm .ra-chk{display:flex; gap:10px; align-items:flex-start; margin:4px 0 16px; font-size:.9rem; color:#3A3144}
+#rc-adm .ra-chk input{width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--violet)}
+#rc-adm .ra-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+#rc-adm .ra-err{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#8A1C1C; font-weight:600; font-size:.92rem}
+#rc-adm .ra-ok{padding:6px 0}
+#rc-adm .ra-ok h3{margin:0 0 8px}
+#rc-adm .ra-ok p{margin:0 0 14px; color:#3A3144}
+#rc-adm .ra-form .ra-btn{width:100%}
+#rc-adm .ra-form .ra-o{display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem}
+#rc-adm [hidden]{display:none !important}
+@media (max-width:980px){
+  #rc-adm .ra-serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-adm .ra-pasos,#rc-adm .ra-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-adm .ra-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  #rc-adm .ra-hero .ra-c,#rc-adm .ra-contact .ra-c{grid-template-columns:1fr}
+  #rc-adm .ra-hero{padding:44px 0 44px}
+  #rc-adm .ra-sec,#rc-adm .ra-contact{padding:44px 0}
+  #rc-adm .ra-faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rc-adm .ra-serv,#rc-adm .ra-pasos,#rc-adm .ra-zonas,#rc-adm .ra-grid3,#rc-adm .ra-row{grid-template-columns:1fr}
+  #rc-adm .ra-acts .ra-btn{width:100%}
+  #rc-adm .ra-form{padding:22px 18px}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Administración de alquileres en Belgrano, Colegiales, Núñez y Saavedra", "serviceType": "Administración de alquileres", "description": "Administración integral de propiedades en alquiler: selección de inquilinos, contratos y renovaciones, cobro de alquileres, actualizaciones del canon, seguimiento de expensas, impuestos y servicios, liquidaciones mensuales y gestión de reclamos.", "provider": {"@type": "RealEstateAgent", "name": "ROMÁN CIFRE Propiedades", "url": "https://romancifre.com.ar/", "address": [{"@type": "PostalAddress", "streetAddress": "Av. Olazábal 2690", "addressLocality": "Belgrano", "addressRegion": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}, {"@type": "PostalAddress", "streetAddress": "Ciudad de la Paz 1384", "addressLocality": "Colegiales", "addressRegion": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}]}, "areaServed": [{"@type": "Place", "name": "Belgrano, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Colegiales, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Núñez, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Saavedra, Ciudad de Buenos Aires"}], "url": "https://romancifre.com.ar/administracion-de-alquileres/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué incluye la administración de alquileres?", "acceptedAnswer": {"@type": "Answer", "text": "Incluye la búsqueda y selección del inquilino, el contrato y sus renovaciones, el cobro del alquiler, las actualizaciones del canon, el seguimiento de expensas, impuestos y servicios, la liquidación mensual y la atención de reclamos. Todo en un solo servicio."}}, {"@type": "Question", "name": "¿Cuánto cuesta administrar mi propiedad?", "acceptedAnswer": {"@type": "Answer", "text": "Los honorarios dependen de la propiedad y del tipo de contrato. Los acordamos con vos antes de empezar y por escrito. Consultanos y te pasamos la propuesta sin cargo."}}, {"@type": "Question", "name": "¿Cómo eligen al inquilino?", "acceptedAnswer": {"@type": "Answer", "text": "Evaluamos la documentación que acredita ingresos (recibos de sueldo o certificación de un contador, según el caso) y la garantía: propietaria de CABA o seguro de caución. Vos conocés el perfil antes de firmar."}}, {"@type": "Question", "name": "¿Cuándo y cómo cobro el alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Nosotros cobramos al inquilino y te liquidamos todos los meses, con el detalle de lo cobrado y de los gastos descontados. Acordamos con vos la forma de pago de la liquidación."}}, {"@type": "Question", "name": "¿Qué pasa si el inquilino se atrasa o no paga?", "acceptedAnswer": {"@type": "Answer", "text": "Hacemos el seguimiento, reclamamos la deuda y te informamos en cada paso. Si hace falta una instancia legal, la coordinamos con vos."}}, {"@type": "Question", "name": "¿Cómo se actualiza el alquiler?", "acceptedAnswer": {"@type": "Answer", "text": "Según el índice y la periodicidad pactados en el contrato. Nosotros hacemos el cálculo, se lo comunicamos al inquilino y lo reflejamos en tu liquidación."}}, {"@type": "Question", "name": "¿Se ocupan de las expensas, el ABL y los servicios?", "acceptedAnswer": {"@type": "Answer", "text": "Hacemos el seguimiento para que estén al día. Quién paga cada concepto lo define el contrato: en nuestros contratos de vivienda, el inquilino paga las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios, y el propietario las expensas extraordinarias."}}, {"@type": "Question", "name": "¿Administran departamentos, casas y locales?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: departamentos, casas, PH y locales comerciales en Belgrano, Colegiales, Núñez y Saavedra."}}, {"@type": "Question", "name": "¿Mi propiedad tiene que estar vacía?", "acceptedAnswer": {"@type": "Answer", "text": "No. Si ya está alquilada, tomamos la administración del contrato vigente. Si está vacía, también podemos publicarla y buscar al inquilino."}}, {"@type": "Question", "name": "¿Cómo empiezo?", "acceptedAnswer": {"@type": "Answer", "text": "Completá el formulario de esta página o escribinos por WhatsApp. Te respondemos para conocer tu propiedad y explicarte cómo trabajamos."}}]}]}</script>
+<div id="rc-adm">
+
+<section class="ra-hero" aria-labelledby="ra-h1">
+  <div class="ra-c">
+    <div>
+      <p class="ra-eyebrow">Administración de alquileres</p>
+      <h1 id="ra-h1">Administración de alquileres en Belgrano, Colegiales, Núñez y Saavedra</h1>
+      <p class="ra-lead">Delegá la administración de tu propiedad en un equipo inmobiliario con sucursales propias en tu barrio. Nos ocupamos del inquilino, el cobro, los contratos y las liquidaciones: vos solo cobrás.</p>
+      <div class="ra-acts">
+        <a class="ra-btn ra-prim" href="#contacto">Quiero que administren mi propiedad</a>
+        <a class="ra-btn ra-ghost" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20que%20administren%20mi%20propiedad%20en%20alquiler.%20%C2%BFMe%20cuentan%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+      <div class="ra-trust"><span>Consulta sin cargo</span><span>Sucursales en Belgrano y Colegiales</span><span>Equipo matriculado</span></div>
+    </div>
+    <aside class="ra-ficha" aria-label="Qué incluye el servicio">
+      <h2>Todo en un solo servicio</h2>
+      <ul>
+        <li>Selección de inquilinos y evaluación de documentación</li>
+        <li>Contratos, renovaciones y actualizaciones del alquiler</li>
+        <li>Cobro y seguimiento de expensas, impuestos y servicios</li>
+        <li>Liquidación mensual clara y atención de reclamos</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="ra-sec" id="beneficios" aria-labelledby="ra-hb">
+  <div class="ra-c">
+    <div class="ra-head">
+      <p class="ra-eyebrow">Por qué elegirnos</p>
+      <h2 id="ra-hb">Beneficios de contratar nuestra administración</h2>
+      <p>Tu propiedad rinde y vos no te preocupás: cuidamos el alquiler, al inquilino y el inmueble como si fuera nuestro.</p>
+    </div>
+    <ul class="ra-grid3"><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.2 8-8 9-4.8-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.4 2.4L15.5 9.8"/></svg><h3>Tranquilidad total</h3><p>Te olvidás de llamadas, cobros y reclamos: nos ocupamos de todo y vos solo recibís tu alquiler.</p></li><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.8.8 3 2.7 3 5.6"/></svg><h3>Un solo interlocutor</h3><p>Un equipo que conoce tu propiedad y responde a tu inquilino, para que no tengas que hacerlo vos.</p></li><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><h3>Ingresos cuidados</h3><p>Seguimos cada cobro, controlamos los atrasos y mantenemos el alquiler actualizado según el contrato.</p></li><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><h3>Información clara</h3><p>Cada mes recibís una liquidación con lo cobrado y los gastos, sin sorpresas ni letra chica.</p></li><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg><h3>Respaldo profesional</h3><p>Contratos y documentación en regla, con un equipo inmobiliario matriculado detrás de tu propiedad.</p></li><li class="ra-card"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Equipo en tu barrio</h3><p>Sucursales propias en Belgrano y Colegiales: estamos cerca de tu inmueble y de tu inquilino.</p></li></ul>
+  </div>
+</section>
+
+<section class="ra-sec ra-tint" id="servicios" aria-labelledby="ra-hs">
+  <div class="ra-c">
+    <div class="ra-head">
+      <p class="ra-eyebrow">Qué hacemos por vos</p>
+      <h2 id="ra-hs">Un servicio completo de administración de propiedades en alquiler</h2>
+      <p>Desde elegir al inquilino hasta liquidarte cada mes. Esto es lo que incluye.</p>
+    </div>
+    <ul class="ra-serv"><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.8.8 3 2.7 3 5.6"/></svg><span class="ra-n">01</span><h3>Selección de inquilinos y evaluación de documentación</h3><p>Analizamos ingresos, garantía (propietaria de CABA o seguro de caución) e informes. Te presentamos solo perfiles que cumplen los requisitos.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M8 15c1.3-2 2.2 1 3.4-.8.9-1.4 1.6 1 3.1 0"/><path d="M8 9h6"/></svg><span class="ra-n">02</span><h3>Gestión de contratos y renovaciones</h3><p>Redactamos y firmamos el contrato, controlamos los vencimientos y gestionamos la renovación o la salida del inquilino con tiempo, para que la propiedad no quede vacía sin necesidad.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/></svg><span class="ra-n">03</span><h3>Cobro de alquileres</h3><p>Cobramos el alquiler y los conceptos que correspondan, hacemos el seguimiento de cada pago y reclamamos los atrasos. Vos no perseguís a nadie.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 3 3 7-8"/><path d="M14 7h5v5"/></svg><span class="ra-n">04</span><h3>Actualizaciones del canon locativo</h3><p>Calculamos y comunicamos cada actualización del alquiler según el índice y la periodicidad pactados en el contrato, y la aplicamos en tu liquidación.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span class="ra-n">05</span><h3>Seguimiento de expensas, impuestos y servicios</h3><p>Controlamos que las expensas, el ABL, el impuesto inmobiliario y los servicios estén al día, según lo que el contrato asigna a cada parte, y te avisamos si algo se atrasa.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="2.5" height="4"/></svg><span class="ra-n">06</span><h3>Liquidaciones mensuales a propietarios</h3><p>Todos los meses recibís el detalle de lo cobrado, los gastos descontados y lo que te corresponde, con el comprobante para tu control y tu contabilidad.</p></li><li class="ra-sv"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><span class="ra-n">07</span><h3>Gestión de reclamos y comunicación con inquilinos</h3><p>Atendemos los reclamos y pedidos de tu inquilino, coordinamos las reparaciones con tu autorización y te mantenemos al tanto de todo lo importante.</p></li><li class="ra-sv ra-sv-cta"><h3>¿Lo vemos con tu propiedad?</h3><p>Contanos qué tenés y te explicamos cómo lo administraríamos, sin compromiso.</p><a class="ra-btn ra-white" href="#contacto">Quiero mi propuesta</a></li></ul>
+  </div>
+</section>
+
+<section class="ra-sec" id="como-trabajamos" aria-labelledby="ra-hc">
+  <div class="ra-c">
+    <div class="ra-head">
+      <p class="ra-eyebrow">Cómo trabajamos</p>
+      <h2 id="ra-hc">Empezar es simple</h2>
+      <p>En cuatro pasos tu propiedad queda administrada, esté vacía o ya alquilada.</p>
+    </div>
+    <ol class="ra-pasos"><li><span class="ra-pn">1</span><h3>Consulta</h3><p>Nos contás sobre tu propiedad y si está vacía o alquilada.</p></li><li><span class="ra-pn">2</span><h3>Propuesta</h3><p>Te explicamos el servicio y acordamos las condiciones por escrito, sin cargo.</p></li><li><span class="ra-pn">3</span><h3>Alta</h3><p>Reunimos la documentación, firmamos el contrato o tomamos el vigente.</p></li><li><span class="ra-pn">4</span><h3>Administración</h3><p>Cobramos, controlamos y te liquidamos todos los meses.</p></li></ol>
+  </div>
+</section>
+
+<section class="ra-sec ra-tint" id="zonas" aria-labelledby="ra-hz">
+  <div class="ra-c">
+    <div class="ra-head">
+      <p class="ra-eyebrow">Zonas</p>
+      <h2 id="ra-hz">Administramos propiedades en Belgrano, Colegiales, Núñez y Saavedra</h2>
+      <p>Conocemos el mercado de cada barrio y estamos cerca de tu propiedad.</p>
+    </div>
+    <ul class="ra-zonas"><li class="ra-zona"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Administración de alquileres en Belgrano</h3><p>Sucursal propia en Av. Olazábal 2690. Administramos departamentos, casas, PH y locales en todo el barrio.</p></li><li class="ra-zona"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Administración de alquileres en Colegiales</h3><p>Sucursal propia en Ciudad de la Paz 1384, a pocas cuadras de tu propiedad.</p></li><li class="ra-zona"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Administración de alquileres en Núñez</h3><p>Te atendemos desde nuestras sucursales de Belgrano y Colegiales, a minutos de Núñez.</p></li><li class="ra-zona"><svg class="ra-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Administración de alquileres en Saavedra</h3><p>Cubrimos Saavedra y alrededores con el mismo equipo y el mismo servicio.</p></li></ul>
+    <div class="ra-links">
+      <a href="https://romancifre.com.ar/propiedades/?op=alquiler">Propiedades en alquiler</a>
+      <a href="https://romancifre.com.ar/condiciones/#alquiler">Condiciones de alquiler</a>
+      <a href="https://romancifre.com.ar/#formulario">Tasá tu propiedad</a>
+    </div>
+  </div>
+</section>
+
+<section class="ra-sec" id="preguntas-frecuentes" aria-labelledby="ra-hf">
+  <div class="ra-c">
+    <div class="ra-head">
+      <p class="ra-eyebrow">Preguntas frecuentes</p>
+      <h2 id="ra-hf">Preguntas frecuentes sobre la administración de alquileres</h2>
+      <p>Si no encontrás tu duda, escribinos y te la respondemos.</p>
+    </div>
+    <div class="ra-faq"><div><details class="ra-qa"><summary>¿Qué incluye la administración de alquileres?</summary><div class="ra-qa-r"><p>Incluye la búsqueda y selección del inquilino, el contrato y sus renovaciones, el cobro del alquiler, las actualizaciones del canon, el seguimiento de expensas, impuestos y servicios, la liquidación mensual y la atención de reclamos. Todo en un solo servicio.</p></div></details><details class="ra-qa"><summary>¿Cuánto cuesta administrar mi propiedad?</summary><div class="ra-qa-r"><p>Los honorarios dependen de la propiedad y del tipo de contrato. Los acordamos con vos antes de empezar y por escrito. Consultanos y te pasamos la propuesta sin cargo.</p></div></details><details class="ra-qa"><summary>¿Cómo eligen al inquilino?</summary><div class="ra-qa-r"><p>Evaluamos la documentación que acredita ingresos (recibos de sueldo o certificación de un contador, según el caso) y la garantía: propietaria de CABA o seguro de caución. Vos conocés el perfil antes de firmar.</p></div></details><details class="ra-qa"><summary>¿Cuándo y cómo cobro el alquiler?</summary><div class="ra-qa-r"><p>Nosotros cobramos al inquilino y te liquidamos todos los meses, con el detalle de lo cobrado y de los gastos descontados. Acordamos con vos la forma de pago de la liquidación.</p></div></details><details class="ra-qa"><summary>¿Qué pasa si el inquilino se atrasa o no paga?</summary><div class="ra-qa-r"><p>Hacemos el seguimiento, reclamamos la deuda y te informamos en cada paso. Si hace falta una instancia legal, la coordinamos con vos.</p></div></details></div><div><details class="ra-qa"><summary>¿Cómo se actualiza el alquiler?</summary><div class="ra-qa-r"><p>Según el índice y la periodicidad pactados en el contrato. Nosotros hacemos el cálculo, se lo comunicamos al inquilino y lo reflejamos en tu liquidación.</p></div></details><details class="ra-qa"><summary>¿Se ocupan de las expensas, el ABL y los servicios?</summary><div class="ra-qa-r"><p>Hacemos el seguimiento para que estén al día. Quién paga cada concepto lo define el contrato: en nuestros contratos de vivienda, el inquilino paga las expensas ordinarias, el ABL, el impuesto inmobiliario y los servicios, y el propietario las expensas extraordinarias.</p></div></details><details class="ra-qa"><summary>¿Administran departamentos, casas y locales?</summary><div class="ra-qa-r"><p>Sí: departamentos, casas, PH y locales comerciales en Belgrano, Colegiales, Núñez y Saavedra.</p></div></details><details class="ra-qa"><summary>¿Mi propiedad tiene que estar vacía?</summary><div class="ra-qa-r"><p>No. Si ya está alquilada, tomamos la administración del contrato vigente. Si está vacía, también podemos publicarla y buscar al inquilino.</p></div></details><details class="ra-qa"><summary>¿Cómo empiezo?</summary><div class="ra-qa-r"><p>Completá el formulario de esta página o escribinos por WhatsApp. Te respondemos para conocer tu propiedad y explicarte cómo trabajamos.</p></div></details></div></div>
+  </div>
+</section>
+
+<section class="ra-contact" id="contacto" aria-labelledby="ra-hct">
+  <div class="ra-c">
+    <div class="ra-side">
+      <p class="ra-eyebrow">Contacto</p>
+      <h2 id="ra-hct">Pedí tu propuesta de administración</h2>
+      <p>Contanos sobre tu propiedad y te respondemos para explicarte cómo la administraríamos. Sin costo y sin compromiso.</p>
+      <ul><li>Respuesta de un asesor del equipo</li><li>Te explicamos el servicio y las condiciones por escrito</li><li>Belgrano, Colegiales, Núñez y Saavedra</li></ul>
+      <a class="ra-btn ra-wa" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20consultar%20por%20la%20administraci%C3%B3n%20de%20mi%20propiedad%20en%20alquiler." target="_blank" rel="noopener"><svg class="ra-ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.1 2.7 4.5 4.8 4.8l1.3-1.2-1.8-1-.8.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.8-1-1.8z"/></svg> Escribinos por WhatsApp</a>
+    </div>
+    <div class="ra-form">
+      <form id="ra-form" novalidate>
+        <h3>Dejanos tus datos</h3>
+        <p class="ra-sub">Completá el formulario y te contactamos.</p>
+        <p class="ra-err" role="alert" hidden></p>
+        <div class="ra-f"><label for="ra-nombre">Nombre y apellido</label><input id="ra-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="ra-row">
+          <div class="ra-f"><label for="ra-cel">Celular</label><input id="ra-cel" name="celular" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="11 1234 5678" required></div>
+          <div class="ra-f"><label for="ra-mail">Email <small>(opcional)</small></label><input id="ra-mail" name="email" type="email" autocomplete="email" maxlength="100"></div>
+        </div>
+        <div class="ra-row">
+          <div class="ra-f"><label for="ra-tipo">Tipo de propiedad</label><select id="ra-tipo" name="tipo" required><option value="">Elegí</option><option>Departamento</option><option>Casa</option><option>PH</option><option>Local</option><option>Oficina</option><option>Otro</option></select></div>
+          <div class="ra-f"><label for="ra-zona">Zona</label><select id="ra-zona" name="zona" required><option value="">Elegí</option><option>Belgrano</option><option>Colegiales</option><option>Núñez</option><option>Saavedra</option><option>Otra zona</option></select></div>
+        </div>
+        <div class="ra-f"><label for="ra-sit">¿Está alquilada o vacía? <small>(opcional)</small></label><select id="ra-sit" name="situacion"><option value="">Elegí</option><option>Alquilada</option><option>Vacía</option><option>Todavía no lo sé</option></select></div>
+        <div class="ra-f"><label for="ra-msg">Mensaje <small>(opcional)</small></label><textarea id="ra-msg" name="mensaje" maxlength="500" placeholder="Dirección, contrato vigente, lo que quieras contarnos"></textarea></div>
+        <div class="ra-hp" aria-hidden="true"><label>No completar<input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+        <label class="ra-chk"><input type="checkbox" name="ok"><span>Acepto que ROMÁN CIFRE Propiedades use mis datos para contactarme por esta consulta. <a href="https://romancifrepropiedades-sketch.github.io/magali-romancifre/privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></span></label>
+        <button type="submit" class="ra-btn ra-violet">Quiero mi propuesta</button>
+        <a class="ra-o" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20consultar%20por%20la%20administraci%C3%B3n%20de%20mi%20propiedad%20en%20alquiler." target="_blank" rel="noopener">O escribinos directo por WhatsApp</a>
+      </form>
+      <div class="ra-ok" hidden></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  var root = document.getElementById('rc-adm'); if (!root) return;
+  var form = root.querySelector('#ra-form'); if (!form) return;
+  var PANEL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec', WA = '5491162508286', t0 = Date.now();
+  var err = form.querySelector('.ra-err'), ok = root.querySelector('.ra-ok'), enviando = false;
+  function falla(t){ err.textContent = t; err.hidden = false; err.scrollIntoView({block:'nearest'}); }
+  function v(n){ var e = form.elements[n]; return e ? String(e.value || '').trim() : ''; }
+  function waTxt(d){ return 'Hola, quiero que administren mi propiedad en alquiler. Soy ' + d['Nombre'] + ' (' + d['Celular'] + '). Propiedad: ' + d['Propiedad'] + ' en ' + d['Zona'] + '. ' + (d['Situación'] ? 'Situación: ' + d['Situación'] + '. ' : '') + (d['Mensaje'] || ''); }
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault(); if (enviando) return;
+    err.hidden = true;
+    if (v('web')) return;   // trampa para bots
+    if (Date.now() - t0 < 2500) return falla('Revisá los datos y volvé a enviar.');
+    var nombre = v('nombre'), cel = v('celular'), mail = v('email');
+    if (nombre.length < 2) return falla('Escribí tu nombre.');
+    if (cel.replace(/\D/g, '').length < 8) return falla('Revisá el celular: tiene que incluir la característica.');
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return falla('Revisá el mail: parece incompleto.');
+    if (!v('tipo')) return falla('Elegí qué tipo de propiedad es.');
+    if (!v('zona')) return falla('Elegí la zona de la propiedad.');
+    if (!form.elements.ok.checked) return falla('Para enviarlo tenés que aceptar el uso de tus datos.');
+    var datos = {'Nombre': nombre, 'Celular': cel, 'Email': mail, 'Propiedad': v('tipo') + ' en ' + v('zona'), 'Zona': v('zona'), 'Situación': v('situacion'), 'Mensaje': v('mensaje'),
+      'Origen': 'Landing Administración de alquileres', 'Consentimiento': 'Aceptó el aviso de privacidad'};
+    var btn = form.querySelector('button[type=submit]'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Enviando…'; enviando = true;
+    var ctrl = ('AbortController' in window) ? new AbortController() : null, corte = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 12000);
+    fetch(PANEL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({asunto: 'Captación: administración de alquileres · ' + nombre, datos: datos, asesor: 'ariel'}), signal: ctrl ? ctrl.signal : undefined})
+      .then(function(r){ clearTimeout(corte); return r.json().catch(function(){ return {}; }).then(function(d){ return r.ok && d.ok === true; }); })
+      .catch(function(){ clearTimeout(corte); return false; })
+      .then(function(listo){
+        enviando = false; btn.disabled = false; btn.textContent = txt;
+        form.hidden = true; ok.hidden = false;
+        if (listo) { ok.innerHTML = '<h3>¡Listo, ' + nombre.replace(/[<>&]/g, '') + '!</h3><p>Recibimos tu consulta. Te escribimos o te llamamos para conocer tu propiedad y explicarte cómo trabajamos.</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hola, recién completé el formulario de administración de alquileres.') + '" target="_blank" rel="noopener">Escribinos por WhatsApp</a>'; }
+        else { ok.innerHTML = '<h3>Casi listo</h3><p>No pudimos enviar el formulario desde acá. Mandanos tu consulta por WhatsApp, ya está escrita con tus datos:</p><a class="ra-btn ra-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(waTxt(datos)) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>'; }
+        ok.scrollIntoView({block:'center', behavior:'smooth'});
+      });
+  });
+})();
+</script>
