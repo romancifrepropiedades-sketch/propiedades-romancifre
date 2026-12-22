@@ -1,0 +1,210 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-lan{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#fff; width:100%}
+#rc-lan *{box-sizing:border-box}
+#rc-lan a{color:var(--violet)}
+#rc-lan button,#rc-lan input,#rc-lan select,#rc-lan textarea{text-transform:none; letter-spacing:normal; font-family:inherit; font-size:1rem}
+#rc-lan h1,#rc-lan h2,#rc-lan h3,#rc-lan p,#rc-lan ul,#rc-lan ol{letter-spacing:normal; text-transform:none}
+#rc-lan ul,#rc-lan ol{list-style:none; margin:0; padding:0}
+#rc-lan section[id]{scroll-margin-top:90px}
+#rc-lan .ra-c{max-width:1100px; margin:0 auto; padding:0 20px}
+#rc-lan .ra-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:11px 24px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer; line-height:1.2; text-align:center}
+#rc-lan .ra-btn:focus-visible,#rc-lan summary:focus-visible,#rc-lan input:focus-visible,#rc-lan select:focus-visible,#rc-lan textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-lan a.ra-btn.ra-prim{background:#fff; color:var(--deep)}
+#rc-lan a.ra-btn.ra-prim:hover{background:#F1E6F6}
+#rc-lan a.ra-btn.ra-wa,#rc-lan button.ra-btn.ra-wa{background:var(--wa); color:#fff}
+#rc-lan a.ra-btn.ra-wa:hover{background:#0E6A34}
+#rc-lan a.ra-btn.ra-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.65)}
+#rc-lan a.ra-btn.ra-ghost:hover{background:rgba(255,255,255,.12)}
+#rc-lan button.ra-btn.ra-violet,#rc-lan a.ra-btn.ra-violet{background:var(--violet); color:#fff}
+#rc-lan button.ra-btn.ra-violet:hover{background:var(--deep)}
+#rc-lan a.ra-btn.ra-white{background:#fff; color:var(--deep)}
+#rc-lan .ra-ico{width:28px; height:28px; flex:none}
+/* Hero */
+#rc-lan .ra-hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:64px 0 60px}
+#rc-lan .ra-hero::before{content:''; position:absolute; right:-120px; top:-140px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+#rc-lan .ra-hero .ra-c{position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:36px; align-items:center}
+#rc-lan .ra-eyebrow{margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E4CBEC}
+#rc-lan .ra-hero h1{margin:0 0 16px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.08; letter-spacing:-.02em}
+#rc-lan .ra-lead{margin:0 0 26px; max-width:600px; color:#F1E6F6; font-size:1.08rem}
+#rc-lan .ra-acts{display:flex; gap:12px; flex-wrap:wrap}
+#rc-lan .ra-trust{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:#E4CBEC; font-size:.9rem; font-weight:600}
+#rc-lan .ra-trust span::before{content:'✓'; margin-right:7px; color:#fff; font-weight:800}
+#rc-lan .ra-ficha{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:24px; padding:26px; backdrop-filter:blur(2px)}
+#rc-lan .ra-ficha h2{margin:0 0 14px; font-family:inherit; font-size:1.1rem; font-weight:800; color:#fff}
+#rc-lan .ra-ficha li{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.18); color:#F6EEFA; font-size:.96rem}
+#rc-lan .ra-ficha li:first-child{border-top:0}
+#rc-lan .ra-ficha li::before{content:'✓'; flex:none; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+/* Secciones */
+#rc-lan .ra-sec{padding:64px 0}
+#rc-lan .ra-tint{background:var(--tint)}
+#rc-lan .ra-head{max-width:700px; margin:0 0 32px}
+#rc-lan .ra-head .ra-eyebrow{color:var(--violet)}
+#rc-lan .ra-head h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; color:var(--deep); letter-spacing:-.015em}
+#rc-lan .ra-head p{margin:0; color:var(--muted); font-size:1.02rem}
+#rc-lan .ra-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-card{background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px}
+#rc-lan .ra-card .ra-ico{color:var(--violet); background:var(--tint); width:52px; height:52px; padding:13px; border-radius:16px; margin-bottom:14px}
+#rc-lan .ra-card h3,#rc-lan .ra-sv h3,#rc-lan .ra-zona h3{margin:0 0 6px; font-family:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); line-height:1.25}
+#rc-lan .ra-card p,#rc-lan .ra-sv p,#rc-lan .ra-zona p{margin:0; color:var(--muted); font-size:.96rem}
+#rc-lan .ra-serv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-sv{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px; display:flex; flex-direction:column}
+#rc-lan .ra-sv .ra-ico{color:var(--violet); margin-bottom:12px}
+#rc-lan .ra-n{position:absolute; right:20px; top:18px; font-weight:800; font-size:1.5rem; color:#E7DFEC; letter-spacing:-.02em}
+#rc-lan .ra-sv-cta{background:linear-gradient(135deg,var(--deep),var(--violet)); border:0; justify-content:center; align-items:flex-start}
+#rc-lan .ra-sv-cta h3{color:#fff; font-size:1.25rem}
+#rc-lan .ra-sv-cta p{color:#F1E6F6; margin-bottom:18px}
+#rc-lan .ra-pasos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:p}
+#rc-lan .ra-pasos li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-lan .ra-pn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; margin-bottom:12px}
+#rc-lan .ra-pasos h3{margin:0 0 4px; font-family:inherit; font-size:1.05rem; font-weight:800}
+#rc-lan .ra-pasos p{margin:0; color:var(--muted); font-size:.95rem}
+#rc-lan .ra-zonas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-zona{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-lan .ra-zona .ra-ico{color:var(--violet); margin-bottom:10px}
+#rc-lan .ra-zona h3{font-size:1rem}
+#rc-lan .ra-links{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px}
+#rc-lan .ra-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--violet); background:#fff; font-weight:700; text-decoration:none}
+/* FAQ */
+#rc-lan .ra-faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:start}
+#rc-lan .ra-qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-lan .ra-qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-lan .ra-qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-lan .ra-qa summary::-webkit-details-marker{display:none}
+#rc-lan .ra-qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-lan .ra-qa[open] summary::after{content:'–'}
+#rc-lan .ra-qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-lan .ra-qa-r p{margin:0}
+/* Contacto */
+#rc-lan .ra-contact{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0}
+#rc-lan .ra-contact .ra-c{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:start}
+#rc-lan .ra-contact h2{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; letter-spacing:-.015em}
+#rc-lan .ra-contact .ra-side p{margin:0 0 20px; color:#F1E6F6; font-size:1.03rem}
+#rc-lan .ra-contact .ra-side ul{margin:0 0 24px}
+#rc-lan .ra-contact .ra-side li{display:flex; gap:10px; padding:5px 0; color:#F6EEFA}
+#rc-lan .ra-contact .ra-side li::before{content:'✓'; font-weight:800}
+#rc-lan .ra-form{background:#fff; color:var(--ink); border-radius:24px; padding:28px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-lan .ra-form h3{margin:0 0 4px; font-family:inherit; font-size:1.25rem; font-weight:800; color:var(--deep)}
+#rc-lan .ra-form .ra-sub{margin:0 0 18px; color:var(--muted); font-size:.95rem}
+#rc-lan .ra-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+#rc-lan .ra-f{margin-bottom:14px}
+#rc-lan .ra-f label{display:block; margin-bottom:5px; font-weight:700; font-size:.92rem}
+#rc-lan .ra-f label small{font-weight:500; color:var(--muted)}
+#rc-lan .ra-f input[type=text],#rc-lan .ra-f input[type=tel],#rc-lan .ra-f input[type=email],#rc-lan .ra-f select,#rc-lan .ra-f textarea{width:100%; min-height:48px; padding:11px 14px; border:1.5px solid #D5CBDC; border-radius:14px; background:#fff; color:var(--ink)}
+#rc-lan .ra-f textarea{min-height:92px; resize:vertical}
+#rc-lan .ra-f input:focus,#rc-lan .ra-f select:focus,#rc-lan .ra-f textarea:focus{border-color:var(--violet)}
+#rc-lan .ra-chk{display:flex; gap:10px; align-items:flex-start; margin:4px 0 16px; font-size:.9rem; color:#3A3144}
+#rc-lan .ra-chk input{width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--violet)}
+#rc-lan .ra-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+#rc-lan .ra-err{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#8A1C1C; font-weight:600; font-size:.92rem}
+#rc-lan .ra-ok{padding:6px 0}
+#rc-lan .ra-ok h3{margin:0 0 8px}
+#rc-lan .ra-ok p{margin:0 0 14px; color:#3A3144}
+#rc-lan .ra-form .ra-btn{width:100%}
+#rc-lan .ra-form .ra-o{display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem}
+#rc-lan [hidden]{display:none !important}
+@media (max-width:980px){
+  #rc-lan .ra-serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-lan .ra-pasos,#rc-lan .ra-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-lan .ra-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  #rc-lan .ra-hero .ra-c,#rc-lan .ra-contact .ra-c{grid-template-columns:1fr}
+  #rc-lan .ra-hero{padding:44px 0 44px}
+  #rc-lan .ra-sec,#rc-lan .ra-contact{padding:44px 0}
+  #rc-lan .ra-faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rc-lan .ra-serv,#rc-lan .ra-pasos,#rc-lan .ra-zonas,#rc-lan .ra-grid3,#rc-lan .ra-row{grid-template-columns:1fr}
+  #rc-lan .ra-acts .ra-btn{width:100%}
+  #rc-lan .ra-form{padding:22px 18px}
+}
+
+#rc-lan .ra-banda{background:#fff; border:1px solid var(--line); border-radius:26px; padding:30px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:start}
+#rc-lan .ra-banda h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.18; color:var(--deep); letter-spacing:-.015em}
+#rc-lan .ra-banda>div>p{margin:0 0 18px; color:var(--muted)}
+#rc-lan .ra-chips{display:flex; flex-wrap:wrap; gap:8px}
+#rc-lan .ra-chips span{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem}
+#rc-lan .ra-mini{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+#rc-lan .ra-mini li{background:var(--tint); border-radius:18px; padding:16px 18px}
+#rc-lan .ra-mini b{display:block; margin-bottom:4px; color:var(--deep); font-size:.98rem}
+#rc-lan .ra-mini span{color:#4A4155; font-size:.92rem}
+#rc-lan .ra-grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-grid3x{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-nota{margin:20px 0 0; padding:16px 20px; border-left:4px solid var(--violet); background:#fff; border-radius:0 16px 16px 0; color:#3A3144}
+#rc-lan .ra-pasos6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-lan .ra-pasos6 li,#rc-lan .ra-pasos5 li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-lan .ra-pasos5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+#rc-lan .ra-pasos6 h3,#rc-lan .ra-pasos5 h3{margin:0 0 4px; font-family:inherit; font-size:1.02rem; font-weight:800}
+#rc-lan .ra-pasos6 p,#rc-lan .ra-pasos5 p{margin:0; color:var(--muted); font-size:.93rem}
+#rc-lan .ra-link{display:block; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; color:var(--ink); height:100%}
+#rc-lan .ra-link:hover{border-color:var(--violet); box-shadow:0 10px 24px rgba(115,47,132,.1)}
+#rc-lan .ra-link b{display:block; color:var(--violet); font-size:1.02rem; margin-bottom:4px}
+#rc-lan .ra-link span{color:var(--muted); font-size:.92rem}
+#rc-lan .ra-ifcard{background:#fff; border-radius:26px; padding:8px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-lan .ra-ifcard iframe{width:100%; border:0; display:block; height:1500px; background:transparent; border-radius:20px}
+#rc-lan .ra-contact .ra-c{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+@media (max-width:1100px){#rc-lan .ra-pasos5{grid-template-columns:repeat(3,minmax(0,1fr))}#rc-lan .ra-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#rc-lan .ra-banda{grid-template-columns:1fr; padding:22px}#rc-lan .ra-contact .ra-c{grid-template-columns:1fr}#rc-lan .ra-grid3x,#rc-lan .ra-pasos6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#rc-lan .ra-mini,#rc-lan .ra-grid4,#rc-lan .ra-grid2,#rc-lan .ra-grid3x,#rc-lan .ra-pasos6,#rc-lan .ra-pasos5{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Vender un terreno o lote: tasación sin cargo", "serviceType": "Tasación y venta de terrenos y lotes", "description": "Vendé tu terreno o lote al mejor valor: analizamos su potencial constructivo, lo ofrecemos a desarrolladores y lo tasamos sin cargo en 24 hs.", "provider": {"@type": "RealEstateAgent", "name": "ROMÁN CIFRE Propiedades", "url": "https://romancifre.com.ar/", "address": [{"@type": "PostalAddress", "streetAddress": "Av. Olazábal 2690", "addressLocality": "Belgrano", "addressRegion": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}, {"@type": "PostalAddress", "streetAddress": "Ciudad de la Paz 1384", "addressLocality": "Colegiales", "addressRegion": "Ciudad Autónoma de Buenos Aires", "addressCountry": "AR"}]}, "areaServed": [{"@type": "Place", "name": "Belgrano, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Colegiales, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Núñez, Ciudad de Buenos Aires"}, {"@type": "Place", "name": "Saavedra, Ciudad de Buenos Aires"}], "url": "https://romancifre.com.ar/vender-terrenos-y-lotes/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo se tasa un terreno o un lote?", "acceptedAnswer": {"@type": "Answer", "text": "Se analiza la ubicación, las medidas, la zonificación y el potencial constructivo, y se compara con lotes similares de la zona. El resultado es un informe firmado por un profesional matriculado, sin cargo y en 24 hs."}}, {"@type": "Question", "name": "¿Qué es el potencial constructivo y por qué cambia el precio?", "acceptedAnswer": {"@type": "Answer", "text": "Es la cantidad de metros que se pueden construir en el lote según la normativa. A mayor potencial, más valor tiene el terreno para quien lo va a desarrollar, aunque su superficie sea la misma."}}, {"@type": "Question", "name": "¿Conviene vender a un desarrollador o a un particular?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del lote. Si tiene potencial de desarrollo, un desarrollador suele valorarlo más. Si es un lote para vivienda propia, el comprador natural es un particular. En la tasación te indicamos cuál conviene."}}, {"@type": "Question", "name": "¿Qué es una permuta o canje?", "acceptedAnswer": {"@type": "Answer", "text": "Es cambiar el terreno por unidades que se construirán en él, total o parcialmente. Evita parte del pago en dinero, pero implica plazos de obra: hay que analizarla con cuidado."}}, {"@type": "Question", "name": "¿Qué documentación necesito para vender un lote?", "acceptedAnswer": {"@type": "Answer", "text": "Título de propiedad, plano de mensura, libre deuda de impuestos y tasas, y, si corresponde, información sobre hipotecas o embargos. Te guiamos para reunirla."}}, {"@type": "Question", "name": "¿Cuánto tarda en venderse un terreno?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del precio, la zona y el potencial. No prometemos plazos: en la tasación te damos una estimación realista y la estrategia para acortarlos."}}, {"@type": "Question", "name": "¿Tasan lotes en zona norte y barrios cerrados?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Además de Belgrano, Colegiales, Núñez y Saavedra, tasamos lotes en Nordelta y alrededores, donde también influyen el reglamento y las expensas del barrio."}}, {"@type": "Question", "name": "¿Cuánto cuesta la tasación?", "acceptedAnswer": {"@type": "Answer", "text": "Nada. La tasación es sin cargo y sin compromiso de venta."}}]}]}</script>
+<div id="rc-lan">
+<section class="ra-hero" aria-labelledby="ra-h1"><div class="ra-c">
+  <div>
+    <p class="ra-eyebrow">Para propietarios de terrenos y lotes</p>
+    <h1 id="ra-h1">Vender tu terreno o lote al valor que realmente tiene</h1>
+    <p class="ra-lead">Un lote no vale solo por sus metros: vale por lo que se puede construir en él. Analizamos su potencial constructivo, lo tasamos sin cargo y lo presentamos a desarrolladores y compradores que pagan por ese potencial.</p>
+    <div class="ra-acts"><a class="ra-btn ra-prim" href="#tasacion">Pedir tasación sin cargo</a><a class="ra-btn ra-ghost" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20vender%20un%20terreno%20o%20lote%20y%20pedir%20una%20tasaci%C3%B3n%20sin%20cargo." target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+    <div class="ra-trust"><span>Tasación sin cargo</span><span>Análisis de potencial constructivo</span><span>Venta a desarrolladores</span></div>
+  </div>
+  <aside class="ra-ficha" aria-label="Qué obtenés al contactarnos"><h2>Qué obtenés al contactarnos</h2><ul><li>Tasación firmada por un profesional matriculado, en 24 hs</li><li>Análisis del potencial constructivo de tu lote</li><li>Presentación a desarrolladores e inversores</li><li>Acompañamiento hasta la escritura</li></ul></aside>
+</div></section>
+
+<section class="ra-sec" id="tasacion-sin-cargo" aria-labelledby="ra-ht"><div class="ra-c"><div class="ra-banda">
+  <div><h2 id="ra-ht">Tasación profesional de terrenos y lotes, sin cargo</h2><p>Un terreno no se tasa como un departamento: no hay dos iguales y su precio depende de lo que permite la normativa. Por eso la tasación es un informe técnico, firmado por un profesional matriculado y entregado en 24 hs desde que recibimos los datos.</p><div class="ra-chips"><span>Sin cargo</span><span>En 24 hs</span><span>Firmada por matriculado</span></div></div>
+  <ul class="ra-mini"><li><b>Parámetros urbanísticos</b><span>Zonificación, altura máxima y capacidad constructiva de la parcela.</span></li><li><b>Valor por m² y por m² construible</b><span>Cuánto vale el lote hoy y cuánto absorbe del valor de lo que se puede construir.</span></li><li><b>Comparables de la zona</b><span>Lotes ofrecidos y vendidos en el mismo entorno, ajustados por medidas y ubicación.</span></li><li><b>Rango de venta recomendado</b><span>Un precio de salida y un piso razonable, con la estrategia para cada uno.</span></li></ul>
+</div></div></section>
+
+<section class="ra-sec ra-tint" id="valor" aria-labelledby="ra-hv"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Valor del inmueble</p><h2 id="ra-hv">Qué determina el valor de un terreno o lote</h2><p>Estos son los factores que pesan en el precio. Los relevamos uno por uno para que la tasación refleje tu lote y no un promedio.</p></div>
+  <ul class="ra-grid4"><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.6"/></svg><h3>Ubicación y entorno</h3><p>La zona, la calle, la cercanía a transporte, comercios y servicios, y el perfil de las construcciones vecinas.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg><h3>Superficie, frente y fondo</h3><p>Los metros totales y las medidas: un frente generoso y una forma regular permiten proyectar mejor.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><h3>Zonificación y normativa</h3><p>El distrito o zona que fija qué se puede construir, con qué altura y para qué uso.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>Potencial constructivo</h3><p>Los metros que se pueden edificar según el factor de ocupación y la altura permitida.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><h3>Forma, esquina y topografía</h3><p>Lote entre medianeras o en esquina, orientación, nivel del terreno y accesos.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg><h3>Servicios e infraestructura</h3><p>Agua, cloacas, gas, electricidad y calle pavimentada, o la posibilidad de conectarlos.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h6M10 17h6"/></svg><h3>Situación legal y ocupación</h3><p>Título, mensura, gravámenes y si el lote está libre de ocupantes o construcciones.</p></li><li class="ra-card"><svg class="ra-ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 3 3 7-8"/><path d="M14 7h5v5"/></svg><h3>Demanda y momento del mercado</h3><p>El interés de desarrolladores y compradores en tu zona y los costos de construir hoy.</p></li></ul>
+</div></section>
+
+<section class="ra-sec" id="potencial" aria-labelledby="ra-hx"><div class="ra-c"><div class="ra-head"><p class="ra-eyebrow">Potencial constructivo</p><h2 id="ra-hx">Cuánto se puede construir en tu lote</h2><p>Antes de poner precio, medimos el potencial constructivo: es el dato que más mueve el valor de un lote en zonas urbanas y el primero que mira un desarrollador. Lo analizamos así:</p></div><ul class="ra-grid4"><li class="ra-card"><span class="ra-pn">1</span><h3>Zonificación</h3><p>Identificamos el distrito de la parcela y sus parámetros: usos permitidos, altura máxima y retiros.</p></li><li class="ra-card"><span class="ra-pn">2</span><h3>Metros construibles</h3><p>Calculamos la superficie edificable según la capacidad constructiva que admite la normativa para esa parcela.</p></li><li class="ra-card"><span class="ra-pn">3</span><h3>Esquema posible</h3><p>Estimamos qué proyecto entra: vivienda multifamiliar, edificio de departamentos, comercio u otro uso.</p></li><li class="ra-card"><span class="ra-pn">4</span><h3>Valor para el desarrollador</h3><p>Traducimos esos metros en el valor que podría pagar quien lo va a construir.</p></li></ul><p class="ra-nota">Si tu terreno no tiene potencial de desarrollo (por ejemplo, un lote para vivienda propia o uno dentro de un barrio cerrado), la valuación se apoya en comparables y en las condiciones del emprendimiento. Te lo decimos con claridad en la tasación.</p></div></section><section class="ra-sec ra-tint" id="desarrolladores" aria-labelledby="ra-hx2"><div class="ra-c"><div class="ra-head"><p class="ra-eyebrow">Venta a desarrolladores</p><h2 id="ra-hx2">Cómo se vende un lote a un desarrollador</h2><p>Cuando el lote tiene potencial, el comprador natural es quien lo va a construir. Existen varias formas de operar y conviene elegir la que mejor te quede:</p></div><ul class="ra-grid4"><li class="ra-card"><h3>Venta directa</h3><p>Cobrás el precio acordado y la operación se cierra con la escritura. Es la modalidad más simple.</p></li><li class="ra-card"><h3>Permuta o canje</h3><p>En lugar de dinero (o junto con una parte), recibís unidades construidas en el edificio que se desarrolle en tu lote.</p></li><li class="ra-card"><h3>Fideicomiso o aporte de lote</h3><p>Aportás el terreno a un proyecto y participás de su resultado. Requiere analizar bien el proyecto y sus garantías.</p></li><li class="ra-card"><h3>Modalidad mixta</h3><p>Una parte en dinero y otra en metros construidos, según lo que busques y lo que ofrezca el desarrollador.</p></li></ul><p class="ra-nota">Comparamos las ofertas con vos, con el respaldo de escribanía y asesoría contable, para que elijas con todos los números a la vista.</p></div></section>
+
+<section class="ra-sec" id="comercializacion" aria-labelledby="ra-hm"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Metodología de comercialización</p><h2 id="ra-hm">Cómo comercializamos tu terreno o lote</h2><p>Un proceso ordenado para llegar a los compradores indicados y cuidar el precio.</p></div>
+  <ol class="ra-pasos5"><li><span class="ra-pn">1</span><h3>Tasación y estrategia</h3><p>Definimos el valor, el precio de salida y a quién conviene ofrecerlo primero.</p></li><li><span class="ra-pn">2</span><h3>Documentación del lote</h3><p>Reunimos título, plano de mensura, informe de parámetros urbanísticos y libre deuda.</p></li><li><span class="ra-pn">3</span><h3>Ficha de oferta con potencial</h3><p>Armamos una presentación con medidas, normativa, metros construibles y fotos o relevamiento del lote.</p></li><li><span class="ra-pn">4</span><h3>Difusión dirigida</h3><p>Portales, cartelería, contacto directo con desarrolladores e inversores y red de colegas.</p></li><li><span class="ra-pn">5</span><h3>Negociación y cierre</h3><p>Gestionamos ofertas, reserva, boleto y escritura con escribanía.</p></li></ol>
+</div></section>
+
+<section class="ra-sec ra-tint" id="asesoramiento" aria-labelledby="ra-ha"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Asesoramiento profesional</p><h2 id="ra-ha">Asesoramiento inmobiliario profesional para vender tu lote</h2><p>Vender un terreno implica decisiones técnicas y legales. Te acompañamos en cada una.</p></div>
+  <ul class="ra-grid4"><li class="ra-card"><h3>Documentación y títulos</h3><p>Revisamos el estado dominial, la mensura y los certificados para evitar demoras en la escritura.</p></li><li class="ra-card"><h3>Normativa y factibilidad</h3><p>Te explicamos qué se puede construir y cómo impacta en el precio.</p></li><li class="ra-card"><h3>Elección de la modalidad de venta</h3><p>Comparamos venta directa, permuta o fideicomiso con números concretos.</p></li><li class="ra-card"><h3>Negociación y cierre seguro</h3><p>Reserva, boleto y escritura con convenio con escribanía y asesoría contable.</p></li></ul>
+</div></section>
+
+<section class="ra-sec" id="preguntas-frecuentes" aria-labelledby="ra-hf"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Preguntas frecuentes</p><h2 id="ra-hf">Preguntas frecuentes sobre vender terrenos y lotes</h2><p>Si no encontrás tu duda, escribinos y te la respondemos.</p></div>
+  <div class="ra-faq"><div><details class="ra-qa"><summary>¿Cómo se tasa un terreno o un lote?</summary><div class="ra-qa-r"><p>Se analiza la ubicación, las medidas, la zonificación y el potencial constructivo, y se compara con lotes similares de la zona. El resultado es un informe firmado por un profesional matriculado, sin cargo y en 24 hs.</p></div></details><details class="ra-qa"><summary>¿Qué es el potencial constructivo y por qué cambia el precio?</summary><div class="ra-qa-r"><p>Es la cantidad de metros que se pueden construir en el lote según la normativa. A mayor potencial, más valor tiene el terreno para quien lo va a desarrollar, aunque su superficie sea la misma.</p></div></details><details class="ra-qa"><summary>¿Conviene vender a un desarrollador o a un particular?</summary><div class="ra-qa-r"><p>Depende del lote. Si tiene potencial de desarrollo, un desarrollador suele valorarlo más. Si es un lote para vivienda propia, el comprador natural es un particular. En la tasación te indicamos cuál conviene.</p></div></details><details class="ra-qa"><summary>¿Qué es una permuta o canje?</summary><div class="ra-qa-r"><p>Es cambiar el terreno por unidades que se construirán en él, total o parcialmente. Evita parte del pago en dinero, pero implica plazos de obra: hay que analizarla con cuidado.</p></div></details></div><div><details class="ra-qa"><summary>¿Qué documentación necesito para vender un lote?</summary><div class="ra-qa-r"><p>Título de propiedad, plano de mensura, libre deuda de impuestos y tasas, y, si corresponde, información sobre hipotecas o embargos. Te guiamos para reunirla.</p></div></details><details class="ra-qa"><summary>¿Cuánto tarda en venderse un terreno?</summary><div class="ra-qa-r"><p>Depende del precio, la zona y el potencial. No prometemos plazos: en la tasación te damos una estimación realista y la estrategia para acortarlos.</p></div></details><details class="ra-qa"><summary>¿Tasan lotes en zona norte y barrios cerrados?</summary><div class="ra-qa-r"><p>Sí. Además de Belgrano, Colegiales, Núñez y Saavedra, tasamos lotes en Nordelta y alrededores, donde también influyen el reglamento y las expensas del barrio.</p></div></details><details class="ra-qa"><summary>¿Cuánto cuesta la tasación?</summary><div class="ra-qa-r"><p>Nada. La tasación es sin cargo y sin compromiso de venta.</p></div></details></div></div>
+</div></section>
+
+<section class="ra-contact" id="tasacion" aria-labelledby="ra-hct"><div class="ra-c">
+  <div class="ra-side">
+    <p class="ra-eyebrow">Solicitud de tasación</p>
+    <h2 id="ra-hct">Pedí la tasación de tu inmueble sin cargo</h2>
+    <p>Completá los datos del inmueble y elegí cuándo podemos ir a verlo. Un asesor te confirma la visita y recibís la tasación en 24 hs.</p>
+    <ul><li>Sin cargo y sin compromiso de venta</li><li>Informe firmado por un profesional matriculado</li><li>Belgrano, Colegiales, Núñez, Saavedra y zona norte</li></ul>
+    <a class="ra-btn ra-wa" href="https://wa.me/5491162508286?text=Hola%2C%20quiero%20vender%20un%20terreno%20o%20lote%20y%20pedir%20una%20tasaci%C3%B3n%20sin%20cargo." target="_blank" rel="noopener"><svg class="ra-ico" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.3 2.1 2.7 4.5 4.8 4.8l1.3-1.2-1.8-1-.8.6c-.8-.4-1.5-1.1-1.9-1.9l.6-.8-1-1.8z"/></svg> Hablar por WhatsApp</a>
+  </div>
+  <div class="ra-ifcard"><iframe id="ra-tas-if" src="https://romancifrepropiedades-sketch.github.io/propiedades-romancifre/tasacion/?tipo=lote" title="Solicitud de tasación sin cargo" loading="lazy" scrolling="no"></iframe></div>
+</div></section>
+
+<section class="ra-sec" id="mas" aria-labelledby="ra-hl"><div class="ra-c">
+  <div class="ra-head"><p class="ra-eyebrow">Seguí explorando</p><h2 id="ra-hl">Otros servicios para propietarios</h2><p>Si tenés otro tipo de inmueble o querés conocer más de nuestro trabajo.</p></div>
+  <ul class="ra-grid4"><li><a class="ra-link" href="https://romancifre.com.ar/tasaciones-en-nordelta/"><b>Tasaciones en Nordelta</b><span>Lotes y casas en Tigre y zona norte.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/vender-galpones/"><b>Vender un galpón</b><span>Si además tenés una nave o depósito.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/vender-locales-comerciales/"><b>Vender un local comercial</b><span>Locales ocupados o vacíos.</span></a></li><li><a class="ra-link" href="https://romancifre.com.ar/vender-oficinas/"><b>Vender una oficina</b><span>Oficinas, plantas y consultorios.</span></a></li></ul>
+  <div class="ra-links"><a href="https://romancifre.com.ar/propiedades/?op=venta&tipos=Terreno">Ver terrenos que publicamos</a><a href="https://romancifre.com.ar/equipo/">Conocé al equipo</a><a href="https://romancifre.com.ar/condiciones/#vender">Condiciones de venta</a></div>
+  <p class="ra-nota">Tasaciones por zona: <a href="https://romancifre.com.ar/tasaciones-en-belgrano/">Belgrano</a><a href="https://romancifre.com.ar/tasaciones-en-colegiales/">Colegiales</a><a href="https://romancifre.com.ar/tasaciones-en-nunez/">Núñez</a><a href="https://romancifre.com.ar/tasaciones-en-saavedra/">Saavedra</a></p>
+</div></section>
+</div>
+<script>(function(){var fr=document.getElementById('ra-tas-if');if(!fr)return;window.addEventListener('message',function(e){if(e.source!==fr.contentWindow)return;var h=e.data&&e.data.rcTas;if(h&&h>200&&h<6000)fr.style.height=Math.ceil(h)+'px'});})();</script>
