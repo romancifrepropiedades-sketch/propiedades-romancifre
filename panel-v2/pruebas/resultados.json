@@ -1,0 +1,379 @@
+{
+ "total": 93,
+ "correctas": 93,
+ "fallas": 0,
+ "detalle": [
+  {
+   "nombre": "T1 compatibilidad y clasificación: tasacionPortada",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: tasacionAlquilar",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: perfilTasacion",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: visitaPortal",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoComprar",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoAlquilar",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoVender",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoPropietario",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoVisita",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: contactoOtra",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: administracion",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: alerta",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: nina",
+   "ok": true
+  },
+  {
+   "nombre": "T1 compatibilidad y clasificación: perfilMagali",
+   "ok": true
+  },
+  {
+   "nombre": "T1 clasificación explícita desde la página (categoria/cliente/origen/barrio)",
+   "ok": true
+  },
+  {
+   "nombre": "T1 valores explícitos inválidos se ignoran y se deducen",
+   "ok": true
+  },
+  {
+   "nombre": "T1 asesor desconocido → asesor por defecto",
+   "ok": true
+  },
+  {
+   "nombre": "T1 las 8 categorías existen",
+   "ok": true
+  },
+  {
+   "nombre": "T2 números correlativos y únicos",
+   "ok": true
+  },
+  {
+   "nombre": "T2 si se pierde el contador se recalcula desde la planilla (sin repetir)",
+   "ok": true
+  },
+  {
+   "nombre": "T2 cambio de año reinicia en 00001",
+   "ok": true
+  },
+  {
+   "nombre": "T2 un guardado que falla no consume número",
+   "ok": true
+  },
+  {
+   "nombre": "T2 los pedidos viejos (hex del v1) conviven con los nuevos",
+   "ok": true
+  },
+  {
+   "nombre": "T3 doble clic (mismo contenido): una sola fila, mismo número, duplicado:true y sin segundo mail",
+   "ok": true
+  },
+  {
+   "nombre": "T3 mismo ref: idempotente aunque pase mucho tiempo",
+   "ok": true
+  },
+  {
+   "nombre": "T3 misma persona, OTRA propiedad: se guardan las dos (no se bloquea)",
+   "ok": true
+  },
+  {
+   "nombre": "T3 misma persona, misma propiedad, otro horario: se guardan las dos",
+   "ok": true
+  },
+  {
+   "nombre": "T3 pasados 11 minutos el mismo pedido ya no es duplicado: se guarda y se marca \"mismo contacto\"",
+   "ok": true
+  },
+  {
+   "nombre": "T3 dentro de 10 minutos con otro canal (WhatsApp vs Enviar) y misma privacidad = duplicado",
+   "ok": true
+  },
+  {
+   "nombre": "T3 el mismo celular escrito distinto se reconoce (+54 9, 011 15, guiones)",
+   "ok": true
+  },
+  {
+   "nombre": "T3 100 pedidos distintos: ningún falso duplicado",
+   "ok": true
+  },
+  {
+   "nombre": "T3 dos personas distintas con la misma propiedad no son duplicado",
+   "ok": true
+  },
+  {
+   "nombre": "T3 sin celular ni email no se descarta nunca (no hay forma segura de comparar)",
+   "ok": true
+  },
+  {
+   "nombre": "T4 si la planilla falla al escribir → ok:false guardado:false (la página no muestra éxito)",
+   "ok": true
+  },
+  {
+   "nombre": "T4 si la escritura no persiste en silencio → ok:false",
+   "ok": true
+  },
+  {
+   "nombre": "T4 el cliente nunca recibe ok:true sin guardado:true y verificado:true",
+   "ok": true
+  },
+  {
+   "nombre": "T4 si falla el mail el pedido sigue guardado y la respuesta es ok:true",
+   "ok": true
+  },
+  {
+   "nombre": "T4 JSON inválido, vacío o enorme → ok:false",
+   "ok": true
+  },
+  {
+   "nombre": "T4 el servidor ocupado (candado tomado) responde ok:false, no éxito",
+   "ok": true
+  },
+  {
+   "nombre": "T4 la verificación por ref permite saber si un envío con corte de conexión llegó",
+   "ok": true
+  },
+  {
+   "nombre": "T5 con email: se manda confirmación con número, asesor y horario; reply-to del asesor",
+   "ok": true
+  },
+  {
+   "nombre": "T5 sin email: \"Sin email\" y no se manda nada al interesado",
+   "ok": true
+  },
+  {
+   "nombre": "T5 email inválido se descarta (no rompe el pedido)",
+   "ok": true
+  },
+  {
+   "nombre": "T5 email con intento de inyección de cabeceras se descarta",
+   "ok": true
+  },
+  {
+   "nombre": "T5 nombre con HTML se escapa en el cuerpo HTML",
+   "ok": true
+  },
+  {
+   "nombre": "T5 tope de 3 confirmaciones a una misma dirección en 24 h",
+   "ok": true
+  },
+  {
+   "nombre": "T5 modo prueba: nada sale (simulado) y queda registrado",
+   "ok": true
+  },
+  {
+   "nombre": "T5 modo prueba con mailPrueba: todo va solo a esa casilla con [PRUEBA]",
+   "ok": true
+  },
+  {
+   "nombre": "T5 pedidos \"TEST AUDITORIA / TEST PANEL\" no mandan ningún mail ni siquiera en producción",
+   "ok": true
+  },
+  {
+   "nombre": "T5 aviso al asesor: asunto con número, categoría y nombre; Magali no recibe mail (sistema anterior)",
+   "ok": true
+  },
+  {
+   "nombre": "T5 al sacar a Magali de sinMail el aviso le llega",
+   "ok": true
+  },
+  {
+   "nombre": "T6 falla temporal: queda Pendiente y el reintento posterior lo envía",
+   "ok": true
+  },
+  {
+   "nombre": "T6 5 fallas seguidas → Fallido, aviso al administrador, y no sigue reintentando",
+   "ok": true
+  },
+  {
+   "nombre": "T6 cupo diario agotado: no gasta intentos, espera y envía cuando hay cupo",
+   "ok": true
+  },
+  {
+   "nombre": "T6 el reintento no retiene el candado mientras manda mails y no pisa filas ajenas",
+   "ok": true
+  },
+  {
+   "nombre": "T6 dos ejecuciones simultáneas de reintentos: la segunda se omite",
+   "ok": true
+  },
+  {
+   "nombre": "T6 un pedido que quedó Pendiente sin programar (corte a mitad) se retoma",
+   "ok": true
+  },
+  {
+   "nombre": "T6 reenvío manual desde el panel",
+   "ok": true
+  },
+  {
+   "nombre": "T6 reenviar una notificación no borra el error de la otra",
+   "ok": true
+  },
+  {
+   "nombre": "T6 instalar y desinstalar el disparador de reintentos",
+   "ok": true
+  },
+  {
+   "nombre": "T7 historial: recepción, avisos, cambios de estado/nota y reasignación",
+   "ok": true
+  },
+  {
+   "nombre": "T7 estados válidos: incluye En seguimiento y Descartado; uno inventado se rechaza",
+   "ok": true
+  },
+  {
+   "nombre": "T7 si falla el historial el pedido igual se guarda",
+   "ok": true
+  },
+  {
+   "nombre": "T8 sin sesión no se ve ni se cambia nada",
+   "ok": true
+  },
+  {
+   "nombre": "T8 cada asesor ve solo lo suyo; el administrador ve todo",
+   "ok": true
+  },
+  {
+   "nombre": "T8 un asesor no puede tocar, ver el historial ni reenviar pedidos ajenos",
+   "ok": true
+  },
+  {
+   "nombre": "T8 estadoSistema solo para administradores",
+   "ok": true
+  },
+  {
+   "nombre": "T8 login: 5 intentos fallidos bloquean",
+   "ok": true
+  },
+  {
+   "nombre": "T8 no se puede reenviar un pedido de prueba",
+   "ok": true
+  },
+  {
+   "nombre": "T9 modo prueba sin calendarios de prueba: no se crea ningún evento real (se simula)",
+   "ok": true
+  },
+  {
+   "nombre": "T9 modo prueba con calendario de prueba: crea el evento solo allí",
+   "ok": true
+  },
+  {
+   "nombre": "T9 producción: crea \"Visita a confirmar\" en el calendario del asesor; máximo 6 horarios",
+   "ok": true
+  },
+  {
+   "nombre": "T9 horarios inválidos (pasado, fin antes del inicio, muy largo) se ignoran",
+   "ok": true
+  },
+  {
+   "nombre": "T9 doble clic en visita no duplica el evento",
+   "ok": true
+  },
+  {
+   "nombre": "T10 importación en simulación: informa y no escribe nada",
+   "ok": true
+  },
+  {
+   "nombre": "T10 importación real: filas con número MG-, origen histórico, sin mails; la planilla anterior no se toca",
+   "ok": true
+  },
+  {
+   "nombre": "T10 importar dos veces no duplica",
+   "ok": true
+  },
+  {
+   "nombre": "T10 planilla vacía o sin encabezados: no falla",
+   "ok": true
+  },
+  {
+   "nombre": "T10 los pedidos importados no cuentan como \"mismo contacto\" de pedidos nuevos ni bloquean consultas",
+   "ok": true
+  },
+  {
+   "nombre": "T11 planilla del panel anterior (12 columnas) se amplía sin tocar datos",
+   "ok": true
+  },
+  {
+   "nombre": "T11 el panel muestra los pedidos viejos con campos nuevos deducidos",
+   "ok": true
+  },
+  {
+   "nombre": "T11 encabezados distintos a los esperados: no se modifica nada",
+   "ok": true
+  },
+  {
+   "nombre": "T11 Sheets convierte fechas y teléfonos: se leen igual (columnas de texto y lectura robusta)",
+   "ok": true
+  },
+  {
+   "nombre": "T11 compatibilidad con fechas convertidas a Date por Sheets (sin formato texto)",
+   "ok": true
+  },
+  {
+   "nombre": "T12 el pedido no puede inyectar columnas ni fórmulas peligrosas con efectos (se guarda como texto)",
+   "ok": true
+  },
+  {
+   "nombre": "T12 campos enormes se recortan",
+   "ok": true
+  },
+  {
+   "nombre": "T12 más de 60 pedidos por minuto: limitador",
+   "ok": true
+  },
+  {
+   "nombre": "T12 caracteres de control se eliminan",
+   "ok": true
+  },
+  {
+   "nombre": "T12 el asunto del mail al asesor no puede llevar saltos de línea",
+   "ok": true
+  },
+  {
+   "nombre": "T13 doGet: salud, agenda y panel",
+   "ok": true
+  },
+  {
+   "nombre": "T14 estadoSistema: modo, cupo, pendientes, fallidos, disparador y Magali",
+   "ok": true
+  },
+  {
+   "nombre": "T14 autopruebaPanel solo corre en modo prueba y no envía nada",
+   "ok": true
+  },
+  {
+   "nombre": "T14 login devuelve catálogos y modo para el panel",
+   "ok": true
+  }
+ ]
+}

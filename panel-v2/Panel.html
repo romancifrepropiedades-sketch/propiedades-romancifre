@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · ROMÁN CIFRE Propiedades</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--violet:#732F84;--deep:#3F1650;--ink:#1E1128;--muted:#645C70;--line:#E7DFEC;--tint:#F5F0F8;--ok:#12803F;--warn:#9A5B00;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif;color:var(--ink);background:#FBF9FC;line-height:1.45}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1000px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--violet);font-size:18px;letter-spacing:-.02em}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-top:2px}
+.brand img{display:block;height:40px;width:auto}
+.sp{flex:1}
+main{max-width:1000px;margin:0 auto;padding:16px}
+button,select,input,textarea{font:inherit}
+.btn{appearance:none;border:0;border-radius:999px;background:var(--violet);color:#fff;font-weight:700;padding:10px 18px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--violet);border:1px solid var(--line)}
+.btn.sm{padding:7px 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:default}
+.login{max-width:380px;margin:8vh auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.login h1{margin:0 0 4px;font-size:22px;color:var(--deep)}
+.login p{margin:0 0 18px;color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=password],input[type=email],select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #B98CC6;outline-offset:1px}
+.err{color:#B00020;font-size:14px;min-height:20px;margin:10px 0 0}
+.ok{color:var(--ok)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar select,.bar input{width:auto;min-width:150px;padding:8px 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-bottom:14px}
+.tile{appearance:none;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:104px;position:relative;color:var(--ink)}
+.tile:hover{border-color:#B98CC6}
+.tile[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.tile .t-n{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--deep)}
+.tile .t-l{font-size:14px;font-weight:700;margin-top:6px;line-height:1.25}
+.tile .t-s{font-size:12px;color:var(--muted);font-weight:600;margin-top:auto}
+.tile[aria-pressed=true] .t-n,.tile[aria-pressed=true] .t-s{color:#fff}
+.tile .t-new{position:absolute;top:10px;right:10px;background:#F4B400;color:#3a2a00;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px}
+.tile.cero{opacity:.6}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card.nuevo{border-left:5px solid var(--violet)}
+.row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--violet)}
+.tag.est{background:#FFF4DC;color:var(--warn)}
+.tag.Contactado{background:#E4F1FF;color:#17508C}.tag.Visita{background:#E5F6EA;color:var(--ok)}.tag.Cerrado{background:#EEE;color:#555}
+.fecha{margin-left:auto;font-size:13px;color:var(--muted)}
+.nom{font-weight:700;font-size:17px;margin:8px 0 2px}
+.prop{color:var(--muted);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.acts a{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--violet);background:#fff}
+.acts a.wa{background:var(--ok);border-color:var(--ok);color:#fff}
+details{margin:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--violet)}
+dl{margin:8px 0 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;font-size:14px}
+dt{color:var(--muted);font-weight:600}dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.gest{display:grid;grid-template-columns:200px 1fr auto;gap:8px;align-items:end;margin-top:10px}
+.gest label{margin:0 0 3px;font-size:13px;color:var(--muted)}
+.gest textarea{min-height:42px;resize:vertical}
+.vacio{text-align:center;color:var(--muted);padding:40px 10px}
+.panelx{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panelx h2{margin:0 0 8px;font-size:18px;color:var(--deep)}
+.usr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.usr:last-child{border:0}
+.clave{font-family:ui-monospace,Menlo,monospace;background:var(--tint);padding:3px 8px;border-radius:8px;font-weight:700}
+.lnk{appearance:none;background:none;border:0;color:var(--violet);font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;padding:0;margin-top:14px;display:inline-block}
+.panelx h3{margin:16px 0 2px;font-size:16px;color:var(--deep)}
+.hint{color:var(--muted);font-size:13px;margin:2px 0 6px}
+.rol{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--tint);color:var(--violet)}
+.rol.adm{background:#FFF4DC;color:var(--warn)}
+.usr2{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.usr2 .l1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.usr2 .l2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.usr2 input[type=email]{flex:1;min-width:210px;width:auto}
+.chip .n{opacity:.75;margin-left:5px;font-weight:700}
+.reas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--muted)}
+.reas select{width:auto;padding:6px 10px}
+@media(max-width:640px){.gest{grid-template-columns:1fr}.fecha{width:100%;margin:0}.bar select,.bar input{width:100%}}
+[hidden]{display:none!important}
+.modo{background:#FFF4DC;color:var(--warn);border-bottom:1px solid #F0D9A6;text-align:center;font-weight:700;font-size:13px;padding:7px 12px}
+.modo.prod{background:#E5F6EA;color:var(--ok);border-color:#BFE3CB}
+.sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px}
+.sel select{width:auto;min-width:140px;padding:7px 10px;font-size:14px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(122px,1fr))}
+.tile{min-height:92px}
+.tile .t-n{font-size:30px}
+.tile .t-l{font-size:13.5px;overflow-wrap:anywhere}
+.tag.cl{background:#F2F2F6;color:#4B4558}.tag.rep{background:#FDE8EC;color:#A3203F}.tag.pru{background:#EEE;color:#555}.tag.his{background:#E9EEF9;color:#2B4A8B}
+.tag.est.est-Contactado{background:#E4F1FF;color:#17508C}.tag.est.est-Visita{background:#E5F6EA;color:var(--ok)}.tag.est.est-En{background:#F1E8FA;color:#5B2A78}.tag.est.est-Cerrado,.tag.est.est-Descartado{background:#EEE;color:#555}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.noti{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 2px;font-size:13px;color:var(--muted)}
+.bd{display:inline-block;border-radius:8px;padding:2px 8px;font-weight:700;font-size:12px;background:#F2F2F6;color:#4B4558}
+.bd.ok{background:#E5F6EA;color:var(--ok)}.bd.warn{background:#FFF4DC;color:var(--warn)}.bd.bad{background:#FDE8EC;color:#A3203F}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+.hist li{display:grid;grid-template-columns:118px 1fr;gap:2px 10px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.hist li:last-child{border:0}.hist .h-f{color:var(--muted)}.hist .h-d{color:var(--muted);grid-column:2}
+.sis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.sis .c{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+.sis .c b{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.sis .c span{font-weight:800;font-size:20px;color:var(--deep)}
+.sis .c small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.nuevo-aviso{font-size:12px;color:var(--muted)}
+@media(max-width:640px){.sel select{width:100%}.hist li{grid-template-columns:1fr}.hist .h-d{grid-column:1}}
+
+</style>
+</head>
+<body>
+<header><div class="top">
+    <div class="brand"><img src="data:image/png;base64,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" alt="ROMÁN CIFRE Propiedades" width="148" height="40"><small>PANEL DE PEDIDOS</small></div><div class="sp"></div>
+  <span id="quien" hidden></span>
+  <button class="btn alt sm" id="btn-sistema" hidden>Sistema</button>
+  <button class="btn alt sm" id="btn-cuenta" hidden>Mi cuenta</button>
+  <button class="btn alt sm" id="btn-salir" hidden>Salir</button>
+</div><div id="modo-barra" class="modo" hidden></div></header>
+<main>
+  <section id="v-login" class="login">
+    <h1>Ingresar</h1>
+    <p>Con tu usuario y clave ves los pedidos que llegaron desde las páginas.</p>
+    <form id="f-login" autocomplete="on">
+      <label for="u">Usuario</label><input id="u" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej: magali">
+      <label for="c">Clave</label><input id="c" type="password" autocomplete="current-password">
+      <p class="err" id="e-login" role="alert"></p>
+      <button class="btn" type="submit" id="b-login" style="width:100%;margin-top:8px">Entrar</button>
+    </form>
+    <button type="button" class="lnk" id="b-olvido">Olvidé mi clave</button>
+  </section>
+
+  <section id="v-olvido" class="login" hidden>
+    <h1>Recuperar mi clave</h1>
+    <p>Escribí tu usuario y te mandamos un código de 6 dígitos al mail que tenés registrado en el panel.</p>
+    <form id="f-olv1">
+      <label for="o-u">Usuario</label><input id="o-u" type="text" autocapitalize="none" spellcheck="false" placeholder="Ej: magali">
+      <p class="err" id="e-olv1" role="alert"></p>
+      <button class="btn" type="submit" id="b-olv1" style="width:100%;margin-top:8px">Mandar código</button>
+    </form>
+    <form id="f-olv2" hidden>
+      <label for="o-c">Código de 6 dígitos</label><input id="o-c" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      <label for="o-k1">Clave nueva (mínimo 8 caracteres)</label><input id="o-k1" type="password" autocomplete="new-password">
+      <label for="o-k2">Repetí la clave nueva</label><input id="o-k2" type="password" autocomplete="new-password">
+      <p class="err" id="e-olv2" role="alert"></p>
+      <button class="btn" type="submit" id="b-olv2" style="width:100%;margin-top:8px">Guardar clave nueva</button>
+    </form>
+    <button type="button" class="lnk" id="b-olv-volver">Volver a ingresar</button>
+  </section>
+
+  <section id="v-panel" hidden>
+    <div class="tiles" id="tiles" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="bar">
+      <div class="chips" id="chips-estado" role="group" aria-label="Filtrar por estado"></div>
+      <input id="f-q" type="text" placeholder="Buscar nombre, celular, n.º…" aria-label="Buscar">
+      <button class="btn alt sm" id="b-act">Actualizar</button>
+    </div>
+    <div class="sel">
+      <select id="f-asesor" aria-label="Asesor" hidden></select>
+      <select id="f-cliente" aria-label="Tipo de cliente"></select>
+      <select id="f-operacion" aria-label="Operación"></select>
+      <select id="f-barrio" aria-label="Barrio"></select>
+      <select id="f-origen" aria-label="Origen"></select>
+    </div>
+    <p class="count" id="count"></p>
+    <div id="lista"></div>
+  </section>
+
+  <section id="v-sistema" hidden>
+    <p style="margin:0 0 12px"><button class="btn alt sm" id="b-volver2">← Volver a los pedidos</button></p>
+    <div class="panelx">
+      <h2>Estado del sistema <span class="rol adm" style="vertical-align:middle">solo administrador</span></h2>
+      <p class="hint" style="margin-top:0">Cómo está funcionando la recepción de pedidos y el envío de avisos.</p>
+      <p class="err" id="sis-err" role="alert"></p>
+      <div id="sis-cont"></div>
+    </div>
+  </section>
+
+  <section id="v-cuenta" hidden>
+    <p style="margin:0 0 12px"><button class="btn alt sm" id="b-volver">← Volver a los pedidos</button></p>
+    <div class="panelx">
+      <h2>Mi cuenta</h2>
+      <p id="c-datos" style="margin:0 0 4px;color:var(--muted);font-size:14px"></p>
+      <h3>Mi mail</h3>
+      <p class="hint">Acá te llegan los avisos de pedidos nuevos y el código si olvidás la clave.</p>
+      <label for="m-mail">Mail</label><input id="m-mail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <label for="m-clave">Tu clave actual (para confirmar el cambio)</label><input id="m-clave" type="password" autocomplete="current-password">
+      <p class="err" id="e-mail" role="alert"></p>
+      <button class="btn" id="b-mail">Guardar mail</button>
+    </div>
+    <div class="panelx">
+      <h2>Cambiar mi clave</h2>
+      <label for="k1">Clave actual</label><input id="k1" type="password" autocomplete="current-password">
+      <label for="k2">Clave nueva (mínimo 8 caracteres)</label><input id="k2" type="password" autocomplete="new-password">
+      <label for="k3">Repetí la clave nueva</label><input id="k3" type="password" autocomplete="new-password">
+      <p class="err" id="e-cuenta" role="alert"></p>
+      <button class="btn" id="b-clave">Guardar clave</button>
+    </div>
+    <div class="panelx" id="admin-usr" hidden>
+      <h2>Equipo y accesos <span class="rol adm" style="vertical-align:middle">solo administrador</span></h2>
+      <p class="hint" style="margin-top:0">Cambiá el mail donde cada asesor recibe sus pedidos. Si alguien olvidó su clave, generá una nueva: la ves una sola vez o se la mandás a su mail.</p>
+      <div id="usr-lista"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var S = {token:'', usuario:'', nombre:'', mail:'', admin:false, estados:[], cerrados:[], categorias:[], clientes:[], operaciones:[], origenes:{}, modo:'prueba', version:'',
+    asesores:[], pedidos:[], estado:'Pendientes', f:{cat:'', cliente:'', origen:'', barrio:'', operacion:'', asesor:''}};
+  function run(fn){
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function(ok, no){
+      var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){ no(e); });
+      r[fn].apply(r, args);
+    });
+  }
+  function el(tag, attrs, kids){
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function(k){ if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function(c){ if (c) n.appendChild(c); });
+    return n;
+  }
+  function norm(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function vista(v){ ['v-login','v-olvido','v-panel','v-cuenta','v-sistema'].forEach(function(id){ $(id).hidden = id !== 'v-' + v; }); }
+  function sesionVencida(){ S.token = ''; entrar(false); $('e-login').className = 'err'; $('e-login').textContent = 'La sesión venció. Volvé a ingresar.'; }
+  function abierto(p){ return S.cerrados.indexOf(p.estado) < 0; }
+  function etiquetaOrigen(k){ return S.origenes[k] || k || '—'; }
+
+  function entrar(ok){
+    $('quien').hidden = !ok; $('btn-salir').hidden = !ok; $('btn-cuenta').hidden = !ok; $('btn-sistema').hidden = !(ok && S.admin);
+    var mb = $('modo-barra');
+    if (!ok) { mb.hidden = true; vista('login'); return; }
+    mb.hidden = false; mb.className = 'modo' + (S.modo === 'produccion' ? ' prod' : '');
+    mb.textContent = S.modo === 'produccion' ? 'Modo producción · los avisos se envían de verdad · versión ' + S.version
+      : 'MODO PRUEBA · datos ficticios · no se envía ningún mail ni se crean eventos reales · versión ' + S.version;
+    $('quien').textContent = S.nombre + (S.admin ? ' · administrador' : '');
+    $('quien').style.cssText = 'font-weight:700;font-size:14px;color:var(--deep)';
+    var fa = $('f-asesor'); fa.hidden = !S.admin; fa.textContent = '';
+    if (S.admin) { fa.appendChild(el('option', {value:'', text:'Todos los asesores'})); S.asesores.forEach(function(a){ fa.appendChild(el('option', {value:a.id, text:a.nombre})); }); }
+    var fc = $('f-cliente'); fc.textContent = ''; fc.appendChild(el('option', {value:'', text:'Todos los clientes'})); S.clientes.forEach(function(c){ fc.appendChild(el('option', {value:c, text:c})); });
+    var fo = $('f-operacion'); fo.textContent = ''; fo.appendChild(el('option', {value:'', text:'Venta y alquiler'})); S.operaciones.forEach(function(c){ fo.appendChild(el('option', {value:c, text:c})); });
+    var fr = $('f-origen'); fr.textContent = ''; fr.appendChild(el('option', {value:'', text:'Todos los orígenes'}));
+    Object.keys(S.origenes).forEach(function(k){ fr.appendChild(el('option', {value:k, text:S.origenes[k]})); });
+    S.f = {cat:'', cliente:'', origen:'', barrio:'', operacion:'', asesor:''}; $('f-q').value = '';
+    vista('panel'); cargar();
+  }
+
+  $('f-login').addEventListener('submit', function(ev){
+    ev.preventDefault(); $('e-login').className = 'err'; $('e-login').textContent = '';
+    var b = $('b-login'); b.disabled = true; b.textContent = 'Entrando…';
+    run('login', $('u').value, $('c').value).then(function(r){
+      b.disabled = false; b.textContent = 'Entrar';
+      if (!r.ok) { $('e-login').textContent = r.error || 'No se pudo ingresar.'; return; }
+      S.token = r.token; S.usuario = r.usuario; S.nombre = r.nombre; S.mail = r.mail || ''; S.admin = r.admin; S.estados = r.estados; S.cerrados = r.cerrados || ['Cerrado']; S.asesores = r.asesores;
+      S.categorias = r.categorias || []; S.clientes = r.clientes || []; S.operaciones = r.operaciones || []; S.origenes = r.origenes || {}; S.modo = r.modo; S.version = r.version || '';
+      $('c').value = ''; entrar(true);
+    }).catch(function(){ b.disabled = false; b.textContent = 'Entrar'; $('e-login').textContent = 'No se pudo conectar. Probá de nuevo.'; });
+  });
+  $('btn-salir').addEventListener('click', function(){ run('salir', S.token); S.token = ''; entrar(false); });
+  $('btn-cuenta').addEventListener('click', function(){ vista('cuenta'); ['e-cuenta','e-mail'].forEach(function(i){ $(i).textContent = ''; $(i).className = 'err'; }); ['k1','k2','k3','m-clave'].forEach(function(i){ $(i).value = ''; }); cargarCuenta(); });
+  $('btn-sistema').addEventListener('click', function(){ vista('sistema'); cargarSistema(); });
+  $('b-volver').addEventListener('click', function(){ vista('panel'); });
+  $('b-volver2').addEventListener('click', function(){ vista('panel'); });
+  $('b-act').addEventListener('click', cargar);
+  [['f-asesor','asesor'],['f-cliente','cliente'],['f-origen','origen'],['f-barrio','barrio'],['f-operacion','operacion']].forEach(function(x){
+    $(x[0]).addEventListener('change', function(){ S.f[x[1]] = $(x[0]).value; tarjetas(); pintar(); });
+  });
+  $('f-q').addEventListener('input', pintar);
+
+  function cargar(){
+    $('count').textContent = 'Cargando…';
+    run('listar', S.token).then(function(r){
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); $('count').textContent = r.error || 'Error.'; return; }
+      S.pedidos = r.pedidos; barrios(); tarjetas(); chips(); pintar();
+    }).catch(function(){ $('count').textContent = 'No se pudo cargar. Probá "Actualizar".'; });
+  }
+  function barrios(){
+    var fb = $('f-barrio'), ya = S.f.barrio, set = {};
+    S.pedidos.forEach(function(p){ if (p.barrio) set[p.barrio] = 1; });
+    fb.textContent = ''; fb.appendChild(el('option', {value:'', text:'Todos los barrios'}));
+    Object.keys(set).sort().forEach(function(b){ var o = el('option', {value:b, text:b}); if (b === ya) o.selected = true; fb.appendChild(o); });
+  }
+  function porEstado(p){ return S.estado === 'Pendientes' ? abierto(p) : (S.estado === 'Todos' || p.estado === S.estado); }
+  function pasa(p, sinCat){
+    var f = S.f, q = norm($('f-q').value);
+    if (!porEstado(p)) return false;
+    if (!sinCat && f.cat && p.categoria !== f.cat) return false;
+    if (f.cliente && p.cliente !== f.cliente) return false;
+    if (f.origen && p.origen !== f.origen) return false;
+    if (f.barrio && p.barrio !== f.barrio) return false;
+    if (f.operacion && p.operacion !== f.operacion) return false;
+    if (f.asesor && p.asesor !== f.asesor) return false;
+    if (q && norm([p.nombre, p.celular, p.email, p.propiedad, p.asunto, p.id, p.barrio].join(' ')).indexOf(q) < 0) return false;
+    return true;
+  }
+  function chips(){
+    var c = $('chips-estado'); c.textContent = '';
+    ['Pendientes', 'Todos'].concat(S.estados).forEach(function(n){
+      var cant = S.pedidos.filter(function(p){ return n === 'Todos' ? true : (n === 'Pendientes' ? abierto(p) : p.estado === n); }).length;
+      var b = el('button', {type:'button', class:'chip', 'aria-pressed': S.estado === n ? 'true' : 'false'}, [document.createTextNode(n), el('span', {class:'n', text:String(cant)})]);
+      b.addEventListener('click', function(){ S.estado = n; tarjetas(); chips(); pintar(); });
+      c.appendChild(b);
+    });
+  }
+  function tarjetas(){
+    var cont = $('tiles'); cont.textContent = '';
+    var base = S.pedidos.filter(function(p){ return pasa(p, true); });
+    function una(nombre, valor, lista){
+      var nuevos = lista.filter(function(p){ return p.estado === 'Nuevo'; }).length;
+      var b = el('button', {type:'button', class:'tile' + (lista.length ? '' : ' cero'), 'aria-pressed': S.f.cat === valor ? 'true' : 'false'}, [
+        el('span', {class:'t-n', text:String(lista.length)}), el('span', {class:'t-l', text:nombre}),
+        el('span', {class:'t-s', text: lista.length === 1 ? '1 pedido' : lista.length + ' pedidos'}),
+        nuevos ? el('span', {class:'t-new', text: nuevos + (nuevos === 1 ? ' nuevo' : ' nuevos')}) : null]);
+      b.addEventListener('click', function(){ S.f.cat = (S.f.cat === valor) ? '' : valor; tarjetas(); pintar(); });
+      cont.appendChild(b);
+    }
+    una('Todos', '', base);
+    S.categorias.forEach(function(c){ una(c, c, base.filter(function(p){ return p.categoria === c; })); });
+  }
+  function fechaTxt(f){ var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(f); return m ? m[3] + '/' + m[2] + '/' + m[1] + ' ' + m[4] + ':' + m[5] : f; }
+  function pintar(){
+    var l = S.pedidos.filter(function(p){ return pasa(p, false); });
+    $('count').textContent = l.length + (l.length === 1 ? ' pedido' : ' pedidos');
+    var cont = $('lista'); cont.textContent = '';
+    if (!l.length) { cont.appendChild(el('div', {class:'vacio', text:'No hay pedidos con estos filtros.'})); return; }
+    l.forEach(function(p){ cont.appendChild(tarjeta(p)); });
+  }
+  function nombreAsesor(id){ var a = S.asesores.filter(function(x){ return x.id === id; })[0]; return a ? a.nombre : id; }
+  function claseNoti(t){
+    t = String(t || '');
+    if (/^(Enviado|Enviada)$/.test(t)) return 'bd ok';
+    if (/^Pendiente/.test(t)) return 'bd warn';
+    if (/^Fallido/.test(t)) return 'bd bad';
+    return 'bd';
+  }
+  function slug(e){ return String(e).split(' ')[0]; }
+  function notificaciones(p, msg){
+    var fila = el('div', {class:'noti'});
+    fila.appendChild(document.createTextNode('Aviso al asesor: ')); fila.appendChild(el('span', {class:claseNoti(p.aviso), text:p.aviso || '—'}));
+    fila.appendChild(document.createTextNode('Confirmación al interesado: ')); fila.appendChild(el('span', {class:claseNoti(p.conf), text:p.conf || '—'}));
+    if (p.proximo) fila.appendChild(el('span', {text:'Próximo reintento: ' + fechaTxt(p.proximo)}));
+    if (p.error) fila.appendChild(el('span', {class:'bd bad', text:p.error}));
+    [['aviso', p.aviso], ['confirmacion', p.conf]].forEach(function(x){
+      if (!/^(Fallido|Pendiente)/.test(String(x[1] || '')) || p.prueba) return;
+      var b = el('button', {type:'button', class:'btn alt sm', text:'Reintentar ' + (x[0] === 'aviso' ? 'aviso' : 'confirmación')});
+      b.addEventListener('click', function(){
+        b.disabled = true; msg.textContent = '';
+        run('reenviar', S.token, p.id, x[0]).then(function(r){
+          b.disabled = false;
+          if (!r.ok) { if (r.sesion === false) return sesionVencida(); msg.textContent = r.error || 'No se pudo reintentar.'; return; }
+          msg.textContent = 'Resultado: ' + r.estado + (r.error ? ' · ' + r.error : ''); cargar();
+        }).catch(function(){ b.disabled = false; msg.textContent = 'No se pudo reintentar.'; });
+      });
+      fila.appendChild(b);
+    });
+    return fila;
+  }
+  function tarjeta(p){
+    var c = el('div', {class:'card' + (p.estado === 'Nuevo' ? ' nuevo' : ''), 'data-id':p.id});
+    var r1 = el('div', {class:'row1'}, [el('span', {class:'tag', text:p.categoria}), el('span', {class:'tag est est-' + slug(p.estado), text:p.estado}),
+      S.admin ? el('span', {class:'tag', text:'Para: ' + nombreAsesor(p.asesor)}) : null,
+      p.repetidoDe ? el('span', {class:'tag rep', title:'La misma persona ya había consultado antes', text:'Mismo contacto que ' + p.repetidoDe}) : null,
+      p.prueba ? el('span', {class:'tag pru', text:'Prueba'}) : null, p.historico ? el('span', {class:'tag his', text:'Histórico'}) : null,
+      el('span', {class:'fecha', text:fechaTxt(p.fecha)})]);
+    c.appendChild(r1);
+    c.appendChild(el('div', {class:'nom', text:p.nombre || '(sin nombre)'}));
+    c.appendChild(el('div', {class:'nuevo-aviso', text:'N.º ' + p.id}));
+    if (p.propiedad) c.appendChild(el('div', {class:'prop', text:p.propiedad}));
+    var meta = el('div', {class:'meta'});
+    [p.cliente && 'Cliente: ' + p.cliente, p.operacion && p.operacion, p.barrio && p.barrio, 'Origen: ' + etiquetaOrigen(p.origen)].forEach(function(t){ if (t) meta.appendChild(el('span', {class:'tag cl', text:t})); });
+    c.appendChild(meta);
+    var tel = String(p.celular || '').replace(/[^\d+]/g, '');
+    var acts = el('div', {class:'acts'});
+    if (tel) {
+      var wa = tel.replace(/^\+/, ''); if (/^11\d{8}$/.test(wa)) wa = '549' + wa; else if (/^0?(\d{2,4})15\d{6,8}$/.test(wa)) wa = '549' + wa.replace(/^0/, '').replace(/15/, '');
+      acts.appendChild(el('a', {href:'tel:' + tel, text:'Llamar'})); acts.appendChild(el('a', {class:'wa', href:'https://wa.me/' + wa, target:'_blank', rel:'noopener', text:'WhatsApp'}));
+    }
+    if (p.email) acts.appendChild(el('a', {href:'mailto:' + p.email, text:p.email}));
+    if (acts.childNodes.length) c.appendChild(acts);
+    var msgN = el('span', {class:'prop', 'aria-live':'polite'});
+    c.appendChild(notificaciones(p, msgN)); c.appendChild(msgN);
+    var dl = el('dl'); Object.keys(p.datos).forEach(function(k){ dl.appendChild(el('dt', {text:k})); dl.appendChild(el('dd', {text:p.datos[k]})); });
+    c.appendChild(el('details', {}, [el('summary', {text:'Ver todos los datos'}), dl]));
+    var hl = el('ul', {class:'hist'}), det = el('details', {}, [el('summary', {text:'Historial de acciones'}), hl]), cargado = false;
+    det.addEventListener('toggle', function(){
+      if (!det.open || cargado) return; hl.textContent = ''; hl.appendChild(el('li', {text:'Cargando…'}));
+      run('detalle', S.token, p.id).then(function(r){
+        hl.textContent = '';
+        if (!r.ok) { if (r.sesion === false) return sesionVencida(); hl.appendChild(el('li', {text:r.error || 'No se pudo cargar.'})); return; }
+        cargado = true;
+        if (!r.historial.length) hl.appendChild(el('li', {text:'Sin acciones registradas (pedido del sistema anterior).'}));
+        r.historial.forEach(function(h){ hl.appendChild(el('li', {}, [el('span', {class:'h-f', text:fechaTxt(h.fecha) + ' · ' + h.usuario}), el('span', {text:h.accion}), h.detalle ? el('span', {class:'h-d', text:h.detalle}) : null])); });
+      }).catch(function(){ hl.textContent = ''; hl.appendChild(el('li', {text:'No se pudo cargar el historial.'})); });
+    });
+    c.appendChild(det);
+    var sel = el('select', {id:'e' + p.id, 'aria-label':'Estado'}); S.estados.forEach(function(e){ var o = el('option', {value:e, text:e}); if (e === p.estado) o.selected = true; sel.appendChild(o); });
+    var nota = el('textarea', {placeholder:'Nota (ej: la llamé, queda en confirmar el viernes)', maxlength:'2000'}); nota.value = p.nota;
+    var b = el('button', {type:'button', class:'btn sm', text:'Guardar'}), msg = el('span', {class:'prop', 'aria-live':'polite'});
+    b.addEventListener('click', function(){
+      b.disabled = true; msg.textContent = '';
+      run('actualizar', S.token, p.id, sel.value, nota.value).then(function(r){
+        b.disabled = false;
+        if (!r.ok) { if (r.sesion === false) return sesionVencida(); msg.textContent = r.error || 'No se pudo guardar.'; return; }
+        p.estado = sel.value; p.nota = nota.value; msg.textContent = 'Guardado ✓'; chips(); setTimeout(function(){ tarjetas(); pintar(); }, 700);
+      }).catch(function(){ b.disabled = false; msg.textContent = 'No se pudo guardar.'; });
+    });
+    c.appendChild(el('div', {class:'gest'}, [el('div', {}, [el('label', {text:'Estado'}), sel]), el('div', {}, [el('label', {text:'Nota'}), nota]), el('div', {}, [b])]));
+    c.appendChild(msg);
+    if (S.admin) {
+      var rs = el('select', {'aria-label':'Pasar este pedido a'});
+      S.asesores.forEach(function(a){ var o = el('option', {value:a.id, text:a.nombre}); if (a.id === p.asesor) o.selected = true; rs.appendChild(o); });
+      var rb = el('button', {type:'button', class:'btn alt sm', text:'Pasar'}), rm = el('span', {'aria-live':'polite'});
+      rb.addEventListener('click', function(){
+        if (rs.value === p.asesor) { rm.textContent = 'Ya está con ' + nombreAsesor(p.asesor) + '.'; return; }
+        rb.disabled = true; rm.textContent = '';
+        run('reasignar', S.token, p.id, rs.value).then(function(r){
+          rb.disabled = false;
+          if (!r.ok) { if (r.sesion === false) return sesionVencida(); rm.textContent = r.error || 'No se pudo pasar.'; return; }
+          p.asesor = rs.value; tarjetas(); pintar();
+        }).catch(function(){ rb.disabled = false; rm.textContent = 'No se pudo pasar.'; });
+      });
+      c.appendChild(el('div', {class:'reas'}, [el('span', {text:'Pasar este pedido a:'}), rs, rb, rm]));
+    }
+    return c;
+  }
+
+  function cargarSistema(){
+    var cont = $('sis-cont'); cont.textContent = 'Cargando…'; $('sis-err').textContent = '';
+    run('estadoSistema', S.token).then(function(r){
+      cont.textContent = '';
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); $('sis-err').textContent = r.error || 'Error.'; return; }
+      function caja(t, v, s){ return el('div', {class:'c'}, [el('b', {text:t}), el('span', {text:v}), s ? el('small', {text:s}) : null]); }
+      var g = el('div', {class:'sis'}, [
+        caja('Modo', r.modo === 'produccion' ? 'Producción' : 'Prueba', r.modo === 'produccion' ? 'Los mails salen de verdad' : 'No sale ningún mail real'),
+        caja('Versión', r.version),
+        caja('Cupo de mails hoy', r.cupoMails === null ? '—' : String(r.cupoMails), 'Google limita los envíos diarios'),
+        caja('Pedidos de hoy', String(r.pedidosHoy)),
+        caja('Notificaciones pendientes', String(r.pendientes), 'Se reintentan solas'),
+        caja('Notificaciones fallidas', String(r.fallidos), r.fallidos ? 'Reintentá desde la tarjeta del pedido' : 'Ninguna'),
+        caja('Reintentos automáticos', r.reintentosActivos ? 'Activos' : 'No instalados', r.reintentosActivos ? 'Cada 10 minutos' : 'Ejecutar instalarReintentos()'),
+        caja('Confirmación al interesado', r.confirmacionActiva ? 'Activa' : 'Desactivada', 'Solo si dejó su email'),
+        caja('Mail de Magali', r.magali.mailDesdeElPanel ? 'Desde este panel' : 'Sistema anterior', r.magali.mailDesdeElPanel ? 'Transición terminada' : 'Transición pendiente de verificar')]);
+      cont.appendChild(g);
+      if (r.ultimosErrores.length) {
+        var ul = el('ul', {class:'hist'}); r.ultimosErrores.forEach(function(x){ ul.appendChild(el('li', {}, [el('span', {class:'h-f', text:x.id}), el('span', {text:x.error || 'sin detalle'})])); });
+        cont.appendChild(el('h3', {text:'Últimos errores de envío'})); cont.appendChild(ul);
+      }
+    }).catch(function(){ cont.textContent = ''; $('sis-err').textContent = 'No se pudo cargar.'; });
+  }
+  function msgEn(id, ok, txt){ var e = $(id); e.className = ok ? 'err ok' : 'err'; e.textContent = txt; }
+  function cargarCuenta(){
+    $('c-datos').textContent = 'Cargando…'; $('admin-usr').hidden = true;
+    run('cuenta', S.token).then(function(r){
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); $('c-datos').textContent = r.error || 'Error.'; return; }
+      S.mail = r.mail || '';
+      $('c-datos').textContent = r.nombre + ' · usuario: ' + r.usuario + ' · ' + (r.admin ? 'Administrador' : 'Asesor');
+      $('m-mail').value = S.mail;
+      $('admin-usr').hidden = !r.admin;
+      if (r.admin) usuarios(r.usuarios || []);
+    }).catch(function(){ $('c-datos').textContent = 'No se pudo cargar. Volvé a entrar a Mi cuenta.'; });
+  }
+  $('b-mail').addEventListener('click', function(){
+    var b = $('b-mail'); msgEn('e-mail', false, ''); b.disabled = true;
+    run('guardarMail', S.token, S.usuario, $('m-mail').value, $('m-clave').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); msgEn('e-mail', false, r.error || 'No se pudo guardar.'); return; }
+      S.mail = r.mail; $('m-mail').value = r.mail; $('m-clave').value = ''; msgEn('e-mail', true, 'Mail guardado ✓');
+    }).catch(function(){ b.disabled = false; msgEn('e-mail', false, 'No se pudo conectar.'); });
+  });
+  $('b-clave').addEventListener('click', function(){
+    msgEn('e-cuenta', false, '');
+    if ($('k2').value.length < 8) { msgEn('e-cuenta', false, 'La clave nueva debe tener al menos 8 caracteres.'); return; }
+    if ($('k2').value !== $('k3').value) { msgEn('e-cuenta', false, 'Las dos claves nuevas no coinciden.'); return; }
+    var b = $('b-clave'); b.disabled = true;
+    run('cambiarClave', S.token, $('k1').value, $('k2').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { if (r.sesion === false) return sesionVencida(); msgEn('e-cuenta', false, r.error || 'No se pudo cambiar.'); return; }
+      msgEn('e-cuenta', true, 'Clave cambiada ✓'); ['k1','k2','k3'].forEach(function(i){ $(i).value = ''; });
+    }).catch(function(){ b.disabled = false; msgEn('e-cuenta', false, 'No se pudo conectar.'); });
+  });
+
+  function usuarios(lista){
+    var l = $('usr-lista'); l.textContent = '';
+    lista.forEach(function(a){
+      var yo = a.id === S.usuario, out = el('span', {class:'prop', 'aria-live':'polite'});
+      var cab = el('div', {class:'l1'}, [el('b', {text:a.nombre}), el('span', {class:'prop', text:'usuario: ' + a.id}), el('span', {class:'rol' + (a.admin ? ' adm' : ''), text:a.admin ? 'Administrador' : 'Asesor'})]);
+      var fila;
+      if (yo) {
+        fila = el('div', {class:'l2'}, [el('span', {class:'prop', text:'Tu mail y tu clave se cambian en los cuadros de arriba.'})]);
+      } else {
+        var inp = el('input', {type:'email', value:a.mail || '', placeholder:'mail@dominio.com', autocapitalize:'none', spellcheck:'false', 'aria-label':'Mail de ' + a.nombre});
+        var bm = el('button', {type:'button', class:'btn alt sm', text:'Guardar mail'});
+        bm.addEventListener('click', function(){
+          bm.disabled = true; out.textContent = '';
+          run('guardarMail', S.token, a.id, inp.value, '').then(function(r){
+            bm.disabled = false;
+            if (!r.ok) { if (r.sesion === false) return sesionVencida(); out.textContent = r.error || 'No se pudo guardar.'; return; }
+            inp.value = r.mail; out.textContent = 'Mail guardado ✓';
+          }).catch(function(){ bm.disabled = false; out.textContent = 'No se pudo guardar.'; });
+        });
+        var bv = el('button', {type:'button', class:'btn alt sm', text:'Clave nueva (verla)'});
+        bv.addEventListener('click', function(){
+          if (!confirm('¿Generar una clave nueva para ' + a.nombre + '? La anterior deja de funcionar.')) return;
+          run('reiniciarClave', S.token, a.id, false).then(function(r){
+            if (!r.ok) { out.textContent = r.error || 'Error.'; return; }
+            out.textContent = ''; out.appendChild(document.createTextNode('Clave nueva de ' + a.nombre + ': ')); out.appendChild(el('span', {class:'clave', text:r.clave}));
+          });
+        });
+        var bq = el('button', {type:'button', class:'btn alt sm', text:'Clave nueva por mail'});
+        bq.addEventListener('click', function(){
+          if (!confirm('¿Mandar una clave nueva al mail de ' + a.nombre + '? La anterior deja de funcionar.')) return;
+          bq.disabled = true;
+          run('reiniciarClave', S.token, a.id, true).then(function(r){
+            bq.disabled = false;
+            out.textContent = r.ok ? 'Clave nueva enviada a ' + r.mail + ' ✓' : (r.error || 'Error.');
+          }).catch(function(){ bq.disabled = false; out.textContent = 'No se pudo enviar.'; });
+        });
+        fila = el('div', {class:'l2'}, [inp, bm, bv, bq]);
+      }
+      l.appendChild(el('div', {class:'usr2'}, [cab, fila, el('div', {style:'margin-top:6px'}, [out])]));
+    });
+  }
+
+  // ---- Olvidé mi clave
+  var usuOlv = '';
+  $('b-olvido').addEventListener('click', function(){ $('e-olv1').textContent = ''; $('e-olv2').textContent = ''; $('f-olv1').hidden = false; $('f-olv2').hidden = true; $('o-u').value = $('u').value; vista('olvido'); });
+  $('b-olv-volver').addEventListener('click', function(){ vista('login'); });
+  $('f-olv1').addEventListener('submit', function(ev){
+    ev.preventDefault(); var e = $('e-olv1'); e.className = 'err'; e.textContent = '';
+    if (!$('o-u').value.trim()) { e.textContent = 'Escribí tu usuario.'; return; }
+    var b = $('b-olv1'); b.disabled = true; b.textContent = 'Mandando…';
+    run('pedirCodigoClave', $('o-u').value).then(function(r){
+      b.disabled = false; b.textContent = 'Mandar código';
+      if (!r.ok) { e.textContent = r.error || 'No se pudo mandar el código.'; return; }
+      usuOlv = $('o-u').value; $('f-olv1').hidden = true; $('f-olv2').hidden = false;
+      var e2 = $('e-olv2'); e2.className = 'err ok'; e2.textContent = r.mensaje; $('o-c').focus();
+    }).catch(function(){ b.disabled = false; b.textContent = 'Mandar código'; e.textContent = 'No se pudo conectar. Probá de nuevo.'; });
+  });
+  $('f-olv2').addEventListener('submit', function(ev){
+    ev.preventDefault(); var e = $('e-olv2'); e.className = 'err'; e.textContent = '';
+    if ($('o-k1').value.length < 8) { e.textContent = 'La clave nueva debe tener al menos 8 caracteres.'; return; }
+    if ($('o-k1').value !== $('o-k2').value) { e.textContent = 'Las dos claves nuevas no coinciden.'; return; }
+    var b = $('b-olv2'); b.disabled = true;
+    run('confirmarCodigoClave', usuOlv, $('o-c').value, $('o-k1').value).then(function(r){
+      b.disabled = false;
+      if (!r.ok) { e.textContent = r.error || 'No se pudo cambiar la clave.'; return; }
+      ['o-c','o-k1','o-k2'].forEach(function(i){ $(i).value = ''; });
+      $('u').value = usuOlv; $('c').value = ''; vista('login');
+      var el2 = $('e-login'); el2.className = 'err ok'; el2.textContent = 'Clave cambiada ✓ Ya podés entrar con la nueva.';
+    }).catch(function(){ b.disabled = false; e.textContent = 'No se pudo conectar. Probá de nuevo.'; });
+  });
+})();
+</script>
+</body>
+</html>

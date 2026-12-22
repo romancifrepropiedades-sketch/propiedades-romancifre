@@ -1,0 +1,126 @@
+{
+ "correctas": 30,
+ "fallas": 0,
+ "detalle": [
+  {
+   "n": "carga la pantalla de ingreso",
+   "ok": true
+  },
+  {
+   "n": "clave incorrecta muestra error",
+   "ok": true
+  },
+  {
+   "n": "banner de modo prueba visible",
+   "ok": true
+  },
+  {
+   "n": "hay 9 tarjetas: Todos + 8 categorías",
+   "ok": true
+  },
+  {
+   "n": "el administrador ve todos los pedidos abiertos (12 de 13; 1 cerrado)",
+   "ok": true
+  },
+  {
+   "n": "filtrar por categoría Visita",
+   "ok": true
+  },
+  {
+   "n": "volver a Todos",
+   "ok": true
+  },
+  {
+   "n": "filtrar por cliente Propietario",
+   "ok": true
+  },
+  {
+   "n": "filtrar por barrio Colegiales",
+   "ok": true
+  },
+  {
+   "n": "filtrar por operación Venta",
+   "ok": true
+  },
+  {
+   "n": "filtrar por origen Contacto",
+   "ok": true
+  },
+  {
+   "n": "filtrar por asesor Yesica",
+   "ok": true
+  },
+  {
+   "n": "buscar por número de pedido",
+   "ok": true
+  },
+  {
+   "n": "buscar por nombre sin tildes",
+   "ok": true
+  },
+  {
+   "n": "estado Todos incluye cerrados (13)",
+   "ok": true
+  },
+  {
+   "n": "se marca \"mismo contacto que…\" (misma persona, otra propiedad)",
+   "ok": true
+  },
+  {
+   "n": "badge de notificación fallida y botón de reintento",
+   "ok": true
+  },
+  {
+   "n": "pedidos de prueba marcados",
+   "ok": true
+  },
+  {
+   "n": "historial muestra recepción, avisos y cambio de estado",
+   "ok": true
+  },
+  {
+   "n": "guardar estado y nota desde el panel",
+   "ok": true
+  },
+  {
+   "n": "reintento manual desde la tarjeta",
+   "ok": true
+  },
+  {
+   "n": "vista Estado del sistema",
+   "ok": true
+  },
+  {
+   "n": "Mi cuenta y equipo siguen funcionando",
+   "ok": true
+  },
+  {
+   "n": "sin errores de JavaScript (admin escritorio)",
+   "ok": true
+  },
+  {
+   "n": "el asesor ve solo lo suyo",
+   "ok": true
+  },
+  {
+   "n": "el asesor no ve filtro de asesor ni Sistema",
+   "ok": true
+  },
+  {
+   "n": "sin errores de JavaScript (asesor)",
+   "ok": true
+  },
+  {
+   "n": "celular: sin desplazamiento horizontal",
+   "ok": true
+  },
+  {
+   "n": "celular: sistema sin desplazamiento horizontal",
+   "ok": true
+  },
+  {
+   "n": "sin errores de JavaScript (celular)",
+   "ok": true
+  }
+ ]
+}
