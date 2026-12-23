@@ -1,0 +1,233 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+#rc-pp{--violet:#732F84; --deep:#3F1650; --ink:#1E1128; --muted:#645C70; --line:#E7DFEC; --tint:#F5F0F8; --wa:#12803F; font-family:'Plus Jakarta Sans','Helvetica Neue',Arial,sans-serif; color:var(--ink); line-height:1.55; background:#fff; width:100%}
+#rc-pp *{box-sizing:border-box}
+#rc-pp a{color:var(--violet)}
+#rc-pp button,#rc-pp input,#rc-pp select,#rc-pp textarea{text-transform:none; letter-spacing:normal; font-family:inherit; font-size:1rem}
+#rc-pp h1,#rc-pp h2,#rc-pp h3,#rc-pp p,#rc-pp ul,#rc-pp ol{letter-spacing:normal; text-transform:none}
+#rc-pp ul,#rc-pp ol{list-style:none; margin:0; padding:0}
+#rc-pp section[id]{scroll-margin-top:90px}
+#rc-pp .ra-c{max-width:1100px; margin:0 auto; padding:0 20px}
+#rc-pp .ra-btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:11px 24px; border-radius:999px; font:inherit; font-weight:700; text-decoration:none; border:2px solid transparent; cursor:pointer; line-height:1.2; text-align:center}
+#rc-pp .ra-btn:focus-visible,#rc-pp summary:focus-visible,#rc-pp input:focus-visible,#rc-pp select:focus-visible,#rc-pp textarea:focus-visible{outline:3px solid var(--ink); outline-offset:2px}
+#rc-pp a.ra-btn.ra-prim{background:#fff; color:var(--deep)}
+#rc-pp a.ra-btn.ra-prim:hover{background:#F1E6F6}
+#rc-pp a.ra-btn.ra-wa,#rc-pp button.ra-btn.ra-wa{background:var(--wa); color:#fff}
+#rc-pp a.ra-btn.ra-wa:hover{background:#0E6A34}
+#rc-pp a.ra-btn.ra-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.65)}
+#rc-pp a.ra-btn.ra-ghost:hover{background:rgba(255,255,255,.12)}
+#rc-pp button.ra-btn.ra-violet,#rc-pp a.ra-btn.ra-violet{background:var(--violet); color:#fff}
+#rc-pp button.ra-btn.ra-violet:hover{background:var(--deep)}
+#rc-pp a.ra-btn.ra-white{background:#fff; color:var(--deep)}
+#rc-pp .ra-ico{width:28px; height:28px; flex:none}
+/* Hero */
+#rc-pp .ra-hero{position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,#5B2370 55%,var(--violet) 100%); color:#fff; padding:64px 0 60px}
+#rc-pp .ra-hero::before{content:''; position:absolute; right:-120px; top:-140px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+#rc-pp .ra-hero .ra-c{position:relative; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:36px; align-items:center}
+#rc-pp .ra-eyebrow{margin:0 0 10px; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#E4CBEC}
+#rc-pp .ra-hero h1{margin:0 0 16px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5.4vw,3.2rem); line-height:1.08; letter-spacing:-.02em}
+#rc-pp .ra-lead{margin:0 0 26px; max-width:600px; color:#F1E6F6; font-size:1.08rem}
+#rc-pp .ra-acts{display:flex; gap:12px; flex-wrap:wrap}
+#rc-pp .ra-trust{margin-top:26px; display:flex; flex-wrap:wrap; gap:8px 22px; color:#E4CBEC; font-size:.9rem; font-weight:600}
+#rc-pp .ra-trust span::before{content:'✓'; margin-right:7px; color:#fff; font-weight:800}
+#rc-pp .ra-ficha{background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.28); border-radius:24px; padding:26px; backdrop-filter:blur(2px)}
+#rc-pp .ra-ficha h2{margin:0 0 14px; font-family:inherit; font-size:1.1rem; font-weight:800; color:#fff}
+#rc-pp .ra-ficha li{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(255,255,255,.18); color:#F6EEFA; font-size:.96rem}
+#rc-pp .ra-ficha li:first-child{border-top:0}
+#rc-pp .ra-ficha li::before{content:'✓'; flex:none; width:22px; height:22px; border-radius:50%; background:#fff; color:var(--violet); font-weight:800; font-size:.8rem; display:inline-flex; align-items:center; justify-content:center; margin-top:1px}
+/* Secciones */
+#rc-pp .ra-sec{padding:64px 0}
+#rc-pp .ra-tint{background:var(--tint)}
+#rc-pp .ra-head{max-width:700px; margin:0 0 32px}
+#rc-pp .ra-head .ra-eyebrow{color:var(--violet)}
+#rc-pp .ra-head h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; color:var(--deep); letter-spacing:-.015em}
+#rc-pp .ra-head p{margin:0; color:var(--muted); font-size:1.02rem}
+#rc-pp .ra-grid3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-card{background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px}
+#rc-pp .ra-card .ra-ico{color:var(--violet); background:var(--tint); width:52px; height:52px; padding:13px; border-radius:16px; margin-bottom:14px}
+#rc-pp .ra-card h3,#rc-pp .ra-sv h3,#rc-pp .ra-zona h3{margin:0 0 6px; font-family:inherit; font-size:1.08rem; font-weight:800; color:var(--ink); line-height:1.25}
+#rc-pp .ra-card p,#rc-pp .ra-sv p,#rc-pp .ra-zona p{margin:0; color:var(--muted); font-size:.96rem}
+#rc-pp .ra-serv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-sv{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 22px; display:flex; flex-direction:column}
+#rc-pp .ra-sv .ra-ico{color:var(--violet); margin-bottom:12px}
+#rc-pp .ra-n{position:absolute; right:20px; top:18px; font-weight:800; font-size:1.5rem; color:#E7DFEC; letter-spacing:-.02em}
+#rc-pp .ra-sv-cta{background:linear-gradient(135deg,var(--deep),var(--violet)); border:0; justify-content:center; align-items:flex-start}
+#rc-pp .ra-sv-cta h3{color:#fff; font-size:1.25rem}
+#rc-pp .ra-sv-cta p{color:#F1E6F6; margin-bottom:18px}
+#rc-pp .ra-pasos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; counter-reset:p}
+#rc-pp .ra-pasos li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-pp .ra-pn{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:50%; background:var(--violet); color:#fff; font-weight:800; margin-bottom:12px}
+#rc-pp .ra-pasos h3{margin:0 0 4px; font-family:inherit; font-size:1.05rem; font-weight:800}
+#rc-pp .ra-pasos p{margin:0; color:var(--muted); font-size:.95rem}
+#rc-pp .ra-zonas{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-zona{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-pp .ra-zona .ra-ico{color:var(--violet); margin-bottom:10px}
+#rc-pp .ra-zona h3{font-size:1rem}
+#rc-pp .ra-links{margin-top:22px; display:flex; flex-wrap:wrap; gap:10px}
+#rc-pp .ra-links a{display:inline-flex; align-items:center; min-height:44px; padding:8px 18px; border-radius:999px; border:2px solid var(--violet); background:#fff; font-weight:700; text-decoration:none}
+/* FAQ */
+#rc-pp .ra-faq{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:start}
+#rc-pp .ra-qa{background:#fff; border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden}
+#rc-pp .ra-qa[open]{border-color:#D7C3E0; box-shadow:0 10px 24px rgba(115,47,132,.08)}
+#rc-pp .ra-qa summary{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 20px; font-weight:700; cursor:pointer; list-style:none}
+#rc-pp .ra-qa summary::-webkit-details-marker{display:none}
+#rc-pp .ra-qa summary::after{content:'+'; flex:none; font-size:1.5rem; font-weight:500; line-height:1; color:var(--violet)}
+#rc-pp .ra-qa[open] summary::after{content:'–'}
+#rc-pp .ra-qa-r{padding:0 20px 18px; color:#3A3144}
+#rc-pp .ra-qa-r p{margin:0}
+/* Contacto */
+#rc-pp .ra-contact{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0}
+#rc-pp .ra-contact .ra-c{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:start}
+#rc-pp .ra-contact h2{margin:0 0 12px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(1.55rem,3.8vw,2.2rem); line-height:1.15; letter-spacing:-.015em}
+#rc-pp .ra-contact .ra-side p{margin:0 0 20px; color:#F1E6F6; font-size:1.03rem}
+#rc-pp .ra-contact .ra-side ul{margin:0 0 24px}
+#rc-pp .ra-contact .ra-side li{display:flex; gap:10px; padding:5px 0; color:#F6EEFA}
+#rc-pp .ra-contact .ra-side li::before{content:'✓'; font-weight:800}
+#rc-pp .ra-form{background:#fff; color:var(--ink); border-radius:24px; padding:28px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-pp .ra-form h3{margin:0 0 4px; font-family:inherit; font-size:1.25rem; font-weight:800; color:var(--deep)}
+#rc-pp .ra-form .ra-sub{margin:0 0 18px; color:var(--muted); font-size:.95rem}
+#rc-pp .ra-row{display:grid; grid-template-columns:1fr 1fr; gap:0 14px}
+#rc-pp .ra-f{margin-bottom:14px}
+#rc-pp .ra-f label{display:block; margin-bottom:5px; font-weight:700; font-size:.92rem}
+#rc-pp .ra-f label small{font-weight:500; color:var(--muted)}
+#rc-pp .ra-f input[type=text],#rc-pp .ra-f input[type=tel],#rc-pp .ra-f input[type=email],#rc-pp .ra-f select,#rc-pp .ra-f textarea{width:100%; min-height:48px; padding:11px 14px; border:1.5px solid #D5CBDC; border-radius:14px; background:#fff; color:var(--ink)}
+#rc-pp .ra-f textarea{min-height:92px; resize:vertical}
+#rc-pp .ra-f input:focus,#rc-pp .ra-f select:focus,#rc-pp .ra-f textarea:focus{border-color:var(--violet)}
+#rc-pp .ra-chk{display:flex; gap:10px; align-items:flex-start; margin:4px 0 16px; font-size:.9rem; color:#3A3144}
+#rc-pp .ra-chk input{width:20px; height:20px; margin-top:2px; flex:none; accent-color:var(--violet)}
+#rc-pp .ra-hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+#rc-pp .ra-err{margin:0 0 12px; padding:10px 14px; border-radius:12px; background:#FDECEC; color:#8A1C1C; font-weight:600; font-size:.92rem}
+#rc-pp .ra-ok{padding:6px 0}
+#rc-pp .ra-ok h3{margin:0 0 8px}
+#rc-pp .ra-ok p{margin:0 0 14px; color:#3A3144}
+#rc-pp .ra-form .ra-btn{width:100%}
+#rc-pp .ra-form .ra-o{display:block; text-align:center; margin-top:12px; color:var(--muted); font-size:.9rem}
+#rc-pp [hidden]{display:none !important}
+@media (max-width:980px){
+  #rc-pp .ra-serv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-pp .ra-pasos,#rc-pp .ra-zonas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #rc-pp .ra-grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  #rc-pp .ra-hero .ra-c,#rc-pp .ra-contact .ra-c{grid-template-columns:1fr}
+  #rc-pp .ra-hero{padding:44px 0 44px}
+  #rc-pp .ra-sec,#rc-pp .ra-contact{padding:44px 0}
+  #rc-pp .ra-faq{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rc-pp .ra-serv,#rc-pp .ra-pasos,#rc-pp .ra-zonas,#rc-pp .ra-grid3,#rc-pp .ra-row{grid-template-columns:1fr}
+  #rc-pp .ra-acts .ra-btn{width:100%}
+  #rc-pp .ra-form{padding:22px 18px}
+}
+
+#rc-pp .ra-banda{background:#fff; border:1px solid var(--line); border-radius:26px; padding:30px; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:28px; align-items:start}
+#rc-pp .ra-banda h2{margin:0 0 10px; font-family:inherit; font-weight:800; font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.18; color:var(--deep); letter-spacing:-.015em}
+#rc-pp .ra-banda>div>p{margin:0 0 18px; color:var(--muted)}
+#rc-pp .ra-chips{display:flex; flex-wrap:wrap; gap:8px}
+#rc-pp .ra-chips span{padding:7px 14px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.88rem}
+#rc-pp .ra-mini{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+#rc-pp .ra-mini li{background:var(--tint); border-radius:18px; padding:16px 18px}
+#rc-pp .ra-mini b{display:block; margin-bottom:4px; color:var(--deep); font-size:.98rem}
+#rc-pp .ra-mini span{color:#4A4155; font-size:.92rem}
+#rc-pp .ra-grid4{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-grid2{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-grid3x{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-nota{margin:20px 0 0; padding:16px 20px; border-left:4px solid var(--violet); background:#fff; border-radius:0 16px 16px 0; color:#3A3144}
+#rc-pp .ra-pasos6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+#rc-pp .ra-pasos6 li,#rc-pp .ra-pasos5 li{background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px}
+#rc-pp .ra-pasos5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+#rc-pp .ra-pasos6 h3,#rc-pp .ra-pasos5 h3{margin:0 0 4px; font-family:inherit; font-size:1.02rem; font-weight:800}
+#rc-pp .ra-pasos6 p,#rc-pp .ra-pasos5 p{margin:0; color:var(--muted); font-size:.93rem}
+#rc-pp .ra-link{display:block; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; text-decoration:none; color:var(--ink); height:100%}
+#rc-pp .ra-link:hover{border-color:var(--violet); box-shadow:0 10px 24px rgba(115,47,132,.1)}
+#rc-pp .ra-link b{display:block; color:var(--violet); font-size:1.02rem; margin-bottom:4px}
+#rc-pp .ra-link span{color:var(--muted); font-size:.92rem}
+#rc-pp .ra-ifcard{background:#fff; border-radius:26px; padding:8px; box-shadow:0 24px 50px rgba(30,17,40,.28)}
+#rc-pp .ra-ifcard iframe{width:100%; border:0; display:block; height:1500px; background:transparent; border-radius:20px}
+#rc-pp .ra-contact .ra-c{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+@media (max-width:1100px){#rc-pp .ra-pasos5{grid-template-columns:repeat(3,minmax(0,1fr))}#rc-pp .ra-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){#rc-pp .ra-banda{grid-template-columns:1fr; padding:22px}#rc-pp .ra-contact .ra-c{grid-template-columns:1fr}#rc-pp .ra-grid3x,#rc-pp .ra-pasos6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){#rc-pp .ra-mini,#rc-pp .ra-grid4,#rc-pp .ra-grid2,#rc-pp .ra-grid3x,#rc-pp .ra-pasos6,#rc-pp .ra-pasos5{grid-template-columns:1fr}}
+
+#rc-pp{width:100vw; position:relative; left:50%; margin-left:-50vw}
+html{overflow-x:clip}
+#rc-pp .pp-hero{background:linear-gradient(135deg,var(--deep) 0%,#5B2370 60%,var(--violet) 100%); color:#fff; padding:64px 0 52px}
+#rc-pp .pp-hero .ra-c{display:block}
+#rc-pp .pp-hero h1{margin:0 0 14px; font-family:inherit; font-weight:800; color:#fff; font-size:clamp(2rem,5vw,3rem); line-height:1.08; letter-spacing:-.02em}
+#rc-pp .pp-hero p.pp-lead{max-width:780px; margin:0; color:#F1E6F6; font-size:1.06rem}
+#rc-pp .pp-upd{display:inline-block; margin:0 0 16px; padding:6px 14px; border-radius:999px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); color:#F6EEFA; font-size:.82rem; font-weight:700}
+#rc-pp .pp-toc{background:#fff; border-bottom:1px solid var(--line)}
+#rc-pp .pp-toc .ra-c{display:flex; flex-wrap:wrap; gap:8px; padding-top:14px; padding-bottom:14px}
+#rc-pp .pp-toc a{padding:6px 12px; border-radius:999px; background:var(--tint); color:var(--deep); font-weight:700; font-size:.82rem; text-decoration:none}
+#rc-pp .pp-toc a:hover{background:var(--violet); color:#fff}
+#rc-pp .pp-body{padding:48px 0 64px}
+#rc-pp .pp-body .ra-c{display:block; max-width:900px}
+#rc-pp .pp-sec{margin:0 0 40px; scroll-margin-top:90px}
+#rc-pp .pp-sec h2{margin:0 0 14px; font-family:inherit; font-weight:800; color:var(--deep); font-size:clamp(1.3rem,3vw,1.7rem); line-height:1.2}
+#rc-pp .pp-sec p{margin:0 0 14px; color:#3A3144; font-size:1.02rem}
+#rc-pp .pp-sec a{color:var(--violet); font-weight:600}
+#rc-pp .pp-sec code{background:var(--tint); border-radius:6px; padding:1px 6px; font-size:.9em; word-break:break-word}
+#rc-pp .pp-list{margin:0 0 14px; padding:0; list-style:none}
+#rc-pp .pp-list li{position:relative; padding:8px 0 8px 26px; color:#3A3144; font-size:1.02rem; border-top:1px solid var(--line)}
+#rc-pp .pp-list li:first-child{border-top:0}
+#rc-pp .pp-list li::before{content:''; position:absolute; left:6px; top:18px; width:8px; height:8px; border-radius:50%; background:var(--violet)}
+#rc-pp .pp-note{padding:16px 20px; border-left:4px solid var(--violet); background:var(--tint); border-radius:0 16px 16px 0; font-size:.96rem!important}
+#rc-pp .pp-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0}
+#rc-pp .pp-card{background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px}
+#rc-pp .pp-card h3{margin:0 0 12px; font-family:inherit; font-size:1.05rem; font-weight:800; color:var(--deep); line-height:1.25}
+#rc-pp .pp-card dt{margin-top:10px; font-size:.74rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--violet)}
+#rc-pp .pp-card dd{margin:2px 0 0; color:#4A4155; font-size:.94rem}
+#rc-pp .pp-prov{margin:0 0 16px}
+#rc-pp .pp-prov>div{padding:14px 0; border-top:1px solid var(--line)}
+#rc-pp .pp-prov>div:first-child{border-top:0}
+#rc-pp .pp-prov dt{font-weight:800; color:var(--deep)}
+#rc-pp .pp-prov dd{margin:3px 0 0; color:#4A4155; font-size:.97rem}
+#rc-pp .pp-todo{background:#FFF1B8; color:#5C4300; padding:1px 6px; border-radius:6px; font-weight:700}
+#rc-pp .pp-src{margin-top:8px; padding-top:20px; border-top:1px solid var(--line); font-size:.88rem; color:var(--muted)}
+#rc-pp .pp-src ul{margin:8px 0 0; padding-left:18px}
+#rc-pp .pp-src a{color:var(--violet); font-weight:600}
+@media (max-width:820px){#rc-pp .pp-cards{grid-template-columns:1fr}#rc-pp .pp-hero{padding:48px 0 40px}}
+</style>
+<div id="rc-pp">
+<header class="pp-hero"><div class="ra-c">
+  <p class="pp-upd">Sistema de gestión · uso interno</p>
+  <h1>Sistema de gestión de ROMÁN CIFRE Propiedades</h1>
+  <p class="pp-lead">Es la herramienta interna con la que nuestro equipo recibe, ordena y responde los pedidos que llegan desde romancifre.com.ar, y coordina visitas y tasaciones en su agenda de Google Calendar.</p>
+</div></header>
+<nav class="pp-toc" aria-label="Contenido de la página"><div class="ra-c"><a href="#que-es">Qué es y quién lo usa</a><a href="#que-hace">Qué hace</a><a href="#google">Cómo usa Google</a><a href="#no-hace">Lo que no hace</a><a href="#seguridad">Seguridad y control</a><a href="#privacidad">Privacidad</a><a href="#contacto">Contacto</a></div></nav>
+<div class="pp-body"><div class="ra-c">
+<section class="pp-sec" id="que-es" aria-labelledby="h-que-es"><h2 id="h-que-es">Qué es y quién lo usa</h2>
+<p>El sistema de gestión es una aplicación web <strong>de uso interno</strong>, desarrollada y operada por <strong>ROMÁN CIFRE Propiedades</strong> (corredor inmobiliario Ariel Luis Cifre, Matrícula CUCICBA 5634 / CSI 5957) para su propia operación inmobiliaria en Belgrano y Colegiales, Ciudad Autónoma de Buenos Aires.</p>
+<p>Lo usa únicamente el personal autorizado de la inmobiliaria, con usuario y contraseña propios. <strong>No es una aplicación para el público</strong>: quienes nos consultan desde la web no necesitan crear una cuenta ni iniciar sesión, y el sistema no les pide acceso a su cuenta de Google. Su dirección es <code>gestion.romancifre.com.ar</code>, de acceso restringido.</p>
+</section>
+<section class="pp-sec" id="que-hace" aria-labelledby="h-que-hace"><h2 id="h-que-hace">Qué hace</h2>
+<div class="pp-cards">
+<article class="pp-card"><h3>Recibe los pedidos de la web</h3><dl><dt>Desde dónde</dt><dd>Formularios de tasación, de pedido de visita, de administración de alquileres y de contacto, y el asistente Nina.</dd></dl></article>
+<article class="pp-card"><h3>Los ordena y los asigna</h3><dl><dt>Cómo</dt><dd>Cada pedido queda registrado, se asigna al asesor que corresponde y conserva su historial de seguimiento.</dd></dl></article>
+<article class="pp-card"><h3>Coordina visitas y tasaciones</h3><dl><dt>Con Google Calendar</dt><dd>Crea el evento en el calendario del asesor y ofrece a quien consulta solo horarios libres.</dd></dl></article>
+<article class="pp-card"><h3>Avisa al equipo</h3><dl><dt>Con Gmail</dt><dd>Envía, desde la casilla de la inmobiliaria, un correo al asesor cuando entra un pedido nuevo.</dd></dl></article>
+</div></section>
+<section class="pp-sec" id="google" aria-labelledby="h-google"><h2 id="h-google">Cómo usa Google (Gmail y Google Calendar)</h2>
+<p>Un administrador del sistema lo conecta, una sola vez y con su autorización, a <strong>una cuenta de Google de la propia inmobiliaria</strong> mediante el inicio de sesión de Google (OAuth). Solo pide estos permisos y para esto:</p>
+<dl class="pp-prov">
+<div><dt>Enviar correos — <code>https://www.googleapis.com/auth/gmail.send</code></dt><dd>Enviar el aviso de pedido nuevo al asesor desde la casilla de la inmobiliaria. No permite leer, buscar ni borrar mensajes.</dd></div>
+<div><dt>Eventos de calendario — <code>https://www.googleapis.com/auth/calendar.events</code></dt><dd>Crear, actualizar y cancelar la visita o la tasación en el calendario del asesor, y leer el horario, el estado y el lugar de los eventos para saber qué franjas están ocupadas.</dd></div>
+<div><dt>Lista de calendarios — <code>https://www.googleapis.com/auth/calendar.calendarlist.readonly</code></dt><dd>Mostrar a quien administra los calendarios de la cuenta para elegir cuál usa cada asesor.</dd></div>
+<div><dt>Identidad — <code>openid</code>, <code>email</code></dt><dd>Saber con qué cuenta de Google quedó conectado el sistema.</dd></div>
+</dl>
+<p class="pp-note"><strong>Uso limitado de datos de Google.</strong> El uso y la transferencia a cualquier otra aplicación de la información que recibimos de las API de Google se ajustarán a la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de datos de usuario de los servicios de las API de Google</a>, incluidos los requisitos de Uso limitado.<br><span lang="en"><em>ROMÁN CIFRE Propiedades's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scopes" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</em></span></p>
+</section>
+<section class="pp-sec" id="no-hace" aria-labelledby="h-no-hace"><h2 id="h-no-hace">Lo que no hace</h2>
+<ul class="pp-list"><li>No lee los mensajes de la casilla: solo envía los avisos de pedidos.</li><li>No usa datos de Google para publicidad ni los vende o cede a terceros.</li><li>No usa datos de Google para entrenar modelos de inteligencia artificial.</li><li>No pide acceso a la cuenta de Google de las personas que nos consultan.</li><li>No usa los datos para ninguna finalidad distinta de coordinar los pedidos recibidos.</li></ul>
+</section>
+<section class="pp-sec" id="seguridad" aria-labelledby="h-seguridad"><h2 id="h-seguridad">Seguridad y control</h2>
+<ul class="pp-list"><li>El sistema funciona en la infraestructura de Cloudflare y accede a él solo el personal autorizado, con permisos según su función.</li><li>El permiso que da Google para usar la cuenta se guarda cifrado.</li><li>Quien administra el sistema puede desconectar la cuenta de Google en cualquier momento desde su Configuración, lo que borra el permiso guardado. También se puede revocar desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li><li>Los eventos ya creados siguen en el calendario de la inmobiliaria hasta que el equipo los elimine.</li></ul>
+</section>
+<section class="pp-sec" id="privacidad" aria-labelledby="h-privacidad"><h2 id="h-privacidad">Privacidad</h2>
+<p>Cómo tratamos los datos de las personas que nos consultan y de las cuentas de Google conectadas, cuánto tiempo los conservamos y cómo ejercer tus derechos está en nuestra <a href="https://romancifre.com.ar/politica-de-privacidad/"><strong>Política de privacidad</strong></a>, en particular en su sección 6.</p>
+</section>
+<section class="pp-sec" id="contacto" aria-labelledby="h-contacto"><h2 id="h-contacto">Contacto</h2>
+<p>Para consultas sobre el sistema o sobre tus datos: <a href="mailto:ariel@romancifre.com.ar">ariel@romancifre.com.ar</a> o <a href="mailto:contacto@romancifre.com.ar">contacto@romancifre.com.ar</a>. Sucursal Belgrano: Av. Olazábal 2690. Sucursal Colegiales: Ciudad de la Paz 1384. Ciudad Autónoma de Buenos Aires.</p>
+</section>
+</div></div>
+</div>
