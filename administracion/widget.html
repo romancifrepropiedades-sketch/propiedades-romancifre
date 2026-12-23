@@ -9,7 +9,7 @@
    5. Si hay una casilla configurada (MAIL), manda además una copia por correo.
    6. Al volver a abrir cualquier página, reenvía lo que haya quedado. El sistema no duplica: reconoce el «envio». */
 (function () {
-  var SISTEMA = 'https://gestion.romancifre.com.ar/api/publico', MAIL = '', CLAVE = 'rcp_cola', BD = 'rcp_respaldo', real = window.fetch.bind(window);
+  var SISTEMA = 'https://roman-cifre-admin.pages.dev/api/publico', MAIL = '', CLAVE = 'rcp_cola', BD = 'rcp_respaldo', real = window.fetch.bind(window);
   var TIEMPOS = [6000, 5000, 4000], PAUSAS = [1000, 2500], VENCE = 7 * 86400000, enCurso = {};
 
   /* ----- Cola en el navegador ----- */
@@ -408,7 +408,7 @@
 (function(){
   var root = document.getElementById('rc-adm'); if (!root) return;
   var form = root.querySelector('#ra-form'); if (!form) return;
-  var PANEL = 'https://gestion.romancifre.com.ar/api/publico', WA = '5491162508286', t0 = Date.now();
+  var PANEL = 'https://roman-cifre-admin.pages.dev/api/publico', WA = '5491162508286', t0 = Date.now();
   var err = form.querySelector('.ra-err'), ok = root.querySelector('.ra-ok'), enviando = false;
   // Consulta de propietarios (enlace del pie del sitio: ?consulta=propietarios#contacto): deja el mensaje escrito y lleva al formulario.
   var propietario = /(?:^|[?&])consulta=propietarios?(?:&|$)/.test(location.search);

@@ -6,7 +6,7 @@
 const fs = require('fs'), path = require('path'), http = require('http'), vm = require('vm'), { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 const [P, M, Y, ADMIN] = process.argv.slice(2).map(p => p && path.resolve(p));
-const SISTEMA = 'https://gestion.romancifre.com.ar/api/publico', GH = 'https://romancifrepropiedades-sketch.github.io';
+const SISTEMA = 'https://roman-cifre-admin.pages.dev/api/publico', GH = 'https://romancifrepropiedades-sketch.github.io';
 const PAGINAS = [
   ['portal', P, 'index.html', '/propiedades-romancifre/'], ['tasacion', P, 'tasacion/index.html', '/propiedades-romancifre/tasacion/'],
   ['condiciones', P, 'condiciones/widget.html', '/propiedades-romancifre/condiciones/widget.html'], ['administracion', P, 'administracion/widget.html', '/propiedades-romancifre/administracion/widget.html'],
@@ -93,7 +93,7 @@ const proximoDia = () => { const d = new Date(); do { d.setDate(d.getDate() + 1)
 
 (async () => {
   await new Promise(r => servidor.listen(0, '127.0.0.1', r));
-  const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP gestion.romancifre.com.ar ~NOTFOUND, MAP roman-cifre-admin.pages.dev ~NOTFOUND'] });   // por seguridad, nada de lo que escape de las simulaciones llega a internet
+  const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP gestion.romancifre.com.ar ~NOTFOUND, MAP roman-cifre-admin.pages.dev ~NOTFOUND, MAP gestion.romancifre.com.ar ~NOTFOUND'] });   // por seguridad, nada de lo que escape de las simulaciones llega a internet
 
   /* ---------- 2. Un solo envío por pedido (chat Nina de cada página y función rcEnviar) ---------- */
   titulo('2. Un solo envío, al sistema');

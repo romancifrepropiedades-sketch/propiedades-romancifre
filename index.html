@@ -12,7 +12,7 @@
    5. Si hay una casilla configurada (MAIL), manda además una copia por correo.
    6. Al volver a abrir cualquier página, reenvía lo que haya quedado. El sistema no duplica: reconoce el «envio». */
 (function () {
-  var SISTEMA = 'https://gestion.romancifre.com.ar/api/publico', MAIL = '', CLAVE = 'rcp_cola', BD = 'rcp_respaldo', real = window.fetch.bind(window);
+  var SISTEMA = 'https://roman-cifre-admin.pages.dev/api/publico', MAIL = '', CLAVE = 'rcp_cola', BD = 'rcp_respaldo', real = window.fetch.bind(window);
   var TIEMPOS = [6000, 5000, 4000], PAUSAS = [1000, 2500], VENCE = 7 * 86400000, enCurso = {};
 
   /* ----- Cola en el navegador ----- */
@@ -515,7 +515,7 @@ var ASESORES = [
   {id:'milagros', nombre:'Milagros', rol:'Asesora', cargo:'Asesora de alquileres', wa:'5491121641671', pagina:BASE+'propiedades-romancifre/milagros/', json:'milagros/propiedades.json', foto:BASE+'propiedades-romancifre/milagros/milagros.jpg', script:''}
 ];
 // Sistema integral (Cloudflare): todos los asesores, Magali incluida, reciben los pedidos ahí. Un solo envío por pedido.
-var PANEL_URL = 'https://gestion.romancifre.com.ar/api/publico';
+var PANEL_URL = 'https://roman-cifre-admin.pages.dev/api/publico';
 ASESORES.forEach(function(a){ if (PANEL_URL) { if (!a.script) a.script = PANEL_URL; else a.panel = PANEL_URL; } });
 var PRIVACIDAD = BASE + 'magali-romancifre/privacidad.html';
 var PAGINA = 24;

@@ -13,8 +13,8 @@ Uso:  python3 scripts/conectar_sistema.py <propiedades-romancifre> <magali-roman
 """
 import pathlib, re, sys
 
-# Dirección definitiva elegida por el usuario (23/12): su registro DNS todavía no está autorizado. ÚNICO lugar donde está escrita.
-SISTEMA_POR_DEFECTO = 'https://gestion.romancifre.com.ar/api/publico'
+# Dirección de producción decidida por el usuario el 23/12 (gestion.romancifre.com.ar queda para más adelante). ÚNICO lugar donde está escrita.
+SISTEMA_POR_DEFECTO = 'https://roman-cifre-admin.pages.dev/api/publico'
 PANEL = 'https://script.google.com/macros/s/AKfycbxMdxDt9nkSg1NRmssCnclZLPptAgAzUNnecLSXEyDHrKuD2R9-NWrtjki5LVzqUyd4/exec'
 MAGALI = 'https://script.google.com/macros/s/AKfycbxLfkKJ1tVOezfdjboRno_xtt8rO9tlfMQmVKw565iW9Xk2_U19YX0BN6NHOKEPVASR/exec'
 MARCA = '<!-- rcp-respaldo-envio -->'
