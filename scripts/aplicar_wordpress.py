@@ -51,8 +51,10 @@ def main():
     copias = pathlib.Path(sys.argv[sys.argv.index('--copias') + 1]) if '--copias' in sys.argv else None
     if (aplicar or revertir) and not copias:
         sys.exit('Falta --copias <carpeta> para guardar (o leer) lo anterior.')
+    solo = int(sys.argv[sys.argv.index('--solo') + 1]) if '--solo' in sys.argv else None   # una sola página por vez
     for pid, archivo, nombre in PAGINAS:
-        vivo = llamar('GET', '/wp/v2/pages/%d?context=edit&_fields=id,meta' % pid)['meta']['_elementor_data']
+        if solo and pid != solo: continue
+        vivo =llamar('GET', '/wp/v2/pages/%d?context=edit&_fields=id,meta' % pid)['meta']['_elementor_data']
         arbol = json.loads(vivo)
         nuevo_html = (raiz / archivo).read_text(encoding='utf-8')
         sistema = re.search(r"var SISTEMA = '([^']+)'", nuevo_html).group(1)
