@@ -3,7 +3,7 @@
 `politica-de-privacidad.html` es el widget (HTML + CSS) de la página `/politica-de-privacidad/` de romancifre.com.ar.
 La página existe en WordPress como **borrador** y no está enlazada en el sitio hasta que se publique.
 
-El único campo pendiente es `[COMPLETAR: fecha de publicación]` (2 veces): se fija el día efectivo de publicación. Datos legales cargados el 23/12 (titular Ariel Luis Cifre, CUIT 20-21951237-7, domicilio Rivadavia 4140 C.P. 1000). Se quitó la línea de inscripción ante la AAIP: ver nota en la sesión.
+Publicada el 23/12/2026. Datos legales: titular Ariel Luis Cifre, CUIT 20-21951237-7, domicilio Rivadavia 4140 C.P. 1000. **Pendiente:** verificar si corresponde la inscripción ante la AAIP (la política no afirma ni niega exención).
 
 Esta rama (`privacidad-pendiente-de-publicacion`) también apunta los avisos de privacidad y los formularios del portal y de Administración a la política general. Se fusiona a `main` junto con la publicación de la página.
 
