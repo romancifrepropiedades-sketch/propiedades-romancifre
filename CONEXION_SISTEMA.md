@@ -1,8 +1,17 @@
 # Conexión de la web con el sistema integral
 
-Rama `claude/web-conectar-sistema` (en los tres repositorios: portal, Magali y Yesica). **No está integrada a `main`: mientras no se integre, las páginas públicas siguen enviando al panel de Google como hoy.** Integrarla = pasar las páginas al sistema nuevo (paso B5 de `ACTIVACION.md` de `roman-cifre-admin`) y requiere autorización expresa del usuario. La sesión principal pide además **no integrar antes** de tener en producción: usuarios de los asesores, claves de Google y la dirección `gestion.romancifre.com.ar` (DNS sin autorizar).
+**Estado al 23/12/2026: conectado y publicado.** Todas las páginas envían a `https://roman-cifre-admin.pages.dev/api/publico`.
 
-Arquitectura y contrato: los define la sesión principal (`roman-cifre-admin`, rama `claude/happy-knuth-63hmoc`). Acá solo está el lado de la web; no hay otro panel ni otro script.
+| Página | Cómo se publicó | Cómo volver atrás |
+|---|---|---|
+| Yesica (`yesica-romancifre`) | `main` = fd4edfb | `main` a 87d2dd8 |
+| Ariel y Milagros (`propiedades-romancifre`) | ec5d5cb | `main` a bada568 |
+| Magali (`magali-romancifre`) | `main` = e82d8f2 | `main` a 1d3ec74 |
+| Portal, tasación y widgets (`propiedades-romancifre`) | merge e77bd9a | `git revert -m 1 e77bd9a` |
+| WordPress: Contacto 25, Condiciones 3481, Administración 3483 | `scripts/aplicar_wordpress.py --aplicar --solo <id>` | `--revertir --solo <id> --copias <carpeta>` (las copias previas se guardan al aplicar) |
+| WPForms n.º 5 (5 páginas de tasaciones por barrio) | **Pendiente**: lo adapta la sesión principal (`RCP_PANEL`) | — |
+
+El panel anterior de Apps Script **sigue activo** hasta verificar varios días sin entradas nuevas en él. El texto que sigue describe el trabajo hecho en la rama.
 
 ## Dirección de recepción
 `https://roman-cifre-admin.pages.dev/api/publico` — decisión del usuario del 23/12 (producción). `gestion.romancifre.com.ar` queda para más adelante: al configurarlo, `pages.dev` se mantiene y se repuntan las páginas con `--sistema`. Está escrita en **un solo lugar**: `SISTEMA_POR_DEFECTO` de `scripts/conectar_sistema.py`. Para cambiarla: `python3 scripts/conectar_sistema.py <portal> <magali> <yesica> --sistema <nueva dirección>`.
