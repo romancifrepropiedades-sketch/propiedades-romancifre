@@ -5,7 +5,7 @@ Rama `claude/web-conectar-sistema` (en los tres repositorios: portal, Magali y Y
 Arquitectura y contrato: los define la sesión principal (`roman-cifre-admin`, rama `claude/happy-knuth-63hmoc`). Acá solo está el lado de la web; no hay otro panel ni otro script.
 
 ## Dirección de recepción
-`https://gestion.romancifre.com.ar/api/publico` — elegida por el usuario el 23/12; su registro DNS todavía no está autorizado y el dominio aún no responde. Está escrita en **un solo lugar**: `SISTEMA_POR_DEFECTO` de `scripts/conectar_sistema.py`. Para cambiarla: `python3 scripts/conectar_sistema.py <portal> <magali> <yesica> --sistema <nueva dirección>` (actualiza las páginas ya convertidas).
+`https://roman-cifre-admin.pages.dev/api/publico` — decisión del usuario del 23/12 (producción). `gestion.romancifre.com.ar` queda para más adelante: al configurarlo, `pages.dev` se mantiene y se repuntan las páginas con `--sistema`. Está escrita en **un solo lugar**: `SISTEMA_POR_DEFECTO` de `scripts/conectar_sistema.py`. Para cambiarla: `python3 scripts/conectar_sistema.py <portal> <magali> <yesica> --sistema <nueva dirección>`.
 
 ## Todos los formularios y su estado
 | # | Formulario | Dónde está | Estado en esta rama |
